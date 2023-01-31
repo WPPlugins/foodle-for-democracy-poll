@@ -1,0 +1,34 @@
+/*
+ * Author: Michael Finkenberger
+ * @since V1.4.0.0 (split version)
+ * Last change in plugin version: V1.4.0.0
+ * Date: 10.05.2021
+ * Tested with plugin version: V1.7.3.2
+*/
+
+
+/* Back-End & Front-End Tooltip format */
+
+#foodle_jqueryTooltip {
+  position:absolute; /* to enable the tooltip to follow the mousepointer */
+  display:none; /* to prevent an empty tooltip from being displayed */
+  border:1px solid grey;
+  border-radius:6px;
+  background:FloralWhite;
+  padding:4px;
+  z-index:999999998;
+}
+
+/* Back-End & Front-End Tooltip Warning format */
+
+#foodle_jqueryTtwarning {
+  position:absolute; /* to enable the tooltip to follow the mousepointer */
+  display:none; /* to prevent an empty tooltip from being displayed */
+  color:darkred;
+  border:1px solid darkred;
+  border-radius:6px;
+  background:LemonChiffon;
+  padding:4px;
+  z-index:999999999;
+}
+

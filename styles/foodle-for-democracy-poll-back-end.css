@@ -1,0 +1,58 @@
+/*
+ * Author: Michael Finkenberger
+ * @since V1.4.0.0 (split version)
+ * Last change in plugin version: V1.4.0.0
+ * Date: 10.05.2021
+ * Tested with plugin version: V1.7.3.2
+*/
+
+
+/* General Back-End Definitions */
+
+.foodle-headline {
+  margin: 12px 0px;
+  padding:0px;
+  font-size:1.2em;
+  font-weight:bold;
+}
+.foodle-text {
+  margin: 12px 0px 5px 0px;
+  padding:0px;
+  font-size:1.1em;
+  font-weight:normal;
+  max-width:1045px;
+}
+.foodle-ul {
+  margin:0px 0px 13px 26px;
+  padding:0px;
+  list-style-type:disc;
+  font-size:1.1em;
+  font-weight:normal;
+  max-width:1045px;
+}
+.foodle-tips-table {
+  max-width:1045px;
+}
+
+
+/* The Foodle Back-End Tables */
+
+.foodle-meta-table, .foodle-sort-table, .foodle-special-roles-table, .foodle-settings-table, .foodle-tips-table {
+  border: 1px solid grey !important;
+  border-collapse: collapse !important;
+}
+tr.foodle-meta-row-above {
+  border-top: 1px solid grey !important;
+  background-color:LightBlue !important;
+}
+.foodle-tips-table th, .foodle-tips-table td {
+  border: 1px solid #888888 !important;
+  padding: 10px !important;
+}
+.foodle-tips-table tr {
+  background-color:#dddddd !important;
+}
+tr.foodle-header-row {
+  background-color:#8Db8c6 !important;
+}
+
