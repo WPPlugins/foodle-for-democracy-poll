@@ -3,8 +3,8 @@
  * Author: Michael Finkenberger
  * @since V1.1.0.0
  * Last change in plugin version: V1.5.5.6
- * Date: 18.10.2021
- * Tested with plugin version: V1.7.3.2
+ * Date: 18.10.20212
+ * Tested with plugin version: V1.8.8.1
 */
 
 if(!defined('ABSPATH')) die(); // no direct access

@@ -1,9 +1,9 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.4.0.0 (split version)
- * Last change in plugin version: V1.7.3.2
- * Date: 31.01.2023
- * Tested with plugin version: V1.7.3.2
+ * Last change in plugin version: V1.8.2.2
+ * Date: 07.02.2023
+ * Tested with plugin version: V1.8.8.1
 */
 
 
@@ -97,6 +97,12 @@
 }
 
 
+/* Front-End Reminder Area - not yet used here * /
+
+.foodle-reminder-email-area {
+} /* */
+
+
 /* Front-End Foodle AJAX Container */
 
 #mf_foodle_email_load, #mf_sw_foodle_sort_load {
@@ -133,7 +139,7 @@
   -o-transition: all 0.06s ease-in-out;
   transition: all 0.06s ease-in-out;
   transform: none;
-  padding: 8px 14px;
+  padding: 4px 14px;
   text-decoration: none;
   text-align: center;
   background: Steelblue; /* #4682B4 */
@@ -231,7 +237,7 @@
   -o-transition: all 0.06s ease-in-out;
   transition: all 0.06s ease-in-out;
   transform: none;
-  padding: 8px 14px;
+  padding: 4px 14px;
   text-decoration: none;
   text-align: center;
   background: Grey;

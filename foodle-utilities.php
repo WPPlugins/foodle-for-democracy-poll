@@ -2,9 +2,9 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.0.0.0 (file separation @since V1.5.1.0)
- * Last change in plugin version: V1.7.3.1
- * Date: 09.01.2023
- * Tested with plugin version: V1.7.3.2
+ * Last change in plugin version: V1.8.2.2
+ * Date: 07.02.2023
+ * Tested with plugin version: V1.8.8.1
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
@@ -154,6 +154,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
         $out1 .= "<p class='foodle-table-hidden-top-spacing'></p>";
         $out1 .= "<div class='foodle-line'></div>";
         $out1 .= "<p class='foodle-table-hidden-spacing'></p>";
+        $out1 .= "<div class='foodle-reminder-email-area'>";
       }
       if ( isset(get_option('foodle_reminders')[$dem_id]) )
         $poll_reminders = (array)get_option('foodle_reminders')[$dem_id];
@@ -162,32 +163,36 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
       $only_visible_for = __('This information is visible for selected viewers only','foodle-for-democracy-poll');
       if ($poll_ende != 0) {
         if ( ! $poll_closed ) {
-          if ( ! $specialview_refresh ) $out1 .= '<div class="mf_foodle_email_response" id="mf_foodle_email_response_'.$dem_id.'"><div class="mf_foodle_email_overlay" id="mf_foodle_email_overlay_'.$dem_id.'"></div><div class="mf_foodle_email_content" id="mf_foodle_email_content_'.$dem_id.'" style="color:#040450;">';
-          $out1 .= "<p style='float:left; margin-top:0px; margin-bottom:0px; padding:0px;'><a  class='foodle-button' href='javascript:send_foodle_email(".$dem_id.", \"".$confirm_message."\")'>".__('Reminder for Lazybones ;-)','foodle-for-democracy-poll')."</a></p><span style='font-size:0.84em;'>&nbsp;&nbsp;&nbsp;(".__('This reminder area is only visible for selected viewers','foodle-for-democracy-poll').")</span><br /><br />";
-          $out1 .= $foodle_title." '".$poll_name."' ".__('will end on','foodle-for-democracy-poll')." ".date_i18n('d. F Y', $poll_ende).".<br />";
+          if ( ! $specialview_refresh ) $out1 .= '<div class="mf_foodle_email_response" id="mf_foodle_email_response_'.$dem_id.'"><div class="mf_foodle_email_overlay" id="mf_foodle_email_overlay_'.$dem_id.'"></div><div class="mf_foodle_email_content" id="mf_foodle_email_content_'.$dem_id.'" style="color:#540450;">';  // two opening div
+          $out1 .= "<p style='margin-top:0px; margin-bottom:0px; padding:0px;'><div style='font-size:0.84em;'>(".__('This reminder area is only visible for selected viewers','foodle-for-democracy-poll').")</div>";
+          $out1 .= "<div style='margin-top:20px; margin-bottom:0px; padding:0px;'><a class='foodle-button' href='javascript:send_foodle_email(".$dem_id.", \"".$confirm_message."\")'>".__('Reminder for Lazybones ;-)','foodle-for-democracy-poll')."</a></div></p>";
+          $out1 .= "<p style='margin-top:20px; margin-bottom:0px; padding:0px;'>".$foodle_title." '".$poll_name."' ".__('will end on','foodle-for-democracy-poll')." ".date_i18n('d. F Y', $poll_ende).".</p>";
         } else {
-          $out1 .= "<div style='margin-top:0px; margin-bottom:0px; padding:0px;'><span style='color:#040450;'><span style='font-size:0.84em;'>(".$only_visible_for.")</span><br />".$foodle_title." '".$poll_name."' ".__('has ended or is currently inactive. Therefore, reminders are inhibited.','foodle-for-democracy-poll')."</div><br />";
+          $out1 .= "<div style='margin-top:0px; margin-bottom:0px; padding:0px;'><div style='color:#540450;'>"; // two opening div
+          $out1 .= "<div style='margin-top:0px; margin-bottom:0px; padding:0px; font-size:0.84em;'>(".$only_visible_for.")</div>";
+          $out1 .= "<div style='margin-top:20px; margin-bottom:0px; padding:0px;'>".$foodle_title." '".$poll_name."' ".__('has ended or is currently inactive. Therefore, reminders are inhibited.','foodle-for-democracy-poll')."</div>";
         }
       } else {
-        $out1 .= "<div style='margin-top:0px; margin-bottom:0px; padding:0px;'><span style='color:#040450;'><span style='font-size:0.84em;'>(".$only_visible_for.")</span><br />".$foodle_title." '".$poll_name."' ".__('has no ending date. Therefore, reminders are inhibited.','foodle-for-democracy-poll')."</div><br />";
+        $out1 .= "<p style='margin-top:0px; margin-bottom:0px; padding:0px; color:#540450; font-size:0.84em;'>(".$only_visible_for.")</p>";
+        $out1 .= "<p style='margin-top:20px; margin-bottom:0px; padding:0px; color:#540450;'>".$foodle_title." '".$poll_name."' ".__('has no ending date. Therefore, reminders are inhibited.','foodle-for-democracy-poll')."</p>";
       }
       if ( count( $poll_reminders ) == 0 ) {
-        $out1 .= " <div style='margin-top:0px; margin-bottom:0px; padding:0px;'>".__('There were no reminders so far.','foodle-for-democracy-poll')."</div><br />"."</span>";
+        $out1 .= " <div style='margin-top:20px; margin-bottom:0px; padding:0px; color:#540450;'>".__('There were no reminders so far.','foodle-for-democracy-poll')."</div>";
       } else {
-        $out1 .= " <div style='margin-top:0px; margin-bottom:0px; padding:0px;'>".__('The following reminders were already submitted:','foodle-for-democracy-poll');
+        $out1 .= " <div style='margin-top:20px; margin-bottom:0px; padding:0px; color:#540450;'>".__('The following reminders were already submitted:','foodle-for-democracy-poll')."</div>";
         $reminder_no = 0;
         foreach($poll_reminders as $poll_reminder) {
           $reminder_no += 1;
           $poll_reminder_detail = explode('/', $poll_reminder);
           $first_name = get_userdata($poll_reminder_detail[1])->display_name;
-          $out1 .= "<br />".$reminder_no.".&nbsp;&nbsp;".__('On','foodle-for-democracy-poll')." ".date_i18n('d. F Y', $poll_reminder_detail[0])." ".__('at','foodle-for-democracy-poll')." ".date_i18n('H:i', $poll_reminder_detail[0])." ".__('by','foodle-for-democracy-poll')." ".$first_name.". Total: ".$poll_reminder_detail[2]." ".__('emails','foodle-for-democracy-poll').". OK: ".$poll_reminder_detail[3].", ".__('Error(s)','foodle-for-democracy-poll').": ".$poll_reminder_detail[4].".";
+          $out1 .= "<p style='margin-top:0px; margin-bottom:0px; padding:0px; color:#540450; font-size:0.78em;'>".$reminder_no.".&nbsp;&nbsp;".__('On','foodle-for-democracy-poll')." ".date_i18n('d. F Y', $poll_reminder_detail[0])." ".__('at','foodle-for-democracy-poll')." ".date_i18n('H:i', $poll_reminder_detail[0])." ".__('by','foodle-for-democracy-poll')." ".$first_name.". Total: ".$poll_reminder_detail[2]." ".__('emails','foodle-for-democracy-poll').". OK: ".$poll_reminder_detail[3].", ".__('Error(s)','foodle-for-democracy-poll').": ".$poll_reminder_detail[4].".</p>";
         }
-        $out1 .= "</div></span>";
       }
-      if ( ( ! $specialview_refresh ) && ( $poll_ende != 0 ) && ( ! $poll_closed ) ) {
-        $out1 .= "</div></div>";
+      if ( ( ( ! $specialview_refresh ) && ( $poll_ende != 0 ) && ( ! $poll_closed ) ) || ( ( $poll_ende != 0 ) && ( $poll_closed ) ) ) {
+        $out1 .= "</div></div>";  // two closing div
       }
       if ( ! $specialview_refresh ) {
+        $out1 .= "</div>";
         $out1 .= "<p class='foodle-table-hidden-spacing'></p>";
         $out1 .= "<div class='foodle-line'></div>";
       }
@@ -217,7 +222,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
     $switch_sort = ($blocksort == "true") ? "" : "<div class='foodle-sort-button-gap'></div><a style='text-decoration:none;' href='".$ajax_call."'><p class='foodle-sort-button'>".$buttontext."</p></a>"; // allow or disallow change of sorting
   
     $date = __('Date','foodle-for-democracy-poll');
-    $datecolumnheader = ( ! $show_date ) ? $date."<br /><span style='color:#040450; font-weight:normal; font-size:1.0em;'>(".__('hidden','foodle-for-democracy-poll').")</span>" : $date;
+    $datecolumnheader = ( ! $show_date ) ? $date."<br /><span style='color:#540450; font-weight:normal; font-size:1.0em;'>(".__('hidden','foodle-for-democracy-poll').")</span>" : $date;
     $datecolumn =  ( ( $show_date ) || ( ( $is_special_view ) && ( ! $solo_store_for_real_solo ) ) ) ? "<th class='foodle-datcol-header'><div class='foodle-vertical'>".$datecolumnheader."</div></th>" : "";
     $categorycolumn = ( $show_category ) ? "<th class='foodle-category-header'>".str_replace('••', '', $foodle_column_category_name)."</th>" : "";
     $out1 .= "<tr><th class='foodle-voters-header'>".__('Participants','foodle-for-democracy-poll');
@@ -312,7 +317,10 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
     }
 
     foreach ($wpdb->get_results("SELECT * FROM $wpdb->democracy_log WHERE qid = ".$dem_id." ORDER BY date DESC") as $participation) {
-      $dem_vote_date = date_i18n('d.m.y', strtotime($participation->date));
+      if ( current_user_can('administrator') )
+        $dem_vote_date = date_i18n('d.m.y', strtotime($participation->date))."<br>".date_i18n('H:i', strtotime($participation->date));
+      else
+        $dem_vote_date = date_i18n('d.m.y', strtotime($participation->date));
       $foodle_user_id = $participation->userid;
       $foodle_user_info = get_userdata($foodle_user_id);
 

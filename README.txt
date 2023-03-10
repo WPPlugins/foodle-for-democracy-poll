@@ -1,11 +1,11 @@
 === Foodle Add-On for Democracy Poll ===
 Contributors: mitfi
-Donate link: <form action="https://www.paypal.com/donate" method="post" target="_top"><input type="hidden" name="hosted_button_id" value="AHMXFYUCTVQYU" /><input type="image" src="https://www.paypalobjects.com/en_US/DK/i/btn/btn_donateCC_LG.gif" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" /><img alt="" border="0" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1" /></form>
+Donate link: 
 Tags: democracy, poll, interactive, choir, feedback
 Requires at least: 4.8
-Tested up to: 6.1.1
+Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 1.7.3.2
+Stable tag: 1.8.8.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,8 @@ You will surely translate all this into your own environment and your own needs.
 However, it can as well be used independently to just display poll results.
 Together with the WordPress comments function in pages or posts, this can be considered a good tool for online interaction with your registered (!) users.
 
+<strong>Warning! Democracy Poll\'s logging and IP storing option must be activated in order for Foodle to work.</strong> By this, all votes are stored in the database for Foodle to work with. You may select to avoid IP storage in each individual poll in order to avoid failures when voters share the same IP address, e.g. when voting in the same WLAN environment.
+
 <strong>The list of Foodle features comprises:</strong>
 <ul style="list-style-type:disc;">
   <li>The interactive poll results table (shortcode)</li>
@@ -45,11 +47,11 @@ Together with the WordPress comments function in pages or posts, this can be con
   <li>Several Democracy Poll shortcodes on one page/post (like before)</li>
   <li>Full shortcode flexibility: Several Foodle shortcodes - even for the same Democracy Poll id with differing parameters - on one page/post</li>
   <li>Email reminders for users who are late to vote</li>
-  <li>An unlimited number of user meta fields to be defined and used (user profile)</li>
+  <li>An unlimited number of user metafields to be defined and used (user profile)</li>
   <li>Manual drag-n-drop fields sorting</li>
-  <li>Careful (!) selection and use of existing user meta fields</li>
+  <li>Careful (!) selection and use of existing user metafields</li>
   <li>Manual entry or drop-down entry in the user profile</li>
-  <li>Automated filling of user meta fields by use of Regular Expressions</li>
+  <li>Automated filling of user metafields by use of Regular Expressions</li>
   <li>Easy overview and control over past user entries (normalization)</li>
   <li>Flexible sorting definitions</li>
   <li>Definition of role & user plugin-internal capabilities</li>
@@ -68,11 +70,12 @@ Together with the WordPress comments function in pages or posts, this can be con
 <strong>In addition to that, functionality is added to Democracy Poll:</strong>
 <ul style="list-style-type:disc;">
   <li>In multiple answers polls, you can combine checkboxes and radio buttons</li>
-  <li>In each poll edit page, you may select from the available categories (user meta fields) for display</li>
+  <li>In each poll edit page, you may select from the available categories (user metafields) for display</li>
   <li>In each poll edit page, you may define the (main) category to be used for the category column</li>
   <li>In each poll edit page, you may define the related text of its sorting button</li>
   <li>In each poll edit page, you may decide whether to display an AJAX refresh button in the results displays (voted and/or not voted)</li>
   <li>In each poll edit page, you may decide whether to have marked users to be counted (columns sums and first-come-first-serve answers)</li>
+  <li>In each poll edit page, you may decide whether to prevent from storing the voters\' IP adresses for this poll in order to preserve full functionality even when voters share the same IP address.<br><strong>Reminder:</strong> Democracy Poll\'s logging and IP storing option must remain activated in order for Foodle to work!</li>
   <li>In the graphical poll results, a text will indicate the voter\'s choice(s)</li>
   <li>You can choose to avoid the vote expiry on polls lasting longer than 12 months</li>
   <li>The use of shortcodes is now possible inside the Democracy Poll's own text field located underneath the very poll</li>
@@ -85,15 +88,23 @@ And don't hesitate to <a href="mailto:plugins@finkenberger.net?subject=Foodle%20
  
 == Frequently Asked Questions ==
 
-= When updating a page, an error like "Updating failed. The response is not a valid JSON response." appears. What does this mean? =
+= FAQ #1: When updating a page, an error like "Updating failed. The response is not a valid JSON response." appears. What does this mean? =
 
 This error typically appears with the "democracy" shortcode present on a page and is NOT linked to Foodle. A reason could not yet be determined, however, while unpleasant, this error is without any negative functional effect!
+
+= FAQ #2: During testing, I experienced that deleting one vote of a poll would sometines eliminate all votes. What can I do to avoid this behavior?
+
+Your votes probably contain the same IP address, which typically happens as well if voters are in the same WLAN environment. For using Foodle, it is mandatory to switch Democracy's logging and storing of IP addresses on! When re-voting, Democracy would delete all votes with same IP address. In order to avoid this, you can prevent Democracy from storing IP adresses in the Foodle area of each poll admin page.
+
+= FAQ #3: I have a few brilliant ideas to further enhance this plugin. What should I do?
+
+That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got a brilliant idea for Foodle">contact the plugin author</a> to propose your ideas :)!
 
 == Screenshots ==
 
 1. Sample front-end poll
 2. Sample front-end poll #2
-3. Admin tab: Meta fields
+3. Admin tab: Metafields
 4. Admin tab: Normaization and sorting
 5. Admin tab: Roles & User internal capabilities
 6. Admin tab: Edit email
@@ -103,7 +114,102 @@ This error typically appears with the "democracy" shortcode present on a page an
 10. Enhanced Democracy Poll edit screen
 11. User profile extract
 
-== Changelog = 
+== Changelog ==
+
+= 1.8.8.1 =
+* (Fix) Avoid warnings in non-admin area.
+
+= 1.8.8.0 =
+* (Tweak) For the Foodle admin menu color input: show color preview and limit input to hex characters.
+* (Fix) Allow to delete a 'foodle-date' type input.
+
+= 1.8.7.7 =
+* (Tweak) Safety queries (confirmations) before saving can now be deactivated.
+* (Fix) A few minor corrections and improvements.
+
+= 1.8.7.6 =
+* (Tweak) A few more confirmation queries.
+* (Tweak) A few text corrections.
+
+= 1.8.7.5 =
+* (Tweak) Enhanced the messaging/information system of Foodle.
+* (Tweak) Improved code robustness.
+
+= 1.8.7.4 =
+* (Tweak) Just to avoid misunderstandings: two WARNINGs changed to INFOs, one WARNING changed to ERROR.
+
+= 1.8.7.3 =
+* (New) Added graphical information in each Democracy poll edit page, whether IP storage is switched on or off in each poll.
+* (Tweak) The 'foodle-date' input now prevents ANY key.
+
+= 1.8.7.2 =
+* (Fix) Fixed an HTML id conflict.
+
+= 1.8.7.1 =
+* (Fix) Existing fields were not always deactivated (error introduced by last version) due to a bug.
+
+= 1.8.7.0 =
+* (New) Introduced new input type 'foodle-date' to control date input formats based on the format stored in foodle settings.
+
+= 1.8.6.2 =
+* (Tweak) A few improvements with messages and confirmations.
+
+= 1.8.6.1 =
+* (Tweak) Added tooltip warning for metafield entry deletion in database.
+* (Fix) Slightly changed tooltip warning position to avoid flickering at right borders.
+
+= 1.8.6.0 =
+* (New) Introducing metafield HTML input types to format the input in the user profile.
+* (New) Option to delete no longer needed own metafields still stored in the database.
+* (Fix) Improved a number of original strings and their German translations.
+
+= 1.8.5.2 =
+* (Fix) Format of FAQs in help tab corrected.
+
+= 1.8.5.1 =
+* (New) Show FAQs in help tab.
+
+= 1.8.5.0 =
+* (New) Warning in Democracy and Foodle before leaving the page when input fields or seletions were edited without saving (does not work on IOS).
+
+= 1.8.4.0 =
+* (New) Enable/Disable fields for selection as left hand category column in the Foodle table. Therefore, the metafield definition was slightly rearranged.
+* (Tweak) Some texts were improved for more clarity.
+* (Tweak) Democracy and Foodle will be displayed together in the Wordpress settings submenu.
+
+= 1.8.3.0 =
+* (Fix) Tested and updated to work with WordPress 6.2 version.
+
+= 1.8.2.5 =
+* (Fix) Corrected an error introduced with version 1.8.2.4.
+
+= 1.8.2.4 =
+* (New) Added graphical information in the Democracy poll list, whether IP storage is switched on or off in each poll.
+
+= 1.8.2.3 =
+* (Tweak) Added a few tooltips and a bit of formatting.
+
+= 1.8.2.2 =
+* (Fix) Ensure that shortcodes (e.g. [foodle-link-democracy-poll]) are also executed within [democracy_archives].
+* (Tweak) The string "From posts" in the [democracy_archives] shortcode was modified and can now be translated.
+* (Tweak) Some further optimizations in overall formatting and in marking of own votes.
+* (Tweak) Added CSS class 'foodle-reminder-email-area'.
+
+= 1.8.2.1 =
+* (Tweak) A number of formatting improvements.
+
+= 1.8.2.0 =
+* (New) Added notifications when Democracy Poll database logging is switched off and Foodle can therefore not work.
+* (Tweak) Added a button to move to the Foodle settings within a poll admin page.
+
+= 1.8.1.0 =
+* (Tweak) Further optimization of IP delete function per poll.
+
+= 1.8.0.1 =
+* (Fix) A minor language correction.
+
+= 1.8.0.0 =
+* (New) Allow to delete the stored IP adresses of individal polls upon vote. This will preserve the full functionality even when some voters share the same IP address. Foodle still requires the Democracy setting for storing of IP addresses to be selected!
 
 = 1.7.3.2 =
 * A few CSS optimizations for CSS class 'foodle-link-button'.
@@ -121,24 +227,24 @@ This error typically appears with the "democracy" shortcode present on a page an
 = 1.7.2 =
 * Small improvement to front-end CSS in order to work with more themes instantly.
 * Added a few classes within the Foodle table for easier access.
-* Thorough test with Wordpress 6.1.1 version.
+* Thorough test with WordPress 6.1.1 version.
 
 = 1.7.1 =
 * Inserted an explanatory remark in the democracy poll edit window for the multiple answers option.
 
 = 1.7.0 =
 * A shortcode was added to inhibit the display of certain Foodle IDs in a Democracy Poll archive shortcode.
-* Thorough test with Wordpress 6.0.2 version.
+* Thorough test with WordPress 6.0.2 version.
 
 = 1.6.0 =
-* Optimized sorting algorithm for meta fields sorting, since correct sorting was prevented under certain conditions.
+* Optimized sorting algorithm for metafields sorting, since correct sorting was prevented under certain conditions.
 * Make sure to have no line starting with spaces!
-* Thorough test with Wordpress 6.0.1 version.
+* Thorough test with WordPress 6.0.1 version.
 
 = 1.5.6 =
-* Optimized HTML textarea behaviour with line breaks (meta fields sorting), occurring under certain conditions.
+* Optimized HTML textarea behaviour with line breaks (metafields sorting), occurring under certain conditions.
 * Make sure to have no line starting with spaces!
-* Thorough test with Wordpress 5.9.3 version.
+* Thorough test with WordPress 5.9.3 version.
 
 = 1.5.5.7 =
 * Corrects an AJAX-error, introduced with version 1.5.5.5, which - in some cases - avoided the output upon an AJAX call.
@@ -242,7 +348,7 @@ This error typically appears with the "democracy" shortcode present on a page an
 = 1.4.3.0 =
 * Compatibility improvement #2 for PHP 8.0.
 * Corrected behaviour during new user registration.
-* Improved recognition of invalid user meta fields in the user profile
+* Improved recognition of invalid user metafields in the user profile
 
 = 1.4.2.0 =
 * Improved behaviour in Foodle check (dashboard widget & shortcode) to handle polls without responses so far.
@@ -268,7 +374,7 @@ This error typically appears with the "democracy" shortcode present on a page an
 * Minor mouse pointer corections.
 
 = 1.3.0.0 =
-* In the Meta Field definition table, rows can now be dragged manually to generate a new sorting order.
+* In the metafield definition table, rows can now be dragged manually to generate a new sorting order.
 * In the same manner, the Foodle user capabilities table can be sorted manually as well.
 * A few jQuery use improvements.
 

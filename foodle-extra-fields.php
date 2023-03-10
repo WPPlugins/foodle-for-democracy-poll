@@ -2,9 +2,9 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.1.0.0
- * Last change in plugin version: V1.5.6
- * Date: 07.04.2022
- * Tested with plugin version: V1.7.3.2
+ * Last change in plugin version: V1.8.7.3 (introducing field types in 1.8.6.0 and then foodle-date datepicker)
+ * Date: 04.03.2023
+ * Tested with plugin version: V1.8.8.1
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
@@ -14,7 +14,7 @@ function foodle_meta_fields($user) {
   if ( ( get_option('foodle_meta_fields') ) && ( count((array)get_option('foodle_meta_fields')) != 0 ) ) {
     ?>
     <p>&nbsp;</p>
-    <div class="foodle-user-meta" style="background-color:#f8f8f8; border: dotted 1px #cccccc; margin:0px; padding:0px 0px 0px 6px;">
+    <div class="foodle-user-meta" style="background-color:#f8f8f8; border:dotted 1px #cccccc; margin:0px; padding:0px 0px 9px 12px;">
     <h2><?php echo $foodle_title;?></h2>
     <table class="form-table">
     <?php
@@ -28,6 +28,8 @@ function foodle_meta_fields($user) {
           $foodle_main_meta = foodle_fieldname_to_meta_name($foodle_fieldname); // ... and its usermeta representation
         }
         $foodle_meta = foodle_fieldname_to_meta_name($foodle_fieldname);
+        $foodle_field_type = "text";
+        if ( isset($foodle_fielddescription[4]) ) $foodle_field_type = $foodle_fielddescription[4];
         ?>
         <tr>
           <th><label for="<?php echo $foodle_fieldname; ?>"><?php echo str_replace('••', '', str_replace(' ', '&nbsp;', $foodle_fieldname));?></th>
@@ -37,7 +39,7 @@ function foodle_meta_fields($user) {
                   if ( $foodle_select )
                     echo '<select';
                   else
-                    echo '<input type="text" size="38"';
+                    echo '<input type="'.$foodle_field_type.'" size="38"';
                   $foodle_disabled = '';
                   $get_user_meta_user_id_foodle_meta_true = ( is_string($user) ) ? '' : get_user_meta($user->ID, $foodle_meta, true);
 
@@ -66,7 +68,7 @@ function foodle_meta_fields($user) {
                 value="<?php echo esc_attr($get_user_meta_user_id_foodle_meta_true); // Doubled 'value' for later extended use ?>"
                 readonly
               <?php else: ?>
-                id="<?php echo str_replace('••', '', str_replace('.','€', str_replace(' ', '_', $foodle_fieldname))) ?>"
+                id="<?php echo str_replace('••', '_', str_replace('.','€', str_replace(' ', '_', $foodle_fieldname))) ?>"
                 value="<?php echo esc_attr($get_user_meta_user_id_foodle_meta_true); ?>"
               <?php endif ?>
 
@@ -116,10 +118,57 @@ function foodle_meta_fields($user) {
       </div>
       <p>&nbsp;</p>
     <?php
+
+    // Show jQuery datepicker for a 'foodle-date' type input field but make sure that any keyboard entry is prevented
+    $foodle_jan = __('January','foodle-for-democracy-poll');
+    $foodle_feb = __('February','foodle-for-democracy-poll');
+    $foodle_mar = __('March','foodle-for-democracy-poll');
+    $foodle_apr = __('April','foodle-for-democracy-poll');
+    $foodle_may = __('May','foodle-for-democracy-poll');
+    $foodle_jun = __('June','foodle-for-democracy-poll');
+    $foodle_jul = __('July','foodle-for-democracy-poll');
+    $foodle_aug = __('August','foodle-for-democracy-poll');
+    $foodle_sep = __('September','foodle-for-democracy-poll');
+    $foodle_oct = __('October','foodle-for-democracy-poll');
+    $foodle_nov = __('November','foodle-for-democracy-poll');
+    $foodle_dec = __('December','foodle-for-democracy-poll');
+    $foodle_sun = __('Sunday','foodle-for-democracy-poll');
+    $foodle_mon = __('Monday','foodle-for-democracy-poll');
+    $foodle_tue = __('Tuesday','foodle-for-democracy-poll');
+    $foodle_wed = __('Wednesday','foodle-for-democracy-poll');
+    $foodle_thu = __('Thursday','foodle-for-democracy-poll');
+    $foodle_fri = __('Friday','foodle-for-democracy-poll');
+    $foodle_sat = __('Saturday','foodle-for-democracy-poll');
+    $start_of_week = 1;
+    if ( get_option('start_of_week') ) $start_of_week = get_option('start_of_week');
+    $foodle_date_format = 'mm/dd/yy';
+    if ( ( get_option('foodle_settings') ) && ( isset(get_option('foodle_settings')['foodle_date_format']) ) )
+      $foodle_date_format = get_option('foodle_settings')['foodle_date_format'];
+    echo '<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">';
+    echo '<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>';
     echo '<script type="text/javascript"> var $=jQuery; ';
+    echo '
+        $("[type=foodle-date]").addClass("foodle-date").attr("type","text").prop("readonly",true).css("background-color","white");
+        $(".foodle-date").after("&nbsp;<input type=\'button\' value=\''.__('delete','foodle-for-democracy-poll').'\' style=\'cursor:pointer;border:1px solid #a1b5bE;border-radius:6px;background-color:#E1F5FE;font-size:0.8em;\' class=\'foodle-clear\'/>");
+        $(".foodle-clear").on("click",function(e){ e.preventDefault(); $(".foodle-date").datepicker("setDate", null);});
+        $(function(){$(".foodle-date").datepicker({
+            dateFormat: "'.$foodle_date_format.'",
+            monthNames: [ "'.$foodle_jan.'", "'.$foodle_feb.'", "'.$foodle_mar.'", "'.$foodle_apr.'", "'.$foodle_may.'", "'.$foodle_jun.'", "'.$foodle_jul.'", "'.$foodle_aug.'", "'.$foodle_sep.'", "'.$foodle_oct.'", "'.$foodle_nov.'", "'.$foodle_dec.'" ],
+            monthNamesShort: [ "'.mb_substr($foodle_jan,0,3).'", "'.mb_substr($foodle_feb,0,3).'", "'.mb_substr($foodle_mar,0,3).'", "'.mb_substr($foodle_apr,0,3).'", "'.mb_substr($foodle_may,0,3).'", "'.mb_substr($foodle_jun,0,3).'", "'.mb_substr($foodle_jul,0,3).'", "'.mb_substr($foodle_aug,0,3).'", "'.mb_substr($foodle_sep,0,3).'", "'.mb_substr($foodle_oct,0,3).'", "'.mb_substr($foodle_nov,0,3).'", "'.mb_substr($foodle_dec,0,3).'" ],
+            dayNames: [ "'.$foodle_sun.'", "'.$foodle_mon.'", "'.$foodle_tue.'", "'.$foodle_wed.'", "'.$foodle_thu.'", "'.$foodle_fri.'", "'.$foodle_sat.'" ],
+            dayNamesShort: [ "'.mb_substr($foodle_sun,0,3).'", "'.mb_substr($foodle_mon,0,3).'", "'.mb_substr($foodle_tue,0,3).'", "'.mb_substr($foodle_wed,0,3).'", "'.mb_substr($foodle_thu,0,3).'", "'.mb_substr($foodle_fri,0,3).'", "'.mb_substr($foodle_sat,0,3).'" ],
+            dayNamesMin: [ "'.mb_substr($foodle_sun,0,2).'", "'.mb_substr($foodle_mon,0,2).'", "'.mb_substr($foodle_tue,0,2).'", "'.mb_substr($foodle_wed,0,2).'", "'.mb_substr($foodle_thu,0,2).'", "'.mb_substr($foodle_fri,0,2).'", "'.mb_substr($foodle_sat,0,2).'" ],
+            firstDay: '.$start_of_week.',
+            changeYear: true,
+            changeMonth: true,
+            yearRange: "-100:+100",
+            stepMonths: 1,
+            showAnim: "slideDown"
+        });});
+    ';
     foreach ( get_option('foodle_meta_fields') as $foodle_fieldname => $foodle_fielddescription ) {
       if ( ( strpos($foodle_fieldname, '••') === 0 ) && ( $foodle_fielddescription[1] != '' ) ) { // avoid to refer to an existing input field with no link to its user meta representation
-        echo '$("#'.$foodle_fielddescription[1].'").attr("disabled", "disabled");';
+        echo '$("#'.$foodle_fielddescription[1].'").prop("disabled", true);';
         echo '$("#'.$foodle_fielddescription[1].'").after("<br>'.sprintf(__('Please use the related \'%s\' field in the %s area for your input','foodle-for-democracy-poll'), str_replace('••', '', $foodle_fieldname), $foodle_title).'!");';
       }
     }
@@ -127,7 +176,7 @@ function foodle_meta_fields($user) {
   } else if ( in_array('administrator', (array)$user->roles) ) {
     ?>
       <p>&nbsp;</p>
-      <div class="foodle-user-meta" style="background-color:#f8f8f8; border: dotted 1px #cccccc; margin:0px; padding:0px 0px 0px 6px;">
+      <div class="foodle-user-meta" style="background-color:#f8f8f8; border:dotted 1px #cccccc; margin:0px; padding:0px 0px 9px 12px;">
         <h2><?php echo $foodle_title;?></h2>
         <p><?php echo $foodle_title.' '.__('profile fields are not defined (yet)','foodle-for-democracy-poll').'.'; ?></p>
       </div>

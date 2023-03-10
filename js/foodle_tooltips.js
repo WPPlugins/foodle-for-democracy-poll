@@ -1,9 +1,9 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.1.0.0
- * Last change in plugin version: V1.4.5.0
- * Date: 18.05.2021
- * Tested with plugin version: V1.7.3.2
+ * Last change in plugin version: V1.8.6.1 (ttwarning position changed to avoid flickering at right borders)
+ * Date: 03.03.2023
+ * Tested with plugin version: V1.8.8.1
 */
 
 var $ = jQuery;
@@ -21,7 +21,7 @@ var foodle_timeout_w;
 var foodle_delay_w_default = 0; // the default value
 var foodle_delay_w = foodle_delay_w_default; // delay before to show the foodle_tooltip in ms
 var foodle_d_y_w_default = -80; // the default value
-var foodle_d_x_w_default = -20; // the default value
+var foodle_d_x_w_default = 6; // the default value
 var foodle_d_y_w = foodle_d_y_w_default; // Horizontal distance between mousepointer and foodle_tooltip in pixels
 var foodle_d_x_w = foodle_d_x_w_default; // Horizontal distance between mousepointer and foodle_tooltip in pixels
 
