@@ -2,21 +2,29 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.1.0.0
- * Last change in plugin version: V1.8.7.3 (introducing field types in 1.8.6.0 and then foodle-date datepicker)
- * Date: 04.03.2023
- * Tested with plugin version: V1.8.8.1
+ * Last change in plugin version: V1.9.1.0 (introducing field types, foodle-date datepicker, foodle-date delete, the extra metafield shortcode and then the CSS class 'foodle-extra-button' in 1.9.0.1)
+ * Date: 14.03.2023
+ * Tested with plugin version: V1.9.1.2
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
 
-function foodle_meta_fields($user) {
+function foodle_meta_fields($user,$show=false) {
   global $foodle_title;
-  if ( ( get_option('foodle_meta_fields') ) && ( count((array)get_option('foodle_meta_fields')) != 0 ) ) {
+
+  $foodle_metafield_user_profile = true;
+  if ( ( get_option('foodle_settings') ) && ( isset(get_option('foodle_settings')['metafields-user-profile']) ) )
+  $foodle_metafield_user_profile = get_option('foodle_settings')['metafields-user-profile'];
+  if ( $show ) $foodle_metafield_user_profile = true;
+
+  $foodle_dotted_border = ( ( ! $show ) && ( ! $foodle_metafield_user_profile ) && ( current_user_can('manage_options') ) ) ?  'border:dashed 2px red; ' : 'border:dotted 1px #cccccc; ' ;
+
+  if ( ( ( $foodle_metafield_user_profile ) || ( current_user_can('manage_options') ) ) && ( get_option('foodle_meta_fields') ) && ( count((array)get_option('foodle_meta_fields')) != 0 ) ) {
     ?>
     <p>&nbsp;</p>
-    <div class="foodle-user-meta" style="background-color:#f8f8f8; border:dotted 1px #cccccc; margin:0px; padding:0px 0px 9px 12px;">
-    <h2><?php echo $foodle_title;?></h2>
-    <table class="form-table">
+    <div id="foodle-extra-div" class="foodle-extra-div" style="background-color:#f8f8f8; <?php echo $foodle_dotted_border ?> margin:0px; padding:0px 10px 9px 12px;">
+    <h2 class="foodle-extra-title"><?php echo $foodle_title;?></h2>
+    <table class="form-table foodle-extra-table"><tbody class="foodle-extra-tbody">
     <?php
       $foodle_main = ''; // just to be sure...
       $foodle_main_meta = ''; // just to be sure...
@@ -31,15 +39,15 @@ function foodle_meta_fields($user) {
         $foodle_field_type = "text";
         if ( isset($foodle_fielddescription[4]) ) $foodle_field_type = $foodle_fielddescription[4];
         ?>
-        <tr>
-          <th><label for="<?php echo $foodle_fieldname; ?>"><?php echo str_replace('••', '', str_replace(' ', '&nbsp;', $foodle_fieldname));?></th>
-          <td>
+        <tr class="foodle-extra-row">
+          <th class="foodle-extra-label"><label for="<?php echo $foodle_fieldname; ?>"><?php echo str_replace('••', '', str_replace(' ', '&nbsp;', $foodle_fieldname));?></th>
+          <td class="foodle-extra-cell">
             <input type="hidden" name="meta_name[]" value="<?php echo $foodle_meta ?>"/>
             <?php $foodle_select = ( ( get_option('foodle_meta_defaults_sorting') ) && ( isset(get_option('foodle_meta_defaults_sorting')[$foodle_fieldname]['sortlist']) ) && ( get_option('foodle_meta_defaults_sorting')[$foodle_fieldname]['sorttype'] == 'drop-down' ) && ( get_option('foodle_meta_defaults_sorting')[$foodle_fieldname]['sortlist'] != '' ) );
                   if ( $foodle_select )
                     echo '<select';
                   else
-                    echo '<input type="'.$foodle_field_type.'" size="38"';
+                    echo '<input type="'.$foodle_field_type.'" size="38" class="foodle-extra-input" style="max-width:348px;"';
                   $foodle_disabled = '';
                   $get_user_meta_user_id_foodle_meta_true = ( is_string($user) ) ? '' : get_user_meta($user->ID, $foodle_meta, true);
 
@@ -105,16 +113,16 @@ function foodle_meta_fields($user) {
             </label>
             <?php if ( ( ! $foodle_select ) && ( isset(get_option('foodle_regex_main')[str_replace('••', '', array_keys(get_option('foodle_meta_fields'))[$foodle_fieldindex])]) ) && ( get_option('foodle_regex_main')[str_replace('••', '', array_keys(get_option('foodle_meta_fields'))[$foodle_fieldindex])] != '' ) ): // remove the '••' in case the field shall use an existing reference
               if ( $foodle_fielddescription[0] != '' ) $foodle_fielddescription[0] = '<br>'.$foodle_fielddescription[0]; ?>
-              <span class="description"><?php echo $foodle_fielddescription[0].'<br>'.sprintf(__('Will be filled automatically based on the field \'%s\'','foodle-for-democracy-poll'), str_replace('••', '', $foodle_main)) ?></span>
+              <span class="description foodle-extra-description"><?php echo $foodle_fielddescription[0].'<br>'.sprintf(__('Will be filled automatically based on the field \'%s\'','foodle-for-democracy-poll'), str_replace('••', '', $foodle_main)) ?></span>
             <?php else: ?>
-              <span class="description"><?php echo '<br>'.$foodle_fielddescription[0] ?></span>
+              <span class="description foodle-extra-description"><?php echo '<br>'.$foodle_fielddescription[0] ?></span>
             <?php endif ?>
           </td>
         </tr>
         <?php
       }
       ?>
-      </table>
+      </tbody></table>
       </div>
       <p>&nbsp;</p>
     <?php
@@ -148,9 +156,9 @@ function foodle_meta_fields($user) {
     echo '<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>';
     echo '<script type="text/javascript"> var $=jQuery; ';
     echo '
-        $("[type=foodle-date]").addClass("foodle-date").attr("type","text").prop("readonly",true).css("background-color","white");
-        $(".foodle-date").after("&nbsp;<input type=\'button\' value=\''.__('delete','foodle-for-democracy-poll').'\' style=\'cursor:pointer;border:1px solid #a1b5bE;border-radius:6px;background-color:#E1F5FE;font-size:0.8em;\' class=\'foodle-clear\'/>");
-        $(".foodle-clear").on("click",function(e){ e.preventDefault(); $(".foodle-date").datepicker("setDate", null);});
+        $("[type=foodle-date]").addClass("foodle-date").attr("type","text").prop("readonly",true).css("background-color","white").css("cursor","context-menu");
+        $(".foodle-date").after("&nbsp;<input type=\'button\' class=\'foodle-extra-date-delete\' value=\''.__('delete','foodle-for-democracy-poll').'\' style=\'cursor:pointer;border:1px solid #a1b5bE;border-radius:6px;background-color:#E1F5FE;font-size:0.8em;\'/>");
+        $(".foodle-extra-date-delete").on("click",function(e){ e.preventDefault(); $(".foodle-date").datepicker("setDate", null);});
         $(function(){$(".foodle-date").datepicker({
             dateFormat: "'.$foodle_date_format.'",
             monthNames: [ "'.$foodle_jan.'", "'.$foodle_feb.'", "'.$foodle_mar.'", "'.$foodle_apr.'", "'.$foodle_may.'", "'.$foodle_jun.'", "'.$foodle_jul.'", "'.$foodle_aug.'", "'.$foodle_sep.'", "'.$foodle_oct.'", "'.$foodle_nov.'", "'.$foodle_dec.'" ],
@@ -166,42 +174,41 @@ function foodle_meta_fields($user) {
             showAnim: "slideDown"
         });});
     ';
-    foreach ( get_option('foodle_meta_fields') as $foodle_fieldname => $foodle_fielddescription ) {
-      if ( ( strpos($foodle_fieldname, '••') === 0 ) && ( $foodle_fielddescription[1] != '' ) ) { // avoid to refer to an existing input field with no link to its user meta representation
-        echo '$("#'.$foodle_fielddescription[1].'").prop("disabled", true);';
-        echo '$("#'.$foodle_fielddescription[1].'").after("<br>'.sprintf(__('Please use the related \'%s\' field in the %s area for your input','foodle-for-democracy-poll'), str_replace('••', '', $foodle_fieldname), $foodle_title).'!");';
-      }
-    }
     echo '</script>';
-  } else if ( in_array('administrator', (array)$user->roles) ) {
+  } else if ( ( $foodle_metafield_user_profile ) && ( in_array('administrator', (array)$user->roles) ) ) {
     ?>
       <p>&nbsp;</p>
-      <div class="foodle-user-meta" style="background-color:#f8f8f8; border:dotted 1px #cccccc; margin:0px; padding:0px 0px 9px 12px;">
-        <h2><?php echo $foodle_title;?></h2>
+      <div class="foodle-extra-div" style="background-color:#f8f8f8; border:dotted 1px #cccccc; margin:0px; padding:0px 0px 9px 12px;">
+        <h2 class="foodle-extra-title"><?php echo $foodle_title;?></h2>
         <p><?php echo $foodle_title.' '.__('profile fields are not defined (yet)','foodle-for-democracy-poll').'.'; ?></p>
       </div>
       <p>&nbsp;</p>
     <?php
   }
+  if ( get_option('foodle_meta_fields') ) {
+    echo'<script type="text/javascript">var $ = jQuery;';
+    foreach ( get_option('foodle_meta_fields') as $foodle_fieldname => $foodle_fielddescription ) {
+        if ( ( strpos($foodle_fieldname, '••') === 0 ) && ( $foodle_fielddescription[1] != '' ) ) { // avoid to refer to an existing input field with no link to its user meta representation
+            echo '$("#'.$foodle_fielddescription[1].'").prop("disabled", true);';
+            echo '$("#'.$foodle_fielddescription[1].'").after("<br>'.sprintf(__('Please use the related \'%s\' field in the %s area for your input','foodle-for-democracy-poll'), str_replace('••', '', $foodle_fieldname), $foodle_title).'!");';
+        }
+    }
+    echo'</script>';
+  }
 }
-add_action('show_user_profile', 'foodle_meta_fields', 999); // editing your own profile
-add_action('edit_user_profile', 'foodle_meta_fields', 999); // editing another user
-add_action('user_new_form', 'foodle_meta_fields', 999); // creating a new user
+add_action('show_user_profile', 'foodle_meta_fields', 9999999); // editing your own profile
+add_action('edit_user_profile', 'foodle_meta_fields', 9999999); // editing another user
+add_action('user_new_form', 'foodle_meta_fields', 9999999); // creating a new user
 
 
 
 function foodle_meta_fields_save($userId) {
-  if (!current_user_can('edit_user', $userId)) {
-    return;
-  }
-  if ( ! isset($_REQUEST['meta_name']) ) {
-    return;
-  }
-
-  foreach ( $_REQUEST['meta_name'] as $foodle_meta_fieldname ) {
-    if ( isset($_REQUEST[$foodle_meta_fieldname]) )
-      update_user_meta($userId, sanitize_text_field($foodle_meta_fieldname), sanitize_text_field($_REQUEST[$foodle_meta_fieldname]));
-  }
+    if ( ( current_user_can('edit_user', $userId) ) && ( isset($_POST['meta_name']) ) ) {
+        foreach ( $_REQUEST['meta_name'] as $foodle_meta_fieldname ) {
+            if ( isset($_REQUEST[$foodle_meta_fieldname]) )
+              update_user_meta($userId, sanitize_text_field($foodle_meta_fieldname), sanitize_text_field($_REQUEST[$foodle_meta_fieldname]));
+        }
+    }
 }
 add_action('personal_options_update', 'foodle_meta_fields_save'); // updating your own profile
 add_action('edit_user_profile_update', 'foodle_meta_fields_save'); // updating another user
@@ -215,5 +222,28 @@ function foodle_fieldname_to_meta_name($foodle_fieldname) {
   return 'foodle-field-'.str_replace('.','€',str_replace(' ','_',strtolower($foodle_fieldname)));
 }
 // The format of the meta field name is: foodle-field- lower_case_fieldname_without_spaces_or_periods (= fieldslug)
+
+
+
+function foodle_extra_fields_shortcode($atts) {
+    $userId = get_current_user_id();
+    if ( ( current_user_can('edit_user', $userId) ) && ( isset($_POST['meta_name']) ) ) {
+      foreach ( $_POST['meta_name'] as $foodle_meta_fieldname ) {
+        if ( isset($_POST[$foodle_meta_fieldname]) )
+          update_user_meta($userId, sanitize_text_field($foodle_meta_fieldname), sanitize_text_field($_POST[$foodle_meta_fieldname]));
+      }
+    }
+    $foodle_profile_link = site_url('/wp-admin/profile.php#foodle-extra-div');
+    ob_start();
+    foodle_meta_fields(wp_get_current_user(),true);
+    $foodle_extra_fields_output = '<form method="post">';
+    $foodle_extra_fields_output .= ob_get_contents();
+    $foodle_extra_fields_output .= '<input type="submit" name="submit" id="submit" class="button button-primary foodle-extra-button" value="Profil aktualisieren"/>';
+    $foodle_extra_fields_output .= '<div class="foodle-extra-profile-link" style="float:right;"><a href="'.$foodle_profile_link.'">'.__('User Profile','foodle-for-democracy-poll').'</a></div>';
+    $foodle_extra_fields_output .= '</form>';
+    ob_end_clean();
+    return $foodle_extra_fields_output;
+}
+add_shortcode('foodle-show-extra-fields','foodle_extra_fields_shortcode');
 
 

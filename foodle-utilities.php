@@ -2,9 +2,9 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.0.0.0 (file separation @since V1.5.1.0)
- * Last change in plugin version: V1.8.2.2
- * Date: 07.02.2023
- * Tested with plugin version: V1.8.8.1
+ * Last change in plugin version: V1.9.1.0 // Check for administrator by 'manage_options' rather than 'administrator'
+ * Date: 14.03.2023
+ * Tested with plugin version: V1.9.1.2
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
@@ -317,7 +317,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
     }
 
     foreach ($wpdb->get_results("SELECT * FROM $wpdb->democracy_log WHERE qid = ".$dem_id." ORDER BY date DESC") as $participation) {
-      if ( current_user_can('administrator') )
+      if ( current_user_can('manage_options') )
         $dem_vote_date = date_i18n('d.m.y', strtotime($participation->date))."<br>".date_i18n('H:i', strtotime($participation->date));
       else
         $dem_vote_date = date_i18n('d.m.y', strtotime($participation->date));

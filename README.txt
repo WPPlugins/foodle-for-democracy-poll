@@ -5,7 +5,7 @@ Tags: democracy, poll, interactive, choir, feedback
 Requires at least: 4.8
 Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 1.8.8.1
+Stable tag: 1.9.1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,7 +47,8 @@ Together with the WordPress comments function in pages or posts, this can be con
   <li>Several Democracy Poll shortcodes on one page/post (like before)</li>
   <li>Full shortcode flexibility: Several Foodle shortcodes - even for the same Democracy Poll id with differing parameters - on one page/post</li>
   <li>Email reminders for users who are late to vote</li>
-  <li>An unlimited number of user metafields to be defined and used (user profile)</li>
+  <li>An unlimited number of user metafields to be defined and used (in user profile - can be switched off in Foodle settings)</li>
+  <li>A shortcode for a frontend interface to these extra user metafields</li>
   <li>Manual drag-n-drop fields sorting</li>
   <li>Careful (!) selection and use of existing user metafields</li>
   <li>Manual entry or drop-down entry in the user profile</li>
@@ -115,6 +116,23 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 11. User profile extract
 
 == Changelog ==
+
+= 1.9.1.2 =
+* (Fix) Check and correct for admin capablity 'manage-foodle' as re-activiation of plugins will obviously not run the plugin's own activation function (to deactivate and then activate the plugin again would accomplish the same).
+
+= 1.9.1.1 =
+* (New) Administrator can see the Foodle metafields in the user profiles, even if switched off for the users (then marked for the administrator by a red dashed border).
+* (New) Introduced Foodle menu and submenus in the admin menu toolbar. Can be switched on and off in the Foodle settings.
+* (New) Introduced capability 'manage_foodle' to prepare future functionality.
+* (Tweak) Added a link to the user profile in the extra metafield shortcode.
+* (Tweak) Added CSS classes 'foodle-extra-button' and 'foodle-extra-date-delete' to complete the 'foodle-extra-...' CSS classes.
+* (Fix) One string replaced.
+
+= 1.9.0.0 =
+* (New) Shortcode to access the Foodle metafields anywhere in the frontend.
+* (New) Access to the Foodle metafields in the user profile can be switched off in the Foodle settings.
+* (Tweak) Introduced a number of CSS classes to controll the frontend appearance of the Foodle metafields.
+* (Fix) A number of small optimizations and text corrections.
 
 = 1.8.8.1 =
 * (Fix) Avoid warnings in non-admin area.
@@ -226,7 +244,7 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 
 = 1.7.2 =
 * Small improvement to front-end CSS in order to work with more themes instantly.
-* Added a few classes within the Foodle table for easier access.
+* Added a few CSS classes within the Foodle table for easier access.
 * Thorough test with WordPress 6.1.1 version.
 
 = 1.7.1 =
@@ -274,7 +292,7 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 
 = 1.5.5.0 =
 * For each individual poll, it can be decided, whether to count a marked voter both, in the total count per answer column and in a first-come-first-serve answer.
-* Added class 'foodle-cell-is-marked-in' for the cells mith marked user names being counted in the Foodle table.
+* Added CSS class 'foodle-cell-is-marked-in' for the cells mith marked user names being counted in the Foodle table.
 
 = 1.5.4.1 =
 * Corrected location of a translation string.
@@ -298,7 +316,7 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 * Democracy Poll shortcode now allows shortcode usage inside its own text field (underneath the very poll).
 * New parameter 'horizontal' added to shortcode 'foodle-link-democracy-poll' for button alignment (left, center, right).
 * Shortcode 'foodle-link-democracy-poll' now accepts 'self' as id content for usage inside the Democracy Poll's own text field (located underneath the very poll).
-* Added related class '.foodle-link-button' for the button used by shortcode 'foodle-link-democracy-poll'.
+* Added related CSS class 'foodle-link-button' for the button used by shortcode 'foodle-link-democracy-poll'.
 * With the above, a usage like [foodle-link-democracy-poll id="self" not_same="true" verbose="false" horizontal="center"] could be interesting.
 * Some still missing text and messages wrapped by <code><div></div></code>.
 
@@ -316,15 +334,15 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 
 = 1.4.9.0 =
 * Added an optional AJAX refresh button in both, the results display before and after voting. Both options can be selected individually for each poll id in the related Democracy Poll admin page.
-* Added related class '.democracy-refresh-button'. However, the button uses class '.dem-button' as well and therefore follows the Democracy CSS settings - if not otherwise decided.
+* Added related CSS class 'democracy-refresh-button'. However, the button uses CSS class 'dem-button' as well and therefore follows the Democracy CSS settings - if not otherwise decided.
 * Compatibility improvement #5 for PHP 8.0.
 * Minor code and format improvements.
 
 = 1.4.8.1 =
-* Added classes '.democracy-voted' and '.democracy-not-voted' to the existing '.democracy' class and class '.democracy-your-vote' inside the poll results for the text indicating the users votes - all three to be able to differentiate for CSS use.
+* Added CSS classes 'democracy-voted' and 'democracy-not-voted' to the existing 'democracy' CSS class and CSS class 'democracy-your-vote' inside the poll results for the text indicating the users votes - all three to be able to differentiate for CSS use.
 
 = 1.4.8.0 =
-* Added classes '.democracy-voting' and '.democracy-results' to the existing '.democracy' class in order to be able to differentiate for CSS use.
+* Added CSS classes 'democracy-voting' and 'democracy-results' to the existing 'democracy' CSS class in order to be able to differentiate for CSS use.
 
 = 1.4.7.0 =
 * As the main shortcode was designed (and only makes sense) for registered users and registered voters only, it will now be disabled for other purposes.
@@ -415,7 +433,7 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 * Format error in email-reminder-area corrected.
 * Foodle table (column-width) optimized for columns with no responses so far.
 * Potential division-by-zero error removed.
-* Added class 'foodle-button'.
+* Added CSS class 'foodle-button'.
 * Minor improvements.
 
 = 1.1.4.0 =

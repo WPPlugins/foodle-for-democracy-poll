@@ -3,7 +3,7 @@
  * @since V1.1.0.0
  * Last change in plugin version: V1.1.0.0
  * Date: 14.04.2021
- * Tested with plugin version: V1.8.8.1
+ * Tested with plugin version: V1.9.1.2
 */
 
 var $ = jQuery;

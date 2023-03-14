@@ -4,7 +4,7 @@
  * @since V1.1.0.0
  * Last change in plugin version: V1.5.5.6
  * Date: 18.10.20212
- * Tested with plugin version: V1.8.8.1
+ * Tested with plugin version: V1.9.1.2
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
