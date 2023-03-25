@@ -5,7 +5,7 @@ Tags: democracy, poll, interactive, choir, feedback
 Requires at least: 4.8
 Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 1.9.1.2
+Stable tag: 2.0.0.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,7 @@ This plugin can be used by any organization, association, union, society, club o
 <ul style="list-style-type:disc;">
   <li>For this or that choir rehearsal or planned public event to be scheduled, would sufficient Sopranos 1 or Tenors 2 be available?</li>
   <li>Or do the choir members support this or that idea and from which sub-group do they come from?</li>
-  <li>Or what could be winning ideas for the next concert stage dress (Democracy Poll with answers to be brought by the voters and be displayed for everyone easy to understand) and would this spread nicely in color on stage, considering the choir\'s stage order?</li>
+  <li>Or what could be winning ideas for the next concert stage dress (Democracy Poll with answers to be brought by the voters and be displayed for everyone easy to understand) and would this spread nicely in color on stage, considering the choir's stage order?</li>
 </ul>
 You will surely translate all this into your own environment and your own needs...
 
@@ -37,7 +37,7 @@ You will surely translate all this into your own environment and your own needs.
 However, it can as well be used independently to just display poll results.
 Together with the WordPress comments function in pages or posts, this can be considered a good tool for online interaction with your registered (!) users.
 
-<strong>Warning! Democracy Poll\'s logging and IP storing option must be activated in order for Foodle to work.</strong> By this, all votes are stored in the database for Foodle to work with. You may select to avoid IP storage in each individual poll in order to avoid failures when voters share the same IP address, e.g. when voting in the same WLAN environment.
+<strong>Warning! Democracy Poll's logging and IP storing option must be activated in order for Foodle to work.</strong> By this, all votes are stored in the database for Foodle to work with. You may select to avoid IP storage in each individual poll in order to avoid failures when voters share the same IP address, e.g. when voting in the same WLAN environment.
 
 <strong>The list of Foodle features comprises:</strong>
 <ul style="list-style-type:disc;">
@@ -49,6 +49,8 @@ Together with the WordPress comments function in pages or posts, this can be con
   <li>Email reminders for users who are late to vote</li>
   <li>An unlimited number of user metafields to be defined and used (in user profile - can be switched off in Foodle settings)</li>
   <li>A shortcode for a frontend interface to these extra user metafields</li>
+  <li>Recovery of no longer used metafield field names, which still have data in the database (user meta)</li>
+  <li>Deletion of data in the database (user meta) for metafield field names, which are no longer used</li>
   <li>Manual drag-n-drop fields sorting</li>
   <li>Careful (!) selection and use of existing user metafields</li>
   <li>Manual entry or drop-down entry in the user profile</li>
@@ -62,10 +64,11 @@ Together with the WordPress comments function in pages or posts, this can be con
   <li>A free name/title definition for Foodle, e.g. for the user profile and the email</li>
   <li>Changeable highlighting of Foodle & Democracy Poll in the admin menu and admin toolbar</li>
   <li>You can define a list of page/post IDs where the AJAX interactivitiy is switched off.</li>
-  <li>Switchable interactive explanations for all functions (\'Help-Tooltips\')</li>
+  <li>Switchable interactive explanations for all functions ('Help-Tooltips')</li>
   <li>Warning-Tooltips can be disabled</li>
   <li>Help-Tooltips and Warning-Tooltips are available anywhere for the administrator (front-end and back-end)</li>
   <li>A number of Foodle CSS classes to have the design control</li>
+  <li>In parallel to the 'administrator' role, managing Foodle can be delegated to other roles and their allowances can be tailored to your needs - some settings, however, will remain an administrator privilege (Foodle title, post exclusion, roles/allowances and vote expiry)</li>
 </ul>
 
 <strong>In addition to that, functionality is added to Democracy Poll:</strong>
@@ -76,8 +79,8 @@ Together with the WordPress comments function in pages or posts, this can be con
   <li>In each poll edit page, you may define the related text of its sorting button</li>
   <li>In each poll edit page, you may decide whether to display an AJAX refresh button in the results displays (voted and/or not voted)</li>
   <li>In each poll edit page, you may decide whether to have marked users to be counted (columns sums and first-come-first-serve answers)</li>
-  <li>In each poll edit page, you may decide whether to prevent from storing the voters\' IP adresses for this poll in order to preserve full functionality even when voters share the same IP address.<br><strong>Reminder:</strong> Democracy Poll\'s logging and IP storing option must remain activated in order for Foodle to work!</li>
-  <li>In the graphical poll results, a text will indicate the voter\'s choice(s)</li>
+  <li>In each poll edit page, you may decide whether to prevent from storing the voters' IP adresses for this poll in order to preserve full functionality even when voters share the same IP address.<br><strong>Reminder:</strong> Democracy Poll's logging and IP storing option must remain activated in order for Foodle to work!</li>
+  <li>In the graphical poll results, a text will indicate the voter's choice(s)</li>
   <li>You can choose to avoid the vote expiry on polls lasting longer than 12 months</li>
   <li>The use of shortcodes is now possible inside the Democracy Poll's own text field located underneath the very poll</li>
   <li>A shortcode to disable the display of certain Foodle IDs in an archive listing (i.e. by enclosing the related Democracy Poll archive shortcode)</li>
@@ -116,6 +119,30 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 11. User profile extract
 
 == Changelog ==
+
+= 2.0.0.5 =
+* (Fix) Corrected some minor formatting.
+
+= 2.0.0.4 =
+* (Fix) Corrected behaviour with some default settings.
+* (Fix) Corrected behaviour with admin menu colors in some isolated cases.
+
+= 2.0.0.3 =
+* (Fix) Corrected an error on the vote expiry setting introduced with version 2.0.0.0.
+
+= 2.0.0.2 =
+* (New) The Foodle title setting has been added to the administrator privileges.
+* (Tweak) Improved display format of the role allowances setting.
+
+= 2.0.0.1 =
+* (Fix) Correction of a string with functional influence.
+
+= 2.0.0.0 =
+* (New) Allow other user roles to manage Foodle (like existing for Democracy). The roles' allowances can be tailored as needed in the Foodle settings. Some settings will remain an administrator privilege (post exclusion, roles/allowances and vote expiry).
+* (New) In the metafile definition tab's drop-down of existing metafiles, 'RECOVER' entries appear for recovery of no longer used Foodle field names with still existing data in the database.
+* (New) Still existing data in the database for no longer used metafield names can be deleted, if not recovered through the above new function.
+* (Tweak) Upon pressing the 'Delete no longer used metafiled entries' button, a confirm popup will explain how to recover still existing data before to really delete it.
+* (Fix) A few minor code and string improvements plus some fixes for further stability.
 
 = 1.9.1.2 =
 * (Fix) Check and correct for admin capablity 'manage-foodle' as re-activiation of plugins will obviously not run the plugin's own activation function (to deactivate and then activate the plugin again would accomplish the same).

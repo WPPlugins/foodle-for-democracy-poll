@@ -3,7 +3,7 @@
  * @since V1.3.1.0
  * Last change in plugin version: ---
  * Date: 07.05.20215
- * Tested with plugin version: V1.9.1.2
+ * Tested with plugin version: V2.0.0.5
 */
 
 /*!

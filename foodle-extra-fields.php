@@ -4,7 +4,7 @@
  * @since V1.1.0.0
  * Last change in plugin version: V1.9.1.0 (introducing field types, foodle-date datepicker, foodle-date delete, the extra metafield shortcode and then the CSS class 'foodle-extra-button' in 1.9.0.1)
  * Date: 14.03.2023
- * Tested with plugin version: V1.9.1.2
+ * Tested with plugin version: V2.0.0.5
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
