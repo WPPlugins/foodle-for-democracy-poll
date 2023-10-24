@@ -1,9 +1,9 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.4.0.0 (split version)
- * Last change in plugin version: V1.8.2.2
- * Date: 07.02.2023
- * Tested with plugin version: V2.0.0.5
+ * Last change in plugin version: V2.1.6.0 (added foodle-download-button)
+ * Date: 20.10.2023
+ * Tested with plugin version: V2.1.7.0
 */
 
 
@@ -263,6 +263,51 @@
 }
 .foodle-link-button:active {
   box-shadow: 0px 0px 0px SteelBlue;
+  -moz-transition: all 0.06s ease-in-out;
+  -webkit-transition: all 0.06s ease-in-out;
+  -ie-transition: all 0.06s ease-in-out;
+  -ms-transition: all 0.06s ease-in-out;
+  -o-transition: all 0.06s ease-in-out;
+  transition: all 0.06s ease-in-out;
+  transform: translate(4px,4px);
+}
+
+
+/* Front-End Download-Button */
+.foodle-download-button {
+  -moz-transition: all 0.06s ease-in-out;
+  -webkit-transition: all 0.06s ease-in-out;
+  -ie-transition: all 0.06s ease-in-out;
+  -ms-transition: all 0.06s ease-in-out;
+  -o-transition: all 0.06s ease-in-out;
+  transition: all 0.06s ease-in-out;
+  transform: none;
+  text-decoration: none;
+  text-align: center;
+  background: #eeeeee;
+  font-size: 7.6pt;
+  color: #444444;
+  text-shadow: 2px 2px 4px grey;
+  box-shadow: 2px 2px 4px grey;
+  border-radius: 8px;
+  margin: 0px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.foodle-download-button:hover {
+  -moz-transition: all 0.06s ease-in-out;
+  -webkit-transition: all 0.06s ease-in-out;
+  -ie-transition: all 0.06s ease-in-out;
+  -ms-transition: all 0.06s ease-in-out;
+  -o-transition: all 0.06s ease-in-out;
+  transition: all 0.06s ease-in-out;
+  transform: translate(2px,2px);
+  text-shadow: 0px 0px 0px lightgrey;
+  box-shadow: 1px 1px 2px lightgrey;
+  background: lightgrey;
+}
+.foodle-download-button:active {
+  box-shadow: 0px 0px 0px #803434;
   -moz-transition: all 0.06s ease-in-out;
   -webkit-transition: all 0.06s ease-in-out;
   -ie-transition: all 0.06s ease-in-out;

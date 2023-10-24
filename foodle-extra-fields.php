@@ -2,9 +2,9 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.1.0.0
- * Last change in plugin version: V1.9.1.0 (introducing field types, foodle-date datepicker, foodle-date delete, the extra metafield shortcode and then the CSS class 'foodle-extra-button' in 1.9.0.1)
- * Date: 14.03.2023
- * Tested with plugin version: V2.0.0.5
+ * Last change in plugin version: V2.1.5.2 (introducing field types, foodle-date datepicker, foodle-date delete, the extra metafield shortcode (only logged-in users in 2.1.2.0) the CSS class 'foodle-extra-button', the link name reference corrected and then the POST filtering corrected in 2.1.5.2)
+ * Date: 19.10.2023
+ * Tested with plugin version: V2.1.7.0
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
@@ -95,7 +95,7 @@ function foodle_meta_fields($user,$show=false) {
                 }
               ?>
 
-              name="<?php echo $foodle_meta ?>"
+              name="<?php echo 'foodle_'.$foodle_meta ?>"
               <?php echo ' '.$foodle_disabled; ?>
             />
 
@@ -186,12 +186,25 @@ function foodle_meta_fields($user,$show=false) {
     <?php
   }
   if ( get_option('foodle_meta_fields') ) {
-    echo'<script type="text/javascript">var $ = jQuery;';
+    echo'<script type="text/javascript" id="adjust_ids_and_names">var $ = jQuery;';
+    $please_use_text = __('Please use the related \'%s\' field in the %s area for your input','foodle-for-democracy-poll');
     foreach ( get_option('foodle_meta_fields') as $foodle_fieldname => $foodle_fielddescription ) {
-        if ( ( strpos($foodle_fieldname, '••') === 0 ) && ( $foodle_fielddescription[1] != '' ) ) { // avoid to refer to an existing input field with no link to its user meta representation
-            echo '$("#'.$foodle_fielddescription[1].'").prop("disabled", true);';
-            echo '$("#'.$foodle_fielddescription[1].'").after("<br>'.sprintf(__('Please use the related \'%s\' field in the %s area for your input','foodle-for-democracy-poll'), str_replace('••', '', $foodle_fieldname), $foodle_title).'!");';
+      $foodle_field_link = $foodle_fielddescription[1];
+      if ( ( strpos($foodle_fieldname, '••') === 0 ) && ( $foodle_field_link != '' ) ) { // avoid to refer to an existing input field with no link to its user meta representation
+        $foodle_fieldname_local = str_replace('••','',$foodle_fieldname);
+        if ( strpos($foodle_field_link, "&") === 0 ) {
+          $foodle_field_link = substr($foodle_field_link, 1);
+          echo '$("[name=\''.$foodle_field_link.'\']").prop("disabled", true);';
+          echo '$("[name=\''.$foodle_field_link.'\']").after("<br>'.sprintf($please_use_text, $foodle_fieldname_local, $foodle_title).'!");';
+          echo '$("[name=\''.$foodle_field_link.'\']").attr("name","_'.$foodle_field_link.'");';
+        } else {
+          if ( strpos($foodle_field_link, "#") === 0 ) $foodle_field_link = substr($foodle_field_link, 1); // Backward compatibility
+          echo '$("#'.$foodle_field_link.'").prop("disabled", true);';
+          echo '$("#'.$foodle_field_link.'").after("<br>'.sprintf($please_use_text, $foodle_fieldname_local, $foodle_title).'!");';
         }
+      }
+      $foodle_meta = foodle_fieldname_to_meta_name($foodle_fieldname);
+      echo '$("[name=\'foodle_'.$foodle_meta.'\']").attr("name","'.$foodle_meta.'");'; // correct the input field names
     }
     echo'</script>';
   }
@@ -203,16 +216,18 @@ add_action('user_new_form', 'foodle_meta_fields', 9999999); // creating a new us
 
 
 function foodle_meta_fields_save($userId) {
-    if ( ( current_user_can('edit_user', $userId) ) && ( isset($_POST['meta_name']) ) ) {
-        foreach ( $_REQUEST['meta_name'] as $foodle_meta_fieldname ) {
-            if ( isset($_REQUEST[$foodle_meta_fieldname]) )
-              update_user_meta($userId, sanitize_text_field($foodle_meta_fieldname), sanitize_text_field($_REQUEST[$foodle_meta_fieldname]));
-        }
+  if ( ( current_user_can('edit_user', $userId) ) && ( isset($_POST['meta_name']) ) ) {
+    $post_filtered = filter_input_array( INPUT_POST );
+    foreach ( $post_filtered['meta_name'] as $foodle_meta_fieldname) {
+      $sanitized_fieldname = str_replace(' ','_',$foodle_meta_fieldname);
+      if ( isset($post_filtered[$sanitized_fieldname]) )
+        update_user_meta($userId, sanitize_text_field($foodle_meta_fieldname), sanitize_text_field($post_filtered[$sanitized_fieldname]));
     }
+  }
 }
-add_action('personal_options_update', 'foodle_meta_fields_save'); // updating your own profile
-add_action('edit_user_profile_update', 'foodle_meta_fields_save'); // updating another user
-add_action('user_register', 'foodle_meta_fields_save'); // registering a new user
+add_action('personal_options_update', 'foodle_meta_fields_save', 9999999); // updating your own profile
+add_action('edit_user_profile_update', 'foodle_meta_fields_save', 9999999); // updating another user
+add_action('user_register', 'foodle_meta_fields_save', 9999999); // registering a new user
 
 
 
@@ -226,11 +241,15 @@ function foodle_fieldname_to_meta_name($foodle_fieldname) {
 
 
 function foodle_extra_fields_shortcode($atts) {
+    if ( ! is_user_logged_in() ) return; // Must be a logged-in user!
+
     $userId = get_current_user_id();
     if ( ( current_user_can('edit_user', $userId) ) && ( isset($_POST['meta_name']) ) ) {
-      foreach ( $_POST['meta_name'] as $foodle_meta_fieldname ) {
-        if ( isset($_POST[$foodle_meta_fieldname]) )
-          update_user_meta($userId, sanitize_text_field($foodle_meta_fieldname), sanitize_text_field($_POST[$foodle_meta_fieldname]));
+      $post_filtered = filter_input_array( INPUT_POST );
+      foreach ( $post_filtered['meta_name'] as $foodle_meta_fieldname) {
+        $sanitized_fieldname = str_replace(' ','_',$foodle_meta_fieldname);
+        if ( isset($post_filtered[$sanitized_fieldname]) )
+          update_user_meta($userId, sanitize_text_field($foodle_meta_fieldname), sanitize_text_field($post_filtered[$sanitized_fieldname]));
       }
     }
     $foodle_profile_link = site_url('/wp-admin/profile.php#foodle-extra-div');

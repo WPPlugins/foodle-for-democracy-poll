@@ -2,9 +2,9 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.0.0.0 (file separation @since V1.5.1.0)
- * Last change in plugin version: V1.9.1.0 // Check for administrator by 'manage_options' rather than 'administrator'
- * Date: 14.03.2023
- * Tested with plugin version: V2.0.0.5
+ * Last change in plugin version: V2.1.7.0 // Check for administrator by 'manage_options' rather than 'administrator', if selected: add valid voter email link for administrators or non-admins, Column sums content remark does not appear with answer lists, selectable vote date, hour for admins & format corrections, table download(Beta) incl. a tooltip and switchabe tooltips.
+ * Date: 24.10.2023
+ * Tested with plugin version: V2.1.7.0
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
@@ -14,9 +14,16 @@ if(!defined('ABSPATH')) die(); // no direct access
 function foodle_democracy_poll_list_log( $atts, $out = "" ) {
   global $wpdb;
   global $foodle_title;
+  global $foodle_frontend_tooltips;
   global $foodle_sorting;
   global $foodle_results_text;
   global $foodle_unknown_user;
+  global $foodle_email_link_admins;
+  global $foodle_email_link_non_admins;
+  global $foodle_show_vote_date_admins;
+  global $foodle_show_vote_time_admins;
+  global $foodle_show_vote_date_specview;
+  global $foodle_show_vote_time_specview;
 
   // check who is visiting
   if ( ! is_user_logged_in() ) return ''; // this shortcode doesn't make sense (and therefore doesn't work) for not logged-in users...
@@ -124,7 +131,6 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
   if ($maxlines_single_summary != '123456789')                                         // don't overwrite if it is the special token, thus coming back for the specialview area refresh
     update_user_meta($foodle_user_id, 'foodle_variables', $foodle_variables);                                 // for use in Democracy Poll's vote and result screens
 
-  $solo_store_for_real_solo = $solo;                                  // store the real value for later $datecolumn use
   if ( $ajax ) $solo = true;                                          // reduce the output for AJAX return
 
 //------------------------------------------------------------------------------------------------------------------------------------------
@@ -213,17 +219,20 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
 
     if ( ! $ajax ) $out1 .= '<div class="mf_sw_foodle_sort_response" id="mf_sw_foodle_sort_response_'.$foodle_private_token.'"><div class="mf_sw_foodle_sort_overlay" id="mf_sw_foodle_sort_overlay_'.$foodle_private_token.'"></div><div class="mf_sw_foodle_sort_content" id="mf_sw_foodle_sort_content_'.$foodle_private_token.'">';
 
-    $out1 .= "<figure class='foodle-block-table is-foodle-stripes has-subtle-light-grey-background-color'><table class='foodle-table'><tbody>";
+    $out1 .= "<figure class='foodle-block-table is-foodle-stripes has-subtle-light-grey-background-color'><table class='foodle-table' id='".$foodle_private_token."'><tbody>";
 
     if ( ! $blocksort ) {
       $ajax_call = "javascript:mf_sw_foodle_sort_js(".$foodle_private_token.",".$ajshow_date.",".$ajshow_category.",".$ajdem_categories.",".$maxlines_single_summary.",".$ajanswerlist.",".$ajcategorysortinv.",".$ajblocksort.",".$ajsolo.",".$ajmaxcount.")";
       $buttontext = ($categorysort == "true") ? $foodle_acc_input."&nbsp;>" : $foodle_column_sort_title."&nbsp;>";   // for AJAX call (do it the other way round)
     }
     $switch_sort = ($blocksort == "true") ? "" : "<div class='foodle-sort-button-gap'></div><a style='text-decoration:none;' href='".$ajax_call."'><p class='foodle-sort-button'>".$buttontext."</p></a>"; // allow or disallow change of sorting
-  
+
+    $show_vote_date = ( ( ( current_user_can('manage_options') ) && ( $foodle_show_vote_date_admins ) ) || ( ( $is_special_view ) && ( $foodle_show_vote_date_specview ) ) );
+    $show_vote_time = ( ( ( current_user_can('manage_options') ) && ( $foodle_show_vote_time_admins ) ) || ( ( $is_special_view ) && ( $foodle_show_vote_time_specview ) ) );
+
     $date = __('Date','foodle-for-democracy-poll');
     $datecolumnheader = ( ! $show_date ) ? $date."<br /><span style='color:#540450; font-weight:normal; font-size:1.0em;'>(".__('hidden','foodle-for-democracy-poll').")</span>" : $date;
-    $datecolumn =  ( ( $show_date ) || ( ( $is_special_view ) && ( ! $solo_store_for_real_solo ) ) ) ? "<th class='foodle-datcol-header'><div class='foodle-vertical'>".$datecolumnheader."</div></th>" : "";
+    $datecolumn = ( ( $show_date ) || ( $show_vote_date ) ) ? "<th class='foodle-datcol-header'><div class='foodle-vertical'>".$datecolumnheader."</div></th>" : "";
     $categorycolumn = ( $show_category ) ? "<th class='foodle-category-header'>".str_replace('••', '', $foodle_column_category_name)."</th>" : "";
     $out1 .= "<tr><th class='foodle-voters-header'>".__('Participants','foodle-for-democracy-poll');
     if ( $categorysort ) $out1 .= "<p class='foodle-sort-is'>(".$foodle_column_sort_title.")</p>".$switch_sort."</th>".$datecolumn.$categorycolumn; else $out1 .= "<p class='foodle-sort-is'>(".$foodle_acc_input.")</p>".$switch_sort."</th>".$datecolumn.$categorycolumn;
@@ -292,6 +301,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
         $foodle_user_info = (object) [
           'roles' => array(),
           'display_name' => $foodle_unknown_user,
+          'user_email' => '',
         ];
       }
 
@@ -308,7 +318,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
       update_option('foodle_dem_categories', $foodle_dem_categories, 'yes');
     }
 
-    // Check if marked users are not to be counted anyway (i.e. jast for title row: option says to not count marked voters)
+    // Check if marked users are not to be counted anyway (i.e. just for title row: option says to not count marked voters)
     if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['count_marked_voters'][$dem_id]) ) && ( ! get_option('foodle_dem_categories')['count_marked_voters'][$dem_id] ) ) {
       $count_voters = false;
     }
@@ -317,7 +327,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
     }
 
     foreach ($wpdb->get_results("SELECT * FROM $wpdb->democracy_log WHERE qid = ".$dem_id." ORDER BY date DESC") as $participation) {
-      if ( current_user_can('manage_options') )
+      if ( $show_vote_time )
         $dem_vote_date = date_i18n('d.m.y', strtotime($participation->date))."<br>".date_i18n('H:i', strtotime($participation->date));
       else
         $dem_vote_date = date_i18n('d.m.y', strtotime($participation->date));
@@ -328,6 +338,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
         $foodle_user_info = (object) [
           'roles' => array(),
           'display_name' => $foodle_unknown_user,
+          'user_email' => '',
         ];
       }
 
@@ -342,8 +353,11 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
         $count_voter = true;
       }
 
-      $name = "&nbsp;&nbsp;&nbsp;".str_replace ( " " , "&nbsp;" , $foodle_user_info->display_name )."&nbsp;&nbsp;&nbsp;";
-
+      $email = $foodle_user_info->user_email;
+      if ( ( strlen($email) > 0 ) && ( ( ( current_user_can('manage_options') ) && ( $foodle_email_link_admins ) ) || ( (! current_user_can('manage_options') ) && ( $foodle_email_link_non_admins ) ) ) )
+        $name = "&nbsp;&nbsp;&nbsp;<a href='mailto:".$email."'>".str_replace ( " " , "&nbsp;" , $foodle_user_info->display_name )."</a>&nbsp;&nbsp;&nbsp;";
+      else
+        $name = "&nbsp;&nbsp;&nbsp;".str_replace ( " " , "&nbsp;" , $foodle_user_info->display_name )."&nbsp;&nbsp;&nbsp;";
       $answer_numbers = explode(",",$participation->aids);
       $participant_count += 1;
 
@@ -380,7 +394,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
 
       $line += 1;
       $foodle_entry = get_user_meta($foodle_user_id, foodle_fieldname_to_meta_name($foodle_column_category_name), true);
-      $datecolumn = ( ( $show_date ) || ( ( $is_special_view ) && ( ! $solo_store_for_real_solo ) ) ) ? "<td><div class='foodle-vertical'>".$dem_vote_date."</div></td>" : "";
+      $datecolumn = ( ( $show_date ) || ( $show_vote_date ) ) ? "<td><div class='foodle-vertical'>".$dem_vote_date."</div></td>" : "";
       $categorycolumn = ( $show_category ) ? "<td>".str_replace(' ', '&nbsp;', $foodle_entry)."</td>" : "";
       if ( $is_to_be_marked ) {
         if ( ( ( $count_voters ) && ( $maxcount != 0 ) && ( $is_in ) ) || ( ( $count_voters ) && ( $maxcount == 0 ) ) )
@@ -480,11 +494,11 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
             }
           } else {
             if ($participant_count % 2 == 0) {
-              $out = "<td class='".$bg_c."'><IMG class='foodle-tick' SRC='".plugin_dir_url(__FILE__)."img/tick_1.png' height='22' width='22'></td>";
+              $out = "<td class='".$bg_c."'><div style='hight:0px; line-height:0px; opacity:0%;'>1</div><IMG class='foodle-tick' SRC='".plugin_dir_url(__FILE__)."img/tick_1.png' height='22' width='22'></td>";
               $out2 .= $out;
               if ( $categorysort ) $answerlines[$line][1] .= $out;
             } else {
-              $out = "<td class='".$bg_c."'><IMG class='foodle-tick'  SRC='".plugin_dir_url(__FILE__)."img/tick_1.png' height='22' width='22'></td>";
+              $out = "<td class='".$bg_c."'><div style='hight:0px; line-height:0px; opacity:0%;'>1</div><IMG class='foodle-tick'  SRC='".plugin_dir_url(__FILE__)."img/tick_1.png' height='22' width='22'></td>";
               $out2 .= $out;
               if ( $categorysort ) $answerlines[$line][1] .= $out;
             }
@@ -523,8 +537,9 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
       if ( ! $maxcount == 0 ) $maxcount_answer = 1;
     }
 
-    $col_span = ( ( $show_date ) || ( ( $is_special_view ) && ( ! $solo_store_for_real_solo ) ) ) ? "3" : "2";
+    $col_span = ( ( $show_date ) || ( $show_vote_date ) ) ? "3" : "2";
     $col_span = ( $categorycolumn ) ? $col_span : $col_span - 1 ;
+    $col_span_u = ( ( ! $dem_categories ) && ( $answerlist ) ) ? $col_span + 1 : $col_span ;
 
     // Check if marked users are not to be counted (i.e. jast for title row: option says to not count marked voters)
     if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['count_marked_voters'][$dem_id]) ) && ( ! get_option('foodle_dem_categories')['count_marked_voters'][$dem_id] ) ) {
@@ -534,7 +549,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
       $count_voters = true;
     }
 
-    $only = "<br>".__("only","foodle-for-democracy-poll")."<br><div class='foodle-cell-is-in' style='margin:0px; padding:4px; border:2px solid lightgrey;'><IMG class='foodle-tick' style='margin:0px; padding:0px;' SRC='".plugin_dir_url(__FILE__)."img/tick_1.png' height='16' width='16'></div>";
+    $only = "<br>".__("only","foodle-for-democracy-poll")."<br><div class='foodle-cell-is-in' style='margin:0px; padding:4px; border:2px solid lightgrey;'><div style='hight:0px; line-height:0px; opacity:0%;'>1</div><IMG class='foodle-tick' style='margin:0px; padding:0px;' SRC='".plugin_dir_url(__FILE__)."img/tick_1.png' height='16' width='16'></div>";
 
     if ($maxcount != 0 ) // the definition in these 4 lines will remain valid only if ( $answerlist )
       $max_p = "<span style='font-size:1em; margin-left:auto; margin-right:auto'><strong>max.&nbsp;".$maxcount.$only."</strong></span>";
@@ -545,9 +560,14 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
 
     $participated = __('participated','foodle-for-democracy-poll');
 
-    $count_text = '<p style="font-size:0.85em;"><br>(';
-    $count_text .= ( $count_voters ) ? __('Righthand column sums <u>in</u>clude marked voters','foodle-for-democracy-poll') : __('Righthand column sums <u>exclude</u> marked voters','foodle-for-democracy-poll') ;
-    $count_text .= ')</p>';
+    $count_text = '';
+    if ( ! $answerlist ) {
+      $count_text = '<p style="font-size:0.85em;">';
+      $count_text .= '(';
+      $count_text .= ( $count_voters ) ? ''.__('Righthand column sums <u>in</u>clude marked voters','foodle-for-democracy-poll') : __('Righthand column sums <u>exclude</u> marked voters','foodle-for-democracy-poll') ;
+      $count_text .= ')';
+      $count_text .= '</p>';
+    }
 
     $outsumo .= "<tr>";
     $outsumo .= "<td class='foodle-info-rows' colspan=".$col_span."><strong>".$participated.":&nbsp;&nbsp;".$participant_count."</strong>".$count_text."</td>";
@@ -569,7 +589,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
     $outsumo .= "</tr>";
 
     $outsumu .= "<tr>";
-    $outsumu .= "<td class='foodle-info-rows' rowspan=2 colspan=".$col_span."><strong>".$participated.":&nbsp;&nbsp;".$participant_count."</strong>".$count_text."</td>";
+    $outsumu .= "<td class='foodle-info-rows' rowspan=2 colspan=".$col_span_u."><strong>".$participated.":&nbsp;&nbsp;".$participant_count."</strong>".$count_text."</td>";
     if ( $answerlist ) {
       if ( $max_p != '' ) $outsumu .= "<td class='foodle-cell-is-in'>".$max_p."</td>";
     } else {
@@ -635,11 +655,25 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
       $out3 .= '</tr>';
     }
     $out3 .= '</tbody></table>';
+    $foodle_download_help = ( $foodle_frontend_tooltips ) ? " foodle_tooltip='".sprintf(__('Download the %s table to Excel format (Beta).<br>Excel will complain for format issues.<br>Just hit "OK" for loading into Excel!','foodle-for-democracy-poll'),$foodle_title)."'" : "";
+    $out3 .= '<a style="text-decoration:none;" href="javascript:foodle_table2excel_'.$foodle_private_token.'();"><span '.$foodle_download_help.' class="foodle-download-button">'.__('Download table to XLS-format','foodle-for-democracy-poll').' (Beta)</span></a>';
     $out3 .= "<figcaption><div class='foodle-figcaption' style='font-size:9pt; color:#888888; font-weight:normal;'>(".__('Hint for small screens: horizontal scrolling may be available through trackpad use, screen wiping or arrow keys','foodle-for-democracy-poll').")</div></figcaption>";
     $out3 .= "</figure>";
     $out3 .= "</div></div>";
+    $out3 .= '
+      <script src="//cdn.rawgit.com/rainabba/jquery-table2excel/1.1.2/dist/jquery.table2excel.min.js"></script>
+      <script id="foodle_table2excel" type="text/javascript">
+        function foodle_table2excel_'.$foodle_private_token.'() {
+          var $ = jQuery;
+          $("#'.$foodle_private_token.'").table2excel({
+            name: "Poll-Result",
+            filename: "'.$foodle_title.'-'.__('Table','foodle-for-democracy-poll').'.xls",
+            preserveColors: true
+          });
+        }
+      </script>
+    ';
     if ( ! $ajax ) $out3 .= "<p class='foodle-table-bottom-spacing'></p>";
-
     if ( $participant_count > $maxlines_single_summary ) {
       $out = $out1.$outsumo.$out2.$outsumu.$out3;
     } else {

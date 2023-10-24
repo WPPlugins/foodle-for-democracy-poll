@@ -1,9 +1,9 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.4.0.0 (split version)
- * Last change in plugin version: V1.4.0.0
- * Date: 10.05.2021
- * Tested with plugin version: V2.0.0.5
+ * Last change in plugin version: V2.1.4.2
+ * Date: 28.08.2023
+ * Tested with plugin version: V2.1.7.0
 */
 
 
@@ -33,11 +33,17 @@
 .foodle-tips-table {
   max-width:1045px;
 }
+.foodle-settings-row-hidden {
+  background-size:8px;
+  background-position-y:top;
+  background-position-x:right;
+  background-repeat:no-repeat;
+}
 
 
 /* The Foodle Back-End Tables */
 
-.foodle-meta-table, .foodle-sort-table, .foodle-special-roles-table, .foodle-settings-table, .foodle-tips-table {
+.foodle-meta-table, .foodle-sort-table, .foodle-special-roles-table, .foodle-usage-table, .foodle-settings-table, .foodle-tips-table {
   border: 1px solid grey !important;
   border-collapse: collapse !important;
 }
@@ -54,5 +60,9 @@ tr.foodle-meta-row-above {
 }
 tr.foodle-header-row {
   background-color:#8Db8c6 !important;
+}
+tr.foodle-standard-row {
+    border-top: 1px solid #888888 !important;
+    background-color:#dddddd !important;
 }
 

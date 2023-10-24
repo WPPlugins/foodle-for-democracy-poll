@@ -1,9 +1,9 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.4.0.0 (split version)
- * Last change in plugin version: V1.4.0.0
- * Date: 10.05.2021
- * Tested with plugin version: V2.0.0.5
+ * Last change in plugin version: V2.1.6.1 (added font-size)
+ * Date: 24.10.2023
+ * Tested with plugin version: V2.1.7.0
 */
 
 
@@ -15,6 +15,7 @@
   border:1px solid grey;
   border-radius:6px;
   background:FloralWhite;
+  font-size: 10pt;
   padding:4px;
   z-index:999999998;
 }
@@ -28,6 +29,7 @@
   border:1px solid darkred;
   border-radius:6px;
   background:LemonChiffon;
+  font-size: 10pt;
   padding:4px;
   z-index:999999999;
 }
