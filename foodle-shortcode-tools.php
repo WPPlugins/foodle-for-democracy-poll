@@ -4,7 +4,7 @@
  * @since V1.0.0.0 (file separation @since V1.5.1.0)
  * Last change in plugin version: V1.7.3.2
  * Date: 31.01.2023
- * Tested with plugin version: V2.1.7.0
+ * Tested with plugin version: V2.2.0.5
 */
 
 if(!defined('ABSPATH')) die(); // no direct access

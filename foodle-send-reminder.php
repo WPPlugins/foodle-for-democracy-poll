@@ -2,9 +2,9 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.1.0.0
- * Last change in plugin version: V1.5.5.6
- * Date: 18.10.20212
- * Tested with plugin version: V2.1.7.0
+ * Last change in plugin version: V2.2.0.1 (Introduced roles concerned per Foodle in row 92)
+ * Date: 20.11.2023
+ * Tested with plugin version: V2.2.0.5
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
@@ -78,13 +78,18 @@ function foodle_php_send_email() {
           }
         }
 
+        // Get the array with the related roles concerned for this reminder from the democracy_q database (filled by Foodle)
+        $sql = "SELECT * FROM $wpdb->democracy_q WHERE id={$reminder_id}";
+        $foodle_roles_concerned = maybe_unserialize($wpdb->get_row($sql)->roles_concerned); // if not yet filled
+        if ( ! is_array($foodle_roles_concerned) ) $foodle_roles_concerned = array(); // if not yet filled
+
         foreach($users as $user_id) { // determine the list of addressees and exclude individuals or roles as defined
           $check_id = $user_id->ID;
           $is_to_be_reminded = true;
           $foodle_userinfo = get_userdata($check_id);
 
           $foodle_user_roles = (array)$foodle_userinfo->roles; // these two lines eliminate users who already voted and special functions, which shall not be reminded
-          $is_to_be_reminded = ( ( ! in_array($check_id, $id_answered_list) ) && ( ! in_array($check_id, $foodle_special_functions) ) && ( count(array_intersect($foodle_special_functions, $foodle_user_roles)) == 0 ) );
+          $is_to_be_reminded = ( ( ! in_array($check_id, $id_answered_list) ) && ( ! in_array($check_id, $foodle_special_functions) ) && ( count(array_intersect($foodle_special_functions, $foodle_user_roles)) == 0 ) && ( ( count(array_intersect($foodle_roles_concerned, $foodle_user_roles)) !== 0 ) || ( $foodle_roles_concerned == array() ) ) );
 
           if ( $is_to_be_reminded ) {
             $empfaenger[] = $check_id; // list the required addressees

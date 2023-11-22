@@ -1,9 +1,9 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.4.0.0 (split version)
- * Last change in plugin version: V2.1.4.2
- * Date: 28.08.2023
- * Tested with plugin version: V2.1.7.0
+ * Last change in plugin version: V2.2.0.4 (Introduced classes foodle-meta-row and foodle-functions-row)
+ * Date: 20.11.2023
+ * Tested with plugin version: V2.2.0.5
 */
 
 
@@ -47,10 +47,6 @@
   border: 1px solid grey !important;
   border-collapse: collapse !important;
 }
-tr.foodle-meta-row-above {
-  border-top: 1px solid grey !important;
-  background-color:LightBlue !important;
-}
 .foodle-tips-table th, .foodle-tips-table td {
   border: 1px solid #888888 !important;
   padding: 10px !important;
@@ -62,6 +58,18 @@ tr.foodle-header-row {
   background-color:#8Db8c6 !important;
 }
 tr.foodle-standard-row {
+    border-top: 1px solid #888888 !important;
+    background-color:#dddddd !important;
+}
+tr.foodle-meta-row-above {
+  border-top: 0px solid #888888 !important;
+  background-color:LightBlue !important;
+}
+tr.foodle-meta-row {
+    border-top: 1px solid #888888 !important;
+    background-color:#dddddd !important;
+}
+tr.foodle-functions-row {
     border-top: 1px solid #888888 !important;
     background-color:#dddddd !important;
 }

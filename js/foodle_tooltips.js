@@ -3,7 +3,7 @@
  * @since V1.1.0.0
  * Last change in plugin version: V1.8.6.1 (ttwarning position changed to avoid flickering at right borders)
  * Date: 03.03.2023
- * Tested with plugin version: V2.1.7.0
+ * Tested with plugin version: V2.2.0.5
 */
 
 var $ = jQuery;

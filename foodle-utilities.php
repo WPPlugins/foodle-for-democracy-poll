@@ -4,7 +4,7 @@
  * @since V1.0.0.0 (file separation @since V1.5.1.0)
  * Last change in plugin version: V2.1.7.0 // Check for administrator by 'manage_options' rather than 'administrator', if selected: add valid voter email link for administrators or non-admins, Column sums content remark does not appear with answer lists, selectable vote date, hour for admins & format corrections, table download(Beta) incl. a tooltip and switchabe tooltips.
  * Date: 24.10.2023
- * Tested with plugin version: V2.1.7.0
+ * Tested with plugin version: V2.2.0.5
 */
 
 if(!defined('ABSPATH')) die(); // no direct access

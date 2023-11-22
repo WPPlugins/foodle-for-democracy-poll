@@ -16,13 +16,13 @@
  *
  * Licence: GPLv2 or later
  *
- * Version: 2.1.7.0
- * Date: 24.10.2023
+ * Version: 2.2.0.5
+ * Date: 20.11.2023
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
 
-const FOODLE_VERSION = '2.1.7.0';
+const FOODLE_VERSION = '2.2.0.5';
 global $foodle_title;                   // just the administrator's choice
 global $foodle_admin_menu_color;        // color value
 global $foodle_help_tooltips;           // boolean
@@ -239,12 +239,15 @@ function foodle_for_democracy_poll_activate() {
   // Add the Foodle capability to the Administrator, in case
     if ( ! get_role( 'administrator' )->has_cap( 'manage_foodle' ) ) wp_roles()->add_cap( 'administrator', 'manage_foodle' );
 
-  // Add column to democracy_q, in case
+  // Add columns 'in_foodles' and 'roles_concerned' to democracy_q, in case
   global $wpdb;
   $table_name = $wpdb->prefix . 'democracy_q';
+  require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
   $column_name = 'in_foodles';
   $create_ddl = "ALTER TABLE $table_name ADD $column_name TEXT NOT NULL DEFAULT '';";
-  require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
+  maybe_add_column($table_name, $column_name, $create_ddl);
+  $column_name = 'roles_concerned';
+  $create_ddl = "ALTER TABLE $table_name ADD $column_name TEXT NOT NULL DEFAULT '';";
   maybe_add_column($table_name, $column_name, $create_ddl);
 }
 register_activation_hook( __FILE__, 'foodle_for_democracy_poll_activate' );
@@ -260,12 +263,15 @@ if ( $foodle_version !== FOODLE_VERSION ) {
     if ( ! get_option('foodle_democracy_post_usage') ) update_option('foodle_democracy_post_usage', array(), 'yes');
     if ( ! get_option('foodle_foodle_post_usage') ) update_option('foodle_foodle_post_usage', array(), 'yes');
 
-    // Add column to democracy_q, in case
+    // Add columns 'in_foodles' and 'roles_concerned' to democracy_q, in case
     global $wpdb;
     $table_name = $wpdb->prefix . 'democracy_q';
+    require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
     $column_name = 'in_foodles';
     $create_ddl = "ALTER TABLE $table_name ADD $column_name TEXT NOT NULL DEFAULT '';";
-    require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
+    maybe_add_column($table_name, $column_name, $create_ddl);
+    $column_name = 'roles_concerned';
+    $create_ddl = "ALTER TABLE $table_name ADD $column_name TEXT NOT NULL DEFAULT '';";
     maybe_add_column($table_name, $column_name, $create_ddl);
 
     // Set the new Foodle_version
@@ -328,11 +334,14 @@ function foodle_for_democracy_poll_uninstall() {
   $foodle_timestamp = wp_next_scheduled( 'foodle_cron_hook' );
   wp_unschedule_event( $foodle_timestamp, 'foodle_cron_hook' );
 
-  // Remove column 'in_foodles' from database 'democracy_q' (if it exists)
+  // Remove columns 'in_foodles' and 'roles_concerned' from database 'democracy_q' (if it exists)
   $table_name = $wpdb->prefix . 'democracy_q';
+  require_once(ABSPATH . 'wp-admin/install-helper.php');
   $column_name = 'in_foodles';
   $drop_ddl = "ALTER TABLE $table_name DROP $column_name;";
-  require_once(ABSPATH . 'wp-admin/install-helper.php');
+  maybe_drop_column($table_name, $column_name, $drop_ddl);
+  $column_name = 'roles_concerned';
+  $drop_ddl = "ALTER TABLE $table_name DROP $column_name;";
   maybe_drop_column($table_name, $column_name, $drop_ddl);
 }
 register_uninstall_hook( __FILE__, 'foodle_for_democracy_poll_uninstall' );
@@ -375,6 +384,7 @@ add_action('wp_footer', 'modify_admin_submenu_colors',9999999); // Let it work a
 
 function foodle_add_category_selection_to_democracy_poll() {
   global $wpdb;
+  global $wp_roles;
   global $foodle_title;
   global $foodle_sorting;
   global $foodle_help_tooltips;
@@ -387,6 +397,7 @@ function foodle_add_category_selection_to_democracy_poll() {
   $foodle_show_refresh_button_not_voted = __('Show refresh button <u>before</u> voting','foodle-for-democracy-poll');
   $foodle_count_marked_voters = __('Count marked voters in the answer column sum','foodle-for-democracy-poll');
   $foodle_delete_poll_IP_addresses = __('Prevent from storing voter IP addresses for this poll','foodle-for-democracy-poll');
+  $foodle_select_roles_concerned = __('Select the roles concerned for this Foodle (none selected = all roles)','foodle-for-democracy-poll');
 
   // Check, whether this is invoked from saving the foodle poll settings and react accordingly
   $poll_id = "undefined";
@@ -437,6 +448,7 @@ function foodle_add_category_selection_to_democracy_poll() {
   $foodle_count_marked_voters_help = ( $foodle_help_tooltips ) ? " foodle_tooltip='".__('Decide whether or not to count marked voters<br>in the total sum of an answer column.','foodle-for-democracy-poll')."'" : "";
   $foodle_send_category_selection = ( $foodle_help_tooltips ) ? " foodle_tooltip='".__('Submit your Foodle category & parameter<br>selections with this button.','foodle-for-democracy-poll')."'" : "";
   $foodle_delete_poll_IP_adresses_help = ( $foodle_help_tooltips ) ? " foodle_tooltip='".__("When set, IP addresses will not be stored for this poll, preserving<br>full functionality even when voters have the same IP address.<br>Logging and IP storage of Democracy Poll must remain activated!","foodle-for-democracy-poll")."'" : "";
+  $foodle_select_roles_concerned_help = ( $foodle_help_tooltips ) ? " foodle_tooltip='".__("Select the roles concerned for this Foodle.<br>The selected roles are typically used for the reminder emails and for statistics.<br>You might want to use this feature for polls, which just concern selected roles.<br>For backward compatibility, with no role selected, all roles are considered concerned.","foodle-for-democracy-poll")."'" : "";
   $foodle_log_and_ip_help = ( $foodle_help_tooltips ) ? __("<strong>This is mandatory for Foodle to work!</strong><br>In order to overcome the restrictions<br>when voting with the same IP address,<br>you can prohibit IP address storage<br>for each poll individually.","foodle-for-democracy-poll") : ""; // special format due to introduction by .attr("foodle_tooltip","...")
   $foodle_registered_only_help = ( $foodle_help_tooltips ) ? __("Whether you select this one here as a general selection,<br>do this individually in each poll admin page or alternatively<br>only provide Foodle on pages accessible<br>just for registered users:<br><strong>The Foodle shortcode only makes sense for registered<br>voters! All other features will of course work :).</strong>","foodle-for-democracy-poll") : ""; // special format due to introduction by .attr("foodle_tooltip","...")
   $foodle_registered_only_alt_help = ( $foodle_help_tooltips ) ? __("Whether you select this one here individually, do this<br>generally in the democracy settings or alternatively<br>only provide Foodle on pages accessible<br>just for registered users:<br><strong>The Foodle shortcode only makes sense for registered<br>voters! All other features will of course work :).</strong>","foodle-for-democracy-poll") : ""; // special format due to introduction by .attr("foodle_tooltip","...")
@@ -501,6 +513,21 @@ function foodle_add_category_selection_to_democracy_poll() {
     <label".$foodle_count_marked_voters_help."><input type='checkbox' name='democracy_count_marked_voters' value='yes'".$democracy_count_marked_voters_checked."/><strong>".$foodle_count_marked_voters."</strong></label>
     <br><br>
     <label".$foodle_delete_poll_IP_adresses_help."><input type='checkbox' name='democracy_delete_poll_IP_addresses' value='yes'".$democracy_delete_poll_IP_addresses_checked."/><strong>".$foodle_delete_poll_IP_addresses."</strong></label>
+    <br><br>
+    <label".$foodle_select_roles_concerned_help."><strong>".$foodle_select_roles_concerned."</strong><br>
+    <select style='font-size:0.8em;' id='foodle-roles-concerned' name='foodle_roles_concerned[]' size='10' multiple>";
+  $sql = "SELECT * FROM $wpdb->democracy_q WHERE id={$poll_id}";
+  $current_roles_concerned = maybe_unserialize($wpdb->get_row($sql)->roles_concerned); // if not yet filled
+  if ( ! is_array($current_roles_concerned) ) $current_roles_concerned = array(); // if not yet filled
+  foreach ( $wp_roles->role_names as $foodle_role_key=>$foodle_role_value) {
+    $foodle_role_selected = ( in_array($foodle_role_key,$current_roles_concerned) ) ? "selected='selected'" : "";
+    $foodle_dem_poll_form .= "<option value='".$poll_id."|".$foodle_role_key."' ".$foodle_role_selected.">"._x($foodle_role_value,'User role')."</option>";
+  }
+  // Add a hidden field to identify the roles selection, even if no role was selected. A bit redundant, as no entry in the database equals an empty array entry.
+  $foodle_dem_poll_form .= "
+    </select>
+    <input type='hidden' name='foodle_roles_concerned[]' value='".$poll_id."|*'/>
+    </label>
     <br><br><br>
     <input type='hidden' name='democracy_url' value='\" + window.location.href + \"'/>
     <input".$foodle_send_category_selection." type='submit' class='button-primary' name='select_poll_categories' value='".__('Submit category & parameter selection','foodle-for-democracy-poll')."...'";
@@ -1449,9 +1476,27 @@ function foodle_admin_page_callback() {
             $foodle_dem_categories['category_column'][$poll_id] = sanitize_text_field($_POST['foodle_dem_category_column']);
           else
             $foodle_dem_categories['category_column'][$poll_id] = '';
+          $foodle_roles_concerned_selection = false;
+          if ( isset($_POST['foodle_roles_concerned']) ) {
+            $sanitized_foodle_roles_array = array();
+            $poll_id = 0;
+            foreach ( $_POST['foodle_roles_concerned'] as $selected_foodle_role ) {
+              $foodle_role_sanitized = sanitize_text_field($selected_foodle_role);
+              if ( $poll_id == 0 ) $poll_id = (int)substr($foodle_role_sanitized, 0, strpos($foodle_role_sanitized, '|'));
+              $foodle_role = substr($foodle_role_sanitized, strpos($foodle_role_sanitized, '|') + 1);
+              if ( $foodle_role != "*" ) $sanitized_foodle_roles_array[] = $foodle_role;
+            }
+            $sanitized_foodle_roles_array_serialized = serialize($sanitized_foodle_roles_array);
+            $sql = "SELECT * FROM $wpdb->democracy_q WHERE id={$poll_id}";
+            $current_roles_concerned = $wpdb->get_row($sql)->roles_concerned;
+            if ( $current_roles_concerned == "") $current_roles_concerned = serialize(array()); // Make sure that the change from an unfilled database field to a serialized empty array is not recognized as a change in content.
+            $sql = "UPDATE $wpdb->democracy_q SET roles_concerned='{$sanitized_foodle_roles_array_serialized}' WHERE id={$poll_id}";
+            $wpdb->query($sql);
+            if ( $current_roles_concerned !== $sanitized_foodle_roles_array_serialized ) $foodle_roles_concerned_selection = true;
+          }
         }
         foodle_pwx_admin_notice__info('<p><span style="vertical-align:160%;">'.$update_in_progress.'...&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <img src="'.plugin_dir_url(__FILE__).'img/loader.gif"></p>');
-        if ( update_option('foodle_dem_categories', $foodle_dem_categories, 'yes') ) // store it, check success and jump back with the news as GET parameters...
+        if ( ( update_option('foodle_dem_categories', $foodle_dem_categories, 'yes') ) || ( $foodle_roles_concerned_selection ) ) // store it, check success and jump back with the news as GET parameters...
           echo '<script type="text/javascript">window.location.href="'.$democracy_url.'&foodle_dem_edit=foodle_changed"</script>';
         else
           echo '<script type="text/javascript">window.location.href="'.$democracy_url.'&foodle_dem_edit=foodle_unchanged"</script>';
@@ -1470,7 +1515,7 @@ function foodle_admin_page_callback() {
     }
     $foodle_dummy_post = new foodle_dummy_post;
     foodle_check_shortcode_presence(0, $foodle_dummy_post, '');
-    $foodle_admin_notice = __('The shortcode usage update was triggered successfully','foodle-for-democracy-poll').'.';
+    $foodle_admin_notice = __('The shortcode usage update was performed successfully','foodle-for-democracy-poll').'.';
     foodle_pwx_admin_notice__success('<p>'.$foodle_admin_notice.'</p>');
   }
 
@@ -2169,7 +2214,6 @@ function foodle_define_metafields() {
     $column_category_checked = '';
     $required = ''; // no requirement at this time, maybe in a later plugin version
     if ($foodle_meta_count == 0) {
-      $foodle_background = 'background-color:LightBlue;';
       $foodle_del_button_style = 'opacity:0.1; cursor:not-allowed;';
       $foodle_del_button_attr = 'disabled="disabled"';
       if ( $foodle_number_of_rows == 1 ) { // just one row existing
@@ -2186,7 +2230,6 @@ function foodle_define_metafields() {
       $foodle_regrep_style = 'opacity:0.2; cursor:not-allowed;';
       $foodle_regrep_attr = 'readonly="readonly"';
     } else {
-      $foodle_background = 'background-color:#dddddd;';
       $foodle_del_button_style = 'opacity:1.0; cursor:pointer;';
       $foodle_del_button_attr = '';
       if ( $foodle_meta_count + 1 == $foodle_number_of_rows ) { // the last row
@@ -2223,11 +2266,11 @@ function foodle_define_metafields() {
     $foodle_field_types = array('foodle-date','date','time','datetime-local','number','tel','email','url','range');
 
     if ($foodle_meta_count == 0 ): ?>
-          <tr class="foodle-meta-row" style="border-top: 0px solid #888888; <?php echo $foodle_background; ?>" id="foodle-meta-row-<?php echo $foodle_meta_count ?>">
+          <tr class="foodle-meta-row-above" id="foodle-meta-row-<?php echo $foodle_meta_count ?>">
     <?php
     else:
     ?>
-          <tr class="foodle-meta-row" style="border-top: 1px solid #888888; <?php echo $foodle_background; ?>" id="foodle-meta-row-<?php echo $foodle_meta_count ?>">
+          <tr class="foodle-meta-row" id="foodle-meta-row-<?php echo $foodle_meta_count ?>">
     <?php
     endif
     ?>
@@ -2959,7 +3002,7 @@ function foodle_set_special_roles_users() {
       }
     }
   ?>
-          <tr class="foodle-standard-row" id="foodle-functions-row-<?php echo $foodle_meta_count ?>">
+          <tr class="foodle-functions-row" id="foodle-functions-row-<?php echo $foodle_meta_count ?>">
             <td style="padding: 10px 10px;">
               <div class="foodle-special-roles-handle" style="cursor:move; margin:auto; width:18px; height:16px; background-size:contain; background-image: url('<?php echo plugin_dir_url(__FILE__).'img/move_sm.png'; ?>');" <?php echo $help_dragging_su_rows ?>></div>
             </td>

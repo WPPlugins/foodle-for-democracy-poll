@@ -5,7 +5,7 @@ Tags: democracy, poll, interactive, choir, feedback
 Requires at least: 4.3
 Tested up to: 6.4
 Requires PHP: 7.4
-Stable tag: 2.1.7.0
+Stable tag: 2.2.0.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,7 @@ This plugin can be used by any organization, association, union, society, club o
   <li>Or what could be winning ideas for the next concert stage dress (Democracy Poll with answers to be brought by the voters and be displayed for everyone easy to understand) and would this spread nicely in color on stage, considering the choir's stage order?</li>
 </ul>
 You will surely translate all this into your own environment and your own needs...
+<strong>New from version 2.2.0.0: Selection of roles is now possible for polls in order to easier control reminder emails and statistics.</strong>
 
 <strong>Main feature</strong> is the Foodle shortcode, which allows to display poll results in a configurable table format. Alongside the Democracy Poll shortcode, it will display the results interactively by use of AJAX communication.
 However, it can as well be used independently to just display poll results.
@@ -83,6 +84,7 @@ Together with the WordPress comments function in pages or posts, this can be con
   <li>In each poll edit page, you may decide whether to display an AJAX refresh button in the results displays (voted and/or not voted)</li>
   <li>In each poll edit page, you may decide whether to have marked users to be counted (columns sums and first-come-first-serve answers)</li>
   <li>In each poll edit page, you may decide whether to prevent from storing the voters' IP adresses for this poll in order to preserve full functionality even when voters share the same IP address.<br><strong>Reminder:</strong> Democracy Poll's logging and IP storing option must remain activated in order for Foodle to work!</li>
+  <li>In each poll edit page, you may select the user roles for which the related poll is intented. This will be used (alongside other Foodle settings for users/roles) for email reminders and statistics.</li>
   <li>In the graphical poll results, a text will indicate the voter's choice(s)</li>
   <li>You can choose to avoid the vote expiry on polls lasting longer than 12 months</li>
   <li>The use of shortcodes is now possible inside the Democracy Poll's own text field located underneath the very poll</li>
@@ -123,6 +125,25 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 11. User profile extract
 
 == Changelog ==
+
+= 2.2.0.5 =
+* (Tweak) The role names will now be translated (as far as available) at selection as roles concerned for each Foodle.
+
+= 2.2.0.4 =
+* (Fix) Corrected the behaviour of the Special Roles & Users table (when adding and deleting lines).
+* (Tweak) A few optimizations in backend CSS.
+
+= 2.2.0.3 =
+* (Fix) Minor improvement regarding the backend Foodle status messages.
+
+= 2.2.0.2 =
+* (Fix) A micro bug fix.
+
+= 2.2.0.1 =
+* (Fix) A minor bug fix.
+
+= 2.2.0.0 =
+* (New) Introduced a role selection per Foodle in order to determine the related roles concerned (e.g. for reminders). No selection = all roles are concerned for the Foodle (for backward compatibility).
 
 = 2.1.7.0 =
 * (New) Foodle front-end tooltips can be switched on and of in the foodle settings (this does not influence the administrator's individual use of the tooltip function provided by Foodle).
