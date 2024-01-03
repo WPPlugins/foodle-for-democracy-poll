@@ -1,0 +1,208 @@
+<?php
+/*
+ * Author: Michael Finkenberger
+ * @since V2.3.0.0
+ * Last change in plugin version: V2.3.7.3 (add an admin button to delete all comments for a poll)
+ * Date: 28.12.2023
+ * Tested with the latest plugin version
+*/
+
+if(!defined('ABSPATH')) die(); // no direct access
+
+
+
+function foodle_esc_attr( $foodle_string ) {
+  return str_replace('\\','.',str_replace('&lt;br&gt;','<br>',esc_attr(str_replace("&#39;","´",str_replace("&#039;","´",$foodle_string)))));
+}
+
+
+
+add_shortcode('foodle-comments',function($attr, $content){
+  global $wpdb;
+  global $foodle_title;
+  global $foodle_frontend_tooltips;
+  global $foodle_democracy_id;
+
+  // Not logged in or Foodle id is missing
+  if ( ( ! is_user_logged_in() ) || ( ! isset($attr["id"]) ) ) return;
+
+  $poll_id = $attr["id"];
+  if ( $poll_id == "self" ) $poll_id = $foodle_democracy_id;
+
+  // Define some basic variables related to the democracy database (quit if poll does not exist)
+  $sql = "SELECT * FROM $wpdb->democracy_q WHERE id={$poll_id}";
+  $get_foodle_poll = $wpdb->get_row($sql);
+  if ( ! isset($get_foodle_poll) ) return; // no such poll id
+  $poll_title = $get_foodle_poll->question;
+  $foodle_poll_comments = maybe_unserialize($get_foodle_poll->poll_comments); // if not yet filled
+  if ( $foodle_poll_comments == "") $foodle_poll_comments = array(); // if not yet filled
+  $foodle_roles_concerned = maybe_unserialize($get_foodle_poll->roles_concerned); // if not yet filled
+  if ( $foodle_roles_concerned == "") $foodle_roles_concerned = array(); // if not yet filled
+
+  // Check whether to display the shortcode for the current user
+  $current_user_roles = get_userdata(get_current_user_id())->roles;
+  if ( ( ! $foodle_roles_concerned == array() ) && ( count(array_intersect($foodle_roles_concerned,$current_user_roles)) == 0 ) ) return;
+
+  // Define some basic variables related to the other shortcode parameters
+  $comments_active = true; // default = true
+  if ( isset($attr["comments_active"]) ) $comments_active = ( $attr["comments_active"] === "true" ) ? true : false;
+  $show_comments = true; // default = true
+  if ( isset($attr["show_comments"]) ) $show_comments = ( $attr["show_comments"] === "true" ) ? true : false;
+  $show_date = false; // default = false
+  if ( isset($attr["show_date"]) ) $show_date = ( $attr["show_date"] === "true" ) ? true : false;
+  $show_time = false; // default = false
+  if ( isset($attr["show_time"]) ) $show_time = ( ( $show_date ) && ( $attr["show_time"] === "true" ) ) ? true : false;
+  $edit_comments = false; // default = false
+  if ( isset($attr["edit_comments"]) ) $edit_comments = ( $attr["edit_comments"] === "true" ) ? true : false;
+  $delete_comments = false; // default = false
+  if ( isset($attr["delete_comments"]) ) $delete_comments = ( $attr["delete_comments"] === "true" ) ? true : false;
+
+  /* Get the input if a new comment was submitted */
+  if ( ( isset($_POST['save_poll_comment_'.$poll_id]) ) && ( isset($_POST['foodle_poll_comment_text_'.$poll_id]) ) ) {
+    $foodle_poll_comment_text = nl2br($_POST['foodle_poll_comment_text_'.$poll_id],false);
+    $foodle_poll_comment_text = foodle_esc_attr(html_entity_decode(sanitize_text_field(htmlentities(stripslashes(str_replace('<br><br>','<br>',preg_replace('#\r|\n#','',$foodle_poll_comment_text)))))));
+    if ( $foodle_poll_comment_text != '' )
+      if ( ( isset($_POST['comment_edit_no_'.$poll_id]) ) && ( $_POST['comment_edit_no_'.$poll_id] !== "" ) ) {
+        if ( foodle_esc_attr($foodle_poll_comments[$_POST['comment_edit_no_'.$poll_id]][3]) !== $foodle_poll_comment_text ) {
+          $foodle_poll_comments[$_POST['comment_edit_no_'.$poll_id]] = array(get_current_user_id(),wp_date('j.n.y'),wp_date('G:i'),$foodle_poll_comment_text,true);
+        }
+      }
+      else
+        $foodle_poll_comments[] = array(get_current_user_id(),wp_date('j.n.y'),wp_date('G:i'),$foodle_poll_comment_text,false);
+    $foodle_poll_comments_serialized = serialize($foodle_poll_comments);
+    $sql = "UPDATE $wpdb->democracy_q SET poll_comments='{$foodle_poll_comments_serialized}' WHERE id={$poll_id}";
+    $wpdb->query($sql);
+    unset($_POST['save_poll_comment_'.$poll_id]); // prohibit a second reaction
+  } /* */
+
+  /* Get the input if a comment was deleted */
+  if ( ( isset($_POST['foodle_delete_comment_'.$poll_id]) ) && ( isset($_POST['foodle_delete_row_'.$poll_id]) ) ) {
+    $foodle_delete_row = $_POST['foodle_delete_comment_'.$poll_id];
+    $foodle_poll_comments[$foodle_delete_row][3] = '- - -';
+    $foodle_poll_comments[$foodle_delete_row][4] = false;
+    $foodle_poll_comments_serialized = serialize($foodle_poll_comments);
+    $sql = "UPDATE $wpdb->democracy_q SET poll_comments='{$foodle_poll_comments_serialized}' WHERE id={$poll_id}";
+    $wpdb->query($sql);
+    unset($_POST['foodle_delete_comment_'.$poll_id]); // prohibit a second reaction
+  } /* */
+
+  /* Get the input if all comments were deleted */
+  if ( isset($_POST['foodle_delete_all_comments_'.$poll_id]) ) {
+    $foodle_poll_comments = array();
+    $sql = "UPDATE $wpdb->democracy_q SET poll_comments='' WHERE id={$poll_id}";
+    $wpdb->query($sql);
+    unset($_POST['foodle_delete_all_comments_'.$poll_id]); // prohibit a second reaction
+  }
+
+  $output = "";
+
+  if ( $show_comments ) {
+    $output .= "<p>";
+    if ( count($foodle_poll_comments) == 0 ) {
+      if ( $comments_active ) 
+        $output .= __('No comments for this poll, yet','foodle-for-democracy-poll')."!";
+      else
+        $output .= __('No comments so far for','foodle-for-democracy-poll')." '".$poll_title."'!";
+    } else {
+      $help_edit_comment = ( $foodle_frontend_tooltips ) ? " foodle_tooltip='".__('Edit this comment.<br>The comment background color and<br>date will change to indicate this.','foodle-for-democracy-poll')."'" : "";
+      $help_delete_comment = ( $foodle_frontend_tooltips ) ? " foodle_tooltip='".__('Delete this comment.<br>However, a related note will remain visible.','foodle-for-democracy-poll')."'" : "";
+      $help_delete_all_comments = ( $foodle_frontend_tooltips ) ? " foodle_tooltip='".__('Administrator function:<br>Delete all comments for this poll.<br>Warning: this will be irreversible!','foodle-for-democracy-poll')."'" : "";
+      $output .= "<figure class='foodle-block-table'><table class='foodle-comments-table' id='foodle_comments_table_".$poll_id."'>";
+      $colspan = ( $show_date ) ? 3 : 2;
+      $colspan = ( ( $edit_comments ) || ( $delete_comments ) ) ? $colspan + 1 : $colspan;
+      $output .= "<thead><tr class='foodle-comments-table-headline' id='foodle_comments_table_headline_".$poll_id."'><th colspan='".$colspan."'>".$foodle_title.": '".$poll_title."'</th></tr>";
+      $output .= "<tr class='foodle-comments-table-headline-columns'><th class='foodle-comments-user' style='text-align:center;'>".__('User','foodle-for-democracy-poll')."</th>";
+      if ( $show_date ) $output .= "<th class='foodle-comments-date' style='text-align:center;font-size:0.7em;'>".__('Date','foodle-for-democracy-poll');
+      if ( $show_time ) $output .= "<br>".__('Time','foodle-for-democracy-poll');
+      if ( $show_date ) $output .= "</th>";
+      $delete_all_visible = ( current_user_can('manage_options') ) ? "" : "display:none!important;" ;
+      $output .= "<th class='foodle-comments-comment' style='padding:auto;text-align:center;width:66%;'>".__('Comment','foodle-for-democracy-poll')."<form style='float:right;padding:auto;margin:0px;' action='' method='post'><input type='hidden' name='foodle_delete_all_comments_".$poll_id."' value=''><input ".$help_delete_all_comments." type='image' style='float:right;".$delete_all_visible."padding:auto;margin:0px;opacity:0.9;' width='22px' height='22px' src='".plugin_dir_url(__FILE__)."img/delete_all.png' onclick='return ( confirm(\"".sprintf(__('Administrator function:\nDo you really want to delete all comments for\npoll \"%s\"?\nThis will be irreversible!','foodle-for-democracy-poll'),$poll_title)."\") && confirm(\"".__('Are you really sure?','foodle-for-democracy-poll')."\") )'></form></th>";
+      if ( ( $edit_comments ) || ( $delete_comments ) ) {
+        $output .= "<th class='foodle-comments-edit-delete' style='text-align:center;'>";
+        $output .= "<table class='comment-execute-table' style='border-collapse:collapse;margin:0px;padding:0px;'><tbody><tr>";
+        if ( $edit_comments ) $output .= "<th class='foodle-comments-delete' style='text-align:center;border:none!important;margin:0px!important;padding:0px!important;' ".$help_edit_comment."><img style='display:block;margin:auto;opacity:0.9;' width='22px' height='22px' src='".plugin_dir_url(__FILE__)."img/edit.png'></th>";
+        if ( $delete_comments ) $output .= "<th class='foodle-comments-delete' style='text-align:center;border:none!important;margin:0px!important;padding:0px!important;' ".$help_delete_comment."><img style='display:block;margin:auto;opacity:0.9;' width='22px' height='22px' src='".plugin_dir_url(__FILE__)."img/delete.png'></th>";
+        $output .= "</tr></tbody></table>";
+        $output .= "</th>";
+      }
+      $output .= "</tr></thead>";
+      $comments_row = -1;
+      foreach($foodle_poll_comments as $poll_comment_data) {
+        $comments_row += 1;
+        $poll_commenter = get_userdata($poll_comment_data[0]);
+        if ( ( $poll_comment_data[0] == get_current_user_id() ) && ( $poll_comment_data[3] !== '- - -' ) ) {
+          $foodle_del_comment_attr = "";
+          $foodle_del_comment_style = "opacity:0.75; cursor:pointer;";
+          $foodle_comment_edit = true;
+        } else {
+          $foodle_del_comment_attr = "disabled='disabled'";
+          $foodle_del_comment_style = "opacity:0.1; cursor:not-allowed;";
+          $foodle_comment_edit = false;
+        }
+        $poll_commenter_name = $poll_commenter->display_name;
+        $poll_comment_date = $poll_comment_data[1];
+        $poll_comment_time = $poll_comment_data[2];
+        $poll_comment = foodle_esc_attr($poll_comment_data[3]);
+        if ( isset($poll_comment_data[4]) ) // for backward compatibility
+          $poll_edited = $poll_comment_data[4];
+        else
+          $poll_edited = false;
+        $output .= ( $poll_edited ) ? "<tr class='foodle-comment-edited'>" : "<tr>";
+        $output .= "<td style='text-align:center;'>".$poll_commenter_name."</td>";
+        if ( $show_date ) $output .= "<td style='text-align:center;font-size:0.7em;'>".$poll_comment_date;
+        if ( $show_time ) $output .= "<br>".$poll_comment_time;
+        if ( $show_date ) $output .= "</td>";
+        $output .= "<td style='text-align:left;'>".$poll_comment."</td>";
+        if ( ( $edit_comments ) || ( $delete_comments ) ) {
+          $output .= "<td style='text-align:center;'>";
+          $output .= "<table class='comment-execute-table' style='border-collapse:collapse;margin:0px;padding:0px;'><tbody><tr>";
+          if ( $edit_comments ) {
+            $output .= "<td ".$help_edit_comment." style='border:none!important;margin:0px!important;padding:0px!important;'>";
+            $output .= "<input type='submit' name='foodle_delete_row_".$poll_id."' value='&#9997;' style='margin:0px!important;padding:0px!important;text-align:center;color:white;font-size:13px;font-weight:400;width:20px;height:20px;".$foodle_del_comment_style." background-color:darkgreen; border-radius:20px;' ".$foodle_del_comment_attr."
+              onclick=\"if ( confirm('".__('Are you sure you want to edit your comment?','foodle-for-democracy-poll')."') ) { var $=jQuery; $(this).parents('.foodle-comments-table').find('[style*=\'outline\']').css('outline','none'); $(this).parent().parent().parent().parent().parent().parent().css('outline','2px solid darkgreen'); $('#comment_edit_no_".$poll_id."').val('".$comments_row."'); $('#foodle_poll_comment_text_".$poll_id."').val('".preg_replace('#<br\s*/?>#i', '\n', foodle_esc_attr($foodle_poll_comments[$comments_row][3]))."').focus();
+              var visible_height = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
+              $('html, body').animate({ scrollTop: $('#foodle_poll_comment_title_".$poll_id."').offset().top - ( visible_height / 2 ) }, 2000);
+              $('#foodle_poll_comment_title_pre_".$poll_id."').html('<span style=\'color:darkgreen;\'>(".__('Edit-Mode','foodle-for-democracy-poll').")</span> &nbsp;'); }\">";
+            $output .= "</td>";
+          }
+          if ( $delete_comments ) {
+            $output .= "<td ".$help_delete_comment." style='border:none!important;margin:0px!important;padding:0px!important;'>";
+            $output .= "<form action='' method='post'>";
+            $output .= "<input type='submit' name='foodle_delete_row_".$poll_id."' value='✘' style='margin:0px!important;padding:0px!important;text-align:center;color:white;font-size:13px;font-weight:400;width:20px;height:20px;".$foodle_del_comment_style." background-color:darkred; border-radius:20px;' ".$foodle_del_comment_attr." onclick=\"return confirm('".__('Are you sure you want to delete this comment?\nThis will be irreversible!','foodle-for-democracy-poll')."')\">";
+            $output .= "<input type='hidden' name='foodle_delete_comment_".$poll_id."' value='".$comments_row."'>";
+            $output .= "</form>";
+            $output .= "</td>";
+          }
+          $output .= "</tr></tbody></table>";
+          $output .= "</td>";
+        }
+        $output .= "</tr>";
+      }
+      $output .= "</table>";
+      $output .= "<figcaption><div class='foodle-figcaption' style='font-size:9pt; color:#888888; font-weight:normal;'>(".__('Hint for small screens: horizontal scrolling may be available through trackpad use, screen wiping or arrow keys','foodle-for-democracy-poll').")</div></figcaption>";
+      $output .= "</figure>";
+
+    }
+    $output .= "</p>";
+    $output .= "
+      <script type='text/javascript'>
+        $(document).ready(function() {
+          var $=jQuery;
+          $('#foodle_comments_table_".$poll_id."').parents('div.dem-poll-note').find('#foodle_comments_table_headline_".$poll_id."').remove();
+        });
+      </script>
+    ";
+  }
+
+  if ( $comments_active ) {
+    $output .= '<form action="" method="post">';
+    $output .= '<p style="width:100%;"><label style="width:100%;" id="foodle_poll_comment_title_'.$poll_id.'" for="foodle_poll_comment_text_'.$poll_id.'"><span id="foodle_poll_comment_title_pre_'.$poll_id.'"></span>'.__('New comment for','foodle-for-democracy-poll').' \''.$poll_title.'\'<br>';
+    $output .= '<textarea style="font-size:0.95em;" class="foodle-poll-comment-text" id="foodle_poll_comment_text_'.$poll_id.'" name="foodle_poll_comment_text_'.$poll_id.'" placeholder="'.__('Your comment goes here...','foodle-for-democracy-poll').'" rows="4"></textarea><br>';
+    $output .= '<input type="hidden" id="comment_edit_no_'.$poll_id.'" name="comment_edit_no_'.$poll_id.'" value="">';
+    $output .= '<input type="submit" class="foodle-comments-button" name="save_poll_comment_'.$poll_id.'" value="'.__('Save poll comment','foodle-for-democracy-poll').'..."/>';
+    $output .= '</label></p>';
+    $output .= '</form>';
+  }
+
+	return $output;
+});

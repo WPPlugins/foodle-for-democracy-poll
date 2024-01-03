@@ -1,9 +1,9 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.4.0.0 (split version)
- * Last change in plugin version: V2.1.6.0 (added foodle-download-button)
- * Date: 20.10.2023
- * Tested with plugin version: V2.2.0.5
+ * Last change in plugin version: V2.3.0.0 (added foodle-comments-table and foodle-comments-button)
+ * Date: 28.11.2023
+ * Tested with the latest plugin version
 */
 
 
@@ -274,49 +274,55 @@
 
 
 /* Front-End Download-Button */
-.foodle-download-button {
-  -moz-transition: all 0.06s ease-in-out;
-  -webkit-transition: all 0.06s ease-in-out;
-  -ie-transition: all 0.06s ease-in-out;
-  -ms-transition: all 0.06s ease-in-out;
-  -o-transition: all 0.06s ease-in-out;
-  transition: all 0.06s ease-in-out;
-  transform: none;
-  text-decoration: none;
-  text-align: center;
-  background: #eeeeee;
-  font-size: 7.6pt;
-  color: #444444;
-  text-shadow: 2px 2px 4px grey;
-  box-shadow: 2px 2px 4px grey;
-  border-radius: 8px;
-  margin: 0px;
-  padding: 2px 8px;
-  white-space: nowrap;
+.foodle-download-button, .foodle-comments-button {
+  -moz-transition: all 0.06s ease-in-out !important;
+  -webkit-transition: all 0.06s ease-in-out !important;
+  -ie-transition: all 0.06s ease-in-out !important;
+  -ms-transition: all 0.06s ease-in-out !important;
+  -o-transition: all 0.06s ease-in-out !important;
+  transition: all 0.06s ease-in-out !important;
+  transform: none !important;
+  text-decoration: none !important;
+  text-align: center !important;
+  background: #eeeeee !important;
+  font-size: 7.6pt !important;
+  color: #444444 !important;
+  text-shadow: 2px 2px 4px grey !important;
+  box-shadow: 2px 2px 4px grey !important;
+  border:1px solid #aaffaa!important;
+  border-radius: 8px !important;
+  margin: 0px !important;
+  padding: 2px 8px !important;
+  white-space: nowrap !important;
 }
-.foodle-download-button:hover {
-  -moz-transition: all 0.06s ease-in-out;
-  -webkit-transition: all 0.06s ease-in-out;
-  -ie-transition: all 0.06s ease-in-out;
-  -ms-transition: all 0.06s ease-in-out;
-  -o-transition: all 0.06s ease-in-out;
-  transition: all 0.06s ease-in-out;
-  transform: translate(2px,2px);
-  text-shadow: 0px 0px 0px lightgrey;
-  box-shadow: 1px 1px 2px lightgrey;
-  background: lightgrey;
+.foodle-download-button:hover, .foodle-comments-button:hover {
+  -moz-transition: all 0.06s ease-in-out !important;
+  -webkit-transition: all 0.06s ease-in-out !important;
+  -ie-transition: all 0.06s ease-in-out !important;
+  -ms-transition: all 0.06s ease-in-out !important;
+  -o-transition: all 0.06s ease-in-out !important;
+  transition: all 0.06s ease-in-out !important;
+  transform: translate(2px,2px) !important;
+  text-shadow: 0px 0px 0px lightgrey !important;
+  box-shadow: 1px 1px 2px lightgrey !important;
+  background: lightgrey !important;
 }
-.foodle-download-button:active {
-  box-shadow: 0px 0px 0px #803434;
-  -moz-transition: all 0.06s ease-in-out;
-  -webkit-transition: all 0.06s ease-in-out;
-  -ie-transition: all 0.06s ease-in-out;
-  -ms-transition: all 0.06s ease-in-out;
-  -o-transition: all 0.06s ease-in-out;
-  transition: all 0.06s ease-in-out;
-  transform: translate(4px,4px);
+.foodle-download-button:active, .foodle-comments-button:active {
+  box-shadow: 0px 0px 0px #803434 !important;
+  -moz-transition: all 0.06s ease-in-out !important;
+  -webkit-transition: all 0.06s ease-in-out !important;
+  -ie-transition: all 0.06s ease-in-out !important;
+  -ms-transition: all 0.06s ease-in-out !important;
+  -o-transition: all 0.06s ease-in-out !important;
+  transition: all 0.06s ease-in-out !important;
+  transform: translate(4px,4px) !important;
 }
-
+.foodle-comments-button {
+  background: #eeffee !important;
+}
+.foodle-comments-button:hover {
+  background: #ccffcc !important;
+}
 
 /* Foodle hr Format */
 
@@ -358,8 +364,8 @@
 }
 
 .foodle-table-bottom-spacing { /* Spacing below the Foodle table */
-  height: 60px;
-  line-height: 60px;
+  height: 0px; /* was 60 */
+  line-height: 0px; /* was 60 */
 }
 
 .foodle-info-rows {
@@ -399,26 +405,33 @@
     margin-right: auto !important;
 }
 
-.foodle-table {
+.foodle-table, .foodle-comments-table {
   width: 100% !important;
   margin: 0px !important;
   font-size: 0.72em; /* consolidated here */
   word-break: normal !important; /* To work with themes like "McLuhan" */
 }
-.foodle-table th, .foodle-table td, .foodle-table th:first-child, .foodle-table td:first-child {
+.foodle-table th, .foodle-table td, .foodle-table th:first-child, .foodle-table td:first-child
+.foodle-commments-table th, .foodle-commments-table td, .foodle-commments-table th:first-child, .foodle-commments-table td:first-child {
   padding: 0.4em !important;
   }
-.foodle-table th {
+.foodle-table th, .foodle-comments-table th {
 	color: #500404;
 }
-.foodle-table td {
+.foodle-table td, .foodle-comments-table td {
 	color: #333333;
 }
-.foodle-table th, .foodle-table td {
+.foodle-table th, .foodle-table td, .foodle-comments-table th, .foodle-comments-table td {
 	text-align:center;
 }
-.foodle-table th, .foodle-table td {
+.foodle-table th, .foodle-table td, .foodle-comments-table th, .foodle-comments-table td {
 	border: 1px solid #cccccc !important;
+}
+.foodle-comments-table th {
+  background-color:#f7f7f7;
+}
+.foodle-comments-table td {
+  background-color:#fdfdfd;
 }
 .foodle-vertical {
 	font-size: 0.7em;
@@ -433,7 +446,7 @@
 
 /* Horizontally moveable table for small screens */
 
-figure.foodle-block-table {
+figure.foodle-block-table, figure.foodle-comments-table {
   overflow-x: auto !important;
   overflow-y: hidden !important;
   margin: 1.5em 0px 0px 0px !important;
@@ -504,5 +517,9 @@ figure.foodle-block-table {
 
 .foodle-block-table.is-foodle-stripes tbody tr:nth-child(even) {
   background-color:#ece8e8;
+}
+
+.foodle-comment-edited td {
+  background-color: AliceBlue;
 }
 

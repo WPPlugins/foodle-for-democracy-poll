@@ -4,7 +4,7 @@
  * @since V1.1.0.0
  * Last change in plugin version: V2.2.0.1 (Introduced roles concerned per Foodle in row 92)
  * Date: 20.11.2023
- * Tested with plugin version: V2.2.0.5
+ * Tested with the latest plugin version
 */
 
 if(!defined('ABSPATH')) die(); // no direct access

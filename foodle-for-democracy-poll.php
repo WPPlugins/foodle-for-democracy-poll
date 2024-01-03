@@ -16,20 +16,20 @@
  *
  * Licence: GPLv2 or later
  *
- * Version: 2.2.0.5
- * Date: 20.11.2023
+ * Version: 2.3.7.6
+ * Date: 03.01.2024
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
 
-const FOODLE_VERSION = '2.2.0.5';
+const FOODLE_VERSION = '2.3.7.6';
 global $foodle_title;                   // just the administrator's choice
 global $foodle_admin_menu_color;        // color value
 global $foodle_help_tooltips;           // boolean
 global $foodle_frontend_tooltips;       // boolean
 global $foodle_warnings_removed;        // boolean
 global $foodle_no_safety_query;         // boolean
-global $foodle_democracy_id;            // to store the Democracy id for the link shortcode inside the poll
+global $foodle_democracy_id;            // to store the Democracy Poll id for the link shortcode inside the poll
 global $foodle_undefined_error;         // translated (WordPress action hook 'init')
 global $foodle_sorting;                 // translated (WordPress action hook 'init')
 global $thanks_for_using_foodle;        // translated (WordPress action hook 'init')
@@ -79,85 +79,6 @@ if ( ! get_option('foodle_version') ) {
     $foodle_version = '0';
 } else
     $foodle_version = get_option('foodle_version');
-
-
-
-// ************************************************** Options definitions Start **************************************************
-//
-// Set the user metafields option 'foodle_meta_fields'.
-// •• in front of the usermeta fieldname marks already existing fields to be used and not to be added by Foodle.
-// The sub-array contains the fielddescription text, the input ID of the related existing field in the user profile, in case
-// it shall be disabled for user input in profile/user-edit/registration, and yes/no to control availability for the polls.
-//   array(
-//     '••Voice' => array( 'Soprano 1, Soprano 2, Alto 1, Alto 2, Tenor 1, Tenor 2, Bass 1 or Bass 2', 'Voice', 'yes'),
-//     'Voicegroup' => array( 'Soprano, Alto, Tenor or Bass', '', 'yes'), // and so on
-//   );
-//
-// Set the user metafields default values and sorting option 'foodle_meta_defaults_sorting'.
-// •• in front of the usermeta fieldname marks already existing fields to be used and not to be added by Foodle.
-// The sub-array contains the srttype and the sortlist.
-// In parallel, the very meta-name is stored relative to the fieldname in order to allow a back-conversion.
-//   array(
-//     '••Voice' => array(
-//                    'sorttype' => 'list', // 'list' or 'drop-down'
-//                    'sortlist' => '<br> Soprano 1<br> Soprano 2<br> Alto 1<br> Alto 2<br> Tenor 1<br> Tenor 2<br> Bass 1<br> Bass 2' // the sorted list of potential entries (if sorttype = 'list', substrings are possible just for sorting)
-//                  ), // and so on
-//     'Voice' => '••Voice), // and so on
-//   );
-//
-// Set special roles / users (functions) option 'foodle_special_functions'.
-//   array( // 'mark' = mark in poll list, 'view' = allow special view, 'no-remind' = disable reminder email
-//     'administrator' => array('mark', 'view', 'no-remind'), // Administrator role: mark and special view but no reminders
-//     '11'            => array('mark',         'no-remind'), // User ID 11: mark but no reminders, and so on
-//   );
-//
-// Set Foodle reminders option 'foodle_reminders' to store the reminders for each poll.
-//   array(
-//     Democracy ID => array(
-//                       'reminder data 1',
-//                       'reminder data 2', // and so on
-//                     ), // and so on
-//   );
-//
-// Set regular expression for category inputs derived from the main category content through option 'foodle_regex_main'.
-//   array(
-//     'Stimmgruppe' => array('/[^a-zA-Z]/g', ''), // Regular Expression modifier: for category 'Stimmgruppe', matches defined by RegExp in array[0] to be replaced by array[1], and so on
-//   );
-//
-// Set the email (raw) content in option 'foodle_email_content'.
-//   wp_editor content (sanitized and escaped)
-//
-// Set other Foodle settings in option 'foodle_settings'.
-//   array(
-//     'foodle_title' => 'Voodle', // an example name
-//     'foodle_results_text' => 'Poll results so far', // an example name
-//     'foodle_admin_menu_color' => '#8CBD5A', // and so on
-//   );
-//
-// Set Foodle categories and other options per Democracy Poll ID option 'foodle_dem_categories'.
-//   array(
-//     Democracy ID               => array(
-//                                     'category 1',
-//                                     'category 2', // and so on
-//                                   ), // and so on
-//     'category_column'          => array(
-//                                     Democracy ID => 'the category name', // and so on
-//                                   ),
-//     'sorting_button_text'      => array(
-//                                     Democracy ID => 'the very sorting button text', // and so on
-//                                   ),
-//     'refresh_button_voted'     => array(
-//                                     Democracy ID => true/false, // and so on
-//                                   ),
-//     'refresh_button_not_voted' => array(
-//                                     Democracy ID => true/false, // and so on
-//                                   ),
-//     'count_marked_voters'      => array(
-//                                     Democracy ID => true/false, // and so on
-//                                   ),
-//   );
-//
-// *************************************************** Options definitions End ***************************************************
 
 
 
@@ -239,7 +160,7 @@ function foodle_for_democracy_poll_activate() {
   // Add the Foodle capability to the Administrator, in case
     if ( ! get_role( 'administrator' )->has_cap( 'manage_foodle' ) ) wp_roles()->add_cap( 'administrator', 'manage_foodle' );
 
-  // Add columns 'in_foodles' and 'roles_concerned' to democracy_q, in case
+  // Add columns 'in_foodles', 'roles_concerned' and 'poll_comments' to democracy_q, in case
   global $wpdb;
   $table_name = $wpdb->prefix . 'democracy_q';
   require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
@@ -247,6 +168,9 @@ function foodle_for_democracy_poll_activate() {
   $create_ddl = "ALTER TABLE $table_name ADD $column_name TEXT NOT NULL DEFAULT '';";
   maybe_add_column($table_name, $column_name, $create_ddl);
   $column_name = 'roles_concerned';
+  $create_ddl = "ALTER TABLE $table_name ADD $column_name TEXT NOT NULL DEFAULT '';";
+  maybe_add_column($table_name, $column_name, $create_ddl);
+  $column_name = 'poll_comments';
   $create_ddl = "ALTER TABLE $table_name ADD $column_name TEXT NOT NULL DEFAULT '';";
   maybe_add_column($table_name, $column_name, $create_ddl);
 }
@@ -263,7 +187,7 @@ if ( $foodle_version !== FOODLE_VERSION ) {
     if ( ! get_option('foodle_democracy_post_usage') ) update_option('foodle_democracy_post_usage', array(), 'yes');
     if ( ! get_option('foodle_foodle_post_usage') ) update_option('foodle_foodle_post_usage', array(), 'yes');
 
-    // Add columns 'in_foodles' and 'roles_concerned' to democracy_q, in case
+    // Add columns 'in_foodles', 'roles_concerned' and 'poll_comments' to democracy_q, in case
     global $wpdb;
     $table_name = $wpdb->prefix . 'democracy_q';
     require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
@@ -271,6 +195,9 @@ if ( $foodle_version !== FOODLE_VERSION ) {
     $create_ddl = "ALTER TABLE $table_name ADD $column_name TEXT NOT NULL DEFAULT '';";
     maybe_add_column($table_name, $column_name, $create_ddl);
     $column_name = 'roles_concerned';
+    $create_ddl = "ALTER TABLE $table_name ADD $column_name TEXT NOT NULL DEFAULT '';";
+    maybe_add_column($table_name, $column_name, $create_ddl);
+    $column_name = 'poll_comments';
     $create_ddl = "ALTER TABLE $table_name ADD $column_name TEXT NOT NULL DEFAULT '';";
     maybe_add_column($table_name, $column_name, $create_ddl);
 
@@ -334,13 +261,16 @@ function foodle_for_democracy_poll_uninstall() {
   $foodle_timestamp = wp_next_scheduled( 'foodle_cron_hook' );
   wp_unschedule_event( $foodle_timestamp, 'foodle_cron_hook' );
 
-  // Remove columns 'in_foodles' and 'roles_concerned' from database 'democracy_q' (if it exists)
+  // Remove columns 'in_foodles', 'roles_concerned' and 'poll_comments' from database 'democracy_q' (if it exists)
   $table_name = $wpdb->prefix . 'democracy_q';
   require_once(ABSPATH . 'wp-admin/install-helper.php');
   $column_name = 'in_foodles';
   $drop_ddl = "ALTER TABLE $table_name DROP $column_name;";
   maybe_drop_column($table_name, $column_name, $drop_ddl);
   $column_name = 'roles_concerned';
+  $drop_ddl = "ALTER TABLE $table_name DROP $column_name;";
+  maybe_drop_column($table_name, $column_name, $drop_ddl);
+  $column_name = 'poll_comments';
   $drop_ddl = "ALTER TABLE $table_name DROP $column_name;";
   maybe_drop_column($table_name, $column_name, $drop_ddl);
 }
@@ -377,8 +307,8 @@ function modify_admin_submenu_colors() {
     </script>
   ";
 }
-add_action('admin_footer', 'modify_admin_submenu_colors',9999999); // Let it work as late as possible in the back end to avoid being overridden by other color settings
-add_action('wp_footer', 'modify_admin_submenu_colors',9999999); // Let it work as late as possible in the front end to avoid being overridden by other color settings
+add_action('admin_footer', 'modify_admin_submenu_colors',2147483647); // Let it work as late as possible in the back end to avoid being overridden by other color settings
+add_action('wp_footer', 'modify_admin_submenu_colors',2147483647); // Let it work as late as possible in the front end to avoid being overridden by other color settings
 
 
 
@@ -411,6 +341,12 @@ function foodle_add_category_selection_to_democracy_poll() {
     echo '<script type="text/javascript">window.history.replaceState("",window.title,window.location.href.replace("changed","nothing"));</script>'; // avoid message to re-appear upon page reload
   }
   
+  $foodle_democracy_textarea_template = ( ( get_option('foodle_settings') ) && ( isset(get_option('foodle_settings')['foodle-democracy-textarea-template']) ) ) ? get_option('foodle_settings')['foodle-democracy-textarea-template'] : "";
+  $foodle_democracy_textarea_template = preg_replace( '/[\r][\r\n]/', '\n',$foodle_democracy_textarea_template);
+  $foodle_democracy_textarea_template_style = ( $foodle_democracy_textarea_template !== "" ) ? 'style=\"opacity:1.0;cursor:pointer;\"' : 'style=\"opacity:0.1;cursor:not-allowed;\"';
+  $foodle_democracy_textarea_clear_style = 'style=\"opacity:1.0;cursor:pointer;\"';
+  $foodle_democracy_textarea_template_set = ( $foodle_democracy_textarea_template !== "" ) ? true : false;
+
   if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['sorting_button_text'][$poll_id]) ) )
     $poll_sorting_button_text = get_option('foodle_dem_categories')['sorting_button_text'][$poll_id];
   else
@@ -433,6 +369,12 @@ function foodle_add_category_selection_to_democracy_poll() {
   else
     $democracy_delete_poll_IP_addresses_checked = '';
 
+  // check whether commenst exist for this poll
+  $sql = "SELECT * FROM $wpdb->democracy_q WHERE id={$poll_id}";
+  $get_foodle_poll = $wpdb->get_row($sql);
+  $foodle_poll_comments = maybe_unserialize($get_foodle_poll->poll_comments); // if not yet filled
+  $foodle_comments_exist_here = ( $foodle_poll_comments == "") ? false : true;
+
   if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['category_column'][$poll_id]) ) )
     $poll_category_column = get_option('foodle_dem_categories')['category_column'][$poll_id];
   else
@@ -447,13 +389,20 @@ function foodle_add_category_selection_to_democracy_poll() {
   $foodle_refreshbutton_help = ( $foodle_help_tooltips ) ? " foodle_tooltip='".__('Decide whether or not to show the \"refresh\" button in the results display<br>after voting and/or before voting. When e.g. in a simultaneous voting<br>situation, this would refresh the results when pressed.','foodle-for-democracy-poll')."'" : "";
   $foodle_count_marked_voters_help = ( $foodle_help_tooltips ) ? " foodle_tooltip='".__('Decide whether or not to count marked voters<br>in the total sum of an answer column.','foodle-for-democracy-poll')."'" : "";
   $foodle_send_category_selection = ( $foodle_help_tooltips ) ? " foodle_tooltip='".__('Submit your Foodle category & parameter<br>selections with this button.','foodle-for-democracy-poll')."'" : "";
-  $foodle_delete_poll_IP_adresses_help = ( $foodle_help_tooltips ) ? " foodle_tooltip='".__("When set, IP addresses will not be stored for this poll, preserving<br>full functionality even when voters have the same IP address.<br>Logging and IP storage of Democracy Poll must remain activated!","foodle-for-democracy-poll")."'" : "";
-  $foodle_select_roles_concerned_help = ( $foodle_help_tooltips ) ? " foodle_tooltip='".__("Select the roles concerned for this Foodle.<br>The selected roles are typically used for the reminder emails and for statistics.<br>You might want to use this feature for polls, which just concern selected roles.<br>For backward compatibility, with no role selected, all roles are considered concerned.","foodle-for-democracy-poll")."'" : "";
-  $foodle_log_and_ip_help = ( $foodle_help_tooltips ) ? __("<strong>This is mandatory for Foodle to work!</strong><br>In order to overcome the restrictions<br>when voting with the same IP address,<br>you can prohibit IP address storage<br>for each poll individually.","foodle-for-democracy-poll") : ""; // special format due to introduction by .attr("foodle_tooltip","...")
-  $foodle_registered_only_help = ( $foodle_help_tooltips ) ? __("Whether you select this one here as a general selection,<br>do this individually in each poll admin page or alternatively<br>only provide Foodle on pages accessible<br>just for registered users:<br><strong>The Foodle shortcode only makes sense for registered<br>voters! All other features will of course work :).</strong>","foodle-for-democracy-poll") : ""; // special format due to introduction by .attr("foodle_tooltip","...")
-  $foodle_registered_only_alt_help = ( $foodle_help_tooltips ) ? __("Whether you select this one here individually, do this<br>generally in the democracy settings or alternatively<br>only provide Foodle on pages accessible<br>just for registered users:<br><strong>The Foodle shortcode only makes sense for registered<br>voters! All other features will of course work :).</strong>","foodle-for-democracy-poll") : ""; // special format due to introduction by .attr("foodle_tooltip","...")
-  $foodle_ip_off_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__("<strong>This poll\'s IP storage is off.</strong><br>Votes from same WLAN<br>are fine without issues.","foodle-for-democracy-poll").'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
-  $foodle_ip_on_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__("<strong>This poll\'s IP storage is on!</strong><br>Votes from same WLAN<br>can generate issues!","foodle-for-democracy-poll").'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
+  $foodle_delete_poll_IP_adresses_help = ( $foodle_help_tooltips ) ? " foodle_tooltip='".__('When set, IP addresses will not be stored for this poll, preserving<br>full functionality even when voters have the same IP address.<br>Logging and IP storage of Democracy Poll must remain activated!','foodle-for-democracy-poll')."'" : "";
+  $foodle_select_roles_concerned_help = ( $foodle_help_tooltips ) ? " foodle_tooltip='".__('Select the roles concerned for this Foodle.<br>The selected roles are typically used for the reminder emails and for statistics.<br>You might want to use this feature for polls, which just concern selected roles.<br>For backward compatibility, with no role selected, all roles are considered concerned.','foodle-for-democracy-poll')."'" : "";
+  $foodle_log_and_ip_help = ( $foodle_help_tooltips ) ? __('<strong>This is mandatory for Foodle to work!</strong><br>In order to overcome the restrictions<br>when voting with the same IP address,<br>you can prohibit IP address storage<br>for each poll individually.','foodle-for-democracy-poll') : ""; // special format due to introduction by .attr("foodle_tooltip","...")
+  $foodle_registered_only_help = ( $foodle_help_tooltips ) ? __('Whether you select this one here as a general selection,<br>do this individually in each poll admin page or alternatively<br>only provide Foodle on pages accessible<br>just for registered users:<br><strong>The Foodle shortcode only makes sense for registered<br>voters! All other features will of course work :).</strong>','foodle-for-democracy-poll') : ""; // special format due to introduction by .attr("foodle_tooltip","...")
+  $foodle_registered_only_alt_help = ( $foodle_help_tooltips ) ? __('Whether you select this one here individually, do this<br>generally in the democracy settings or alternatively<br>only provide Foodle on pages accessible<br>just for registered users:<br><strong>The Foodle shortcode only makes sense for registered<br>voters! All other features will of course work :).</strong>','foodle-for-democracy-poll') : ""; // special format due to introduction by .attr("foodle_tooltip","...")
+  $foodle_ip_off_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__("<strong>This poll\'s IP storage is off.</strong><br>Votes from same WLAN<br>are fine without issues.",'foodle-for-democracy-poll').'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
+  $foodle_ip_on_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__("<strong>This poll\'s IP storage is on!</strong><br>Votes from same WLAN<br>can generate issues!",'foodle-for-democracy-poll').'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
+  $foodle_comments_received_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__("This poll did receive comments.",'foodle-for-democracy-poll').'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
+  $foodle_no_comments_received_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__("This poll did not yet receive comments.",'foodle-for-democracy-poll').'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
+  $foodle_textarea_help = ( $foodle_help_tooltips ) ? __('The Democracy Poll textarea.<br>The text herein will be displayed under the poll.<br>Shortcodes are welcome.','foodle-for-democracy-poll') : ''; // No embedding foodle_tooltip=\"\" as this help will be inserted by jQuery attr();
+  $foodle_insert_before_textarea_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__('Insert the template before existing text<br>in the Democracy Poll textarea.','foodle-for-democracy-poll').'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
+  $foodle_copy_textarea_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__('Replace the whole Democracy Poll<br>textarea with the template.','foodle-for-democracy-poll').'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
+  $foodle_insert_after_textarea_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__('Insert the template after existing text<br>in the Democracy Poll textarea.','foodle-for-democracy-poll').'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
+  $foodle_clear_textarea_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__('Clear the Democracy Poll<br>textarea content.','foodle-for-democracy-poll').'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
 
   $foodle_dem_poll_form = "
   <p id='foodle_dem_poll_form' style='margin:30px; padding:0px;'></p>
@@ -541,44 +490,78 @@ function foodle_add_category_selection_to_democracy_poll() {
   ";
   echo '
     <script type="text/javascript" id="foodle-add-category-selection-to-democracy-poll">
-        var $ = jQuery;
+      var $ = jQuery;
 
-        function foodle_confirm_category_save() { return confirm("'.__("Are you sure to submit the category & parameter selection?","foodle-for-democracy-poll").'") }
+      function foodle_confirm_category_save() { return confirm("'.__('Are you sure to submit the category & parameter selection?','foodle-for-democracy-poll').'") }
 
-        $(document).ready( function() {
-            var foodle_href_check = window.location.href;
-            $(".new-poll-answers").before("<p style=\'margin:0px 25px; padding:0px;\'>('.__('Use','foodle-for-democracy-poll').' •• '.__('as first two digits of an answer to identify it as \'radio\' selection inside a \'multiple answers\' poll','foodle-for-democracy-poll').')</p>");
-            $("input[name=dmc_multiple]").parent().append("&nbsp;('.__('The use of •• as first two digits of an answer will make a difference if this option is active!','foodle-for-democracy-poll').')");
-            $foodle_log_message="'.foodle_check_keeping_logs().'";
-            if ( foodle_href_check.indexOf("&edit_poll=") != -1 ) {
-                $(".button-primary").addClass("foodle-democracy-button");
-            }
-            if ( foodle_href_check.indexOf("&subpage=add_new") == -1 ) {
-                $(".dem-new-poll").before($foodle_log_message);
-                $(".dempolls").before($foodle_log_message);
-                $(".demlogs").before($foodle_log_message);
-                $("input[name*=\'dmc_forusers\'").parent().attr("foodle_tooltip","'.$foodle_registered_only_alt_help.'");
-                if ( foodle_href_check.indexOf("&subpage=") == -1 ) {
-                    $foodle_ID_IP_list = [];';
-    if ( ! $foodle_no_safety_query ) echo '$(".button-primary").attr("onclick","return confirm(\"'.__('Are you sure to save the Democracy poll?','foodle-for-democracy-poll').'\");")';
-    if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['delete_poll_IP_addresses']) ) ) {
-        foreach(get_option('foodle_dem_categories')['delete_poll_IP_addresses'] as $foodle_poll_ID=>$foodle_poll_IP) {
+      $(document).ready( function() {
+        var foodle_href_check = window.location.href;
+        $(".new-poll-answers").before("<p style=\'margin:0px 25px; padding:0px;\'>('.__('Use','foodle-for-democracy-poll').' •• '.__('as first two digits of an answer to identify it as \'radio\' selection inside a \'multiple answers\' poll','foodle-for-democracy-poll').')</p>");
+        $("input[name=dmc_multiple]").parent().append("&nbsp;('.__('The use of •• as first two digits of an answer will make a difference if this option is active!','foodle-for-democracy-poll').')");
+        $foodle_log_message="'.foodle_check_keeping_logs().'";
+        if ( foodle_href_check.indexOf("&edit_poll=") != -1 ) {
+          $(".button-primary").addClass("foodle-democracy-button");
+        }
+        if ( foodle_href_check.indexOf("&subpage=add_new") == -1 ) {
+          $("textarea[name=dmc_note]").parent("label").find(".description").remove();
+          $("textarea[name=dmc_note]").attr("foodle_tooltip","'.$foodle_textarea_help.'");
+          $("textarea[name=dmc_note]").css({"transition":"0.15s","transition-delay":"0.15s","min-height":"3.5em","height":"3.5em","overflow":"hidden","color":"#0047b3"}).prop("placeholder","'.__('The text herein will be displayed under the poll. Shortcodes are welcome.','foodle-for-democracy-poll').'");
+          $("textarea[name=dmc_note]").focusin( function() {
+            setTimeout(function(){
+              $("textarea[name=dmc_note]").css("height","3.5em");
+              setTimeout(function(){
+                $("textarea[name=dmc_note]").css("height",($("textarea[name=dmc_note]").prop("scrollHeight") + 10) + "px");
+              },100);
+            },100);
+          });
+          $("textarea[name=dmc_note]").focusout( function() {
+            $(this).css("height","3.5em");
+          });
+          $("textarea[name=dmc_note]").on("input", function() {
+            $(this).css("height","");
+            $(this).css("height",($(this).prop("scrollHeight") + 10) + "px");
+          });
+          $("textarea[name=dmc_note]").parent("label").after("<p><img '.$foodle_democracy_textarea_template_style.' id=\"foodle-template-insert-before\"'.$foodle_insert_before_textarea_help.' src=\"'.plugin_dir_url(__FILE__).'img/insert before.png'.'\" height=\"30\">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img '.$foodle_democracy_textarea_template_style.' id=\"foodle-template-copy\"'.$foodle_copy_textarea_help.' src=\"'.plugin_dir_url(__FILE__).'img/copy.png'.'\" height=\"30\">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img '.$foodle_democracy_textarea_template_style.' id=\"foodle-template-insert-after\"'.$foodle_insert_after_textarea_help.' src=\"'.plugin_dir_url(__FILE__).'img/insert after.png'.'\" height=\"30\">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img '.$foodle_democracy_textarea_clear_style.' id=\"foodle-textarea-clear\"'.$foodle_clear_textarea_help.' src=\"'.plugin_dir_url(__FILE__).'img/delete.png'.'\" height=\"30\"></p>");
+          $(".dem-new-poll").before($foodle_log_message);
+          $(".dempolls").before($foodle_log_message);
+          $(".demlogs").before($foodle_log_message);
+          $("input[name*=\'dmc_forusers\'").parent().attr("foodle_tooltip","'.$foodle_registered_only_alt_help.'");
+          if ( foodle_href_check.indexOf("&subpage=") == -1 ) {
+            $foodle_ID_IP_list = [];
+            $foodle_comment_list = [];';
+        if ( ! $foodle_no_safety_query ) echo '$(".button-primary").attr("onclick","return confirm(\"'.__('Are you sure to save the Democracy poll?','foodle-for-democracy-poll').'\");")';
+        if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['delete_poll_IP_addresses']) ) ) {
+          foreach(get_option('foodle_dem_categories')['delete_poll_IP_addresses'] as $foodle_poll_ID=>$foodle_poll_IP) {
+            // Check whether IP storage is on or off and make it known to javascript
             if ( $foodle_poll_IP ) $foodle_poll_IP = 1; else $foodle_poll_IP = 0;
             echo '
-                    $foodle_ID_IP_list["'.$foodle_poll_ID.'"] = '.$foodle_poll_IP.';';
+            $foodle_ID_IP_list["'.$foodle_poll_ID.'"] = '.$foodle_poll_IP.';';
+            // Check whether comments exist and make it known to javascript
+            $sql = "SELECT * FROM $wpdb->democracy_q WHERE id={$foodle_poll_ID}";
+            $get_foodle_poll = $wpdb->get_row($sql);
+            $foodle_poll_comments = maybe_unserialize($get_foodle_poll->poll_comments); // if not yet filled
+            if ( $foodle_poll_comments == "") $foodle_comments_exist = 0; else $foodle_comments_exist = 1;
+            echo '
+            $foodle_comment_list["'.$foodle_poll_ID.'"] = '.$foodle_comments_exist.';';
+          }
         }
-    }
-  echo '
-                    $("td.column-id").each(function(){
-                        $foodle_poll_ID = $(this).html().substr(0,$(this).html().indexOf("<button"));
-                        if ( $foodle_ID_IP_list[$foodle_poll_ID] == 1 ) $(this).append("<br /><img align=\"right\"'.$foodle_ip_off_help.' src=\"'.plugin_dir_url(__FILE__).'img/same_wlan_ok.png'.'\">"); else $(this).append("<br /><img align=\"right\"'.$foodle_ip_on_help.' src=\"'.plugin_dir_url(__FILE__).'img/same_wlan_no.png'.'\">");
-                    });
-                }';
-                    
-                if ( $democracy_delete_poll_IP_addresses_checked == '' )
-                  echo '$(".dem-new-poll").before("<p><img'.$foodle_ip_on_help.' src=\''.plugin_dir_url(__FILE__).'img/same_wlan_no.png\'/></p>")';
-                else
-                  echo '$(".dem-new-poll").before("<p><img'.$foodle_ip_off_help.' src=\''.plugin_dir_url(__FILE__).'img/same_wlan_ok.png\'/></p>")';
+        echo '
+            $("td.column-id").each(function(){
+              $foodle_poll_ID = $(this).html().substr(0,$(this).html().indexOf("<button"));
+              if ( $foodle_ID_IP_list[$foodle_poll_ID] == 1 ) $(this).append("<br /><img align=\"right\"'.$foodle_ip_off_help.' src=\"'.plugin_dir_url(__FILE__).'img/same_wlan_ok.png'.'\">"); else $(this).append("<br /><img align=\"right\"'.$foodle_ip_on_help.' src=\"'.plugin_dir_url(__FILE__).'img/same_wlan_no.png'.'\">");
+              if ( $foodle_comment_list[$foodle_poll_ID] == 1 ) $(this).append("<br /><img style=\"margin-top:3px;\" align=\"right\"'.$foodle_comments_received_help.' src=\"'.plugin_dir_url(__FILE__).'img/comments_yes.png'.'\">"); else $(this).append("<br /><img style=\"margin-top:3px;\" align=\"right\"'.$foodle_no_comments_received_help.' src=\"'.plugin_dir_url(__FILE__).'img/comments_no.png'.'\">");
+            });
+          }';
+
+          if ( $democracy_delete_poll_IP_addresses_checked == '' )
+            echo '$(".dem-new-poll").before("<br /><br /><img'.$foodle_ip_on_help.' src=\''.plugin_dir_url(__FILE__).'img/same_wlan_no.png\'/>");';
+          else
+            echo '$(".dem-new-poll").before("<br /><br /><img'.$foodle_ip_off_help.' src=\''.plugin_dir_url(__FILE__).'img/same_wlan_ok.png\'/>");';
+          if ( $foodle_comments_exist_here )
+            echo '$(".dem-new-poll").before("<br /><img'.$foodle_comments_received_help.' style=\"margin-top:3px;\" src=\''.plugin_dir_url(__FILE__).'img/comments_yes.png\'/><br />");';
+          else
+            echo '$(".dem-new-poll").before("<br /><img'.$foodle_no_comments_received_help.' style=\"margin-top:3px;\" src=\''.plugin_dir_url(__FILE__).'img/comments_no.png\'/><br />");';
+
                 echo '
                 if ( foodle_href_check.indexOf("&subpage=general_settings") != -1 ) {
                     if ( $foodle_log_message.length == 0 ) {
@@ -605,7 +588,7 @@ function foodle_add_category_selection_to_democracy_poll() {
                         }
                     });
                 }
-                $(".dem-new-poll").before("<p><a class=\"button-primary foodle-scroll\" style=\"background-color:SlateGrey;\" href=\"#foodle_dem_poll_form\">☟ '.__("Down to the Foodle settings","foodle-for-democracy-poll").'</a></p>");
+                $(".dem-new-poll").before("<p><a class=\"button-primary foodle-scroll\" style=\"background-color:SlateGrey;\" href=\"#foodle_dem_poll_form\">☟ '.__('Down to the Foodle settings','foodle-for-democracy-poll').'</a></p>");
                 $(".dem-new-poll").after("'.preg_replace('/\s+/', ' ', $foodle_dem_poll_form).'");
             }
             else {
@@ -621,13 +604,35 @@ function foodle_add_category_selection_to_democracy_poll() {
                     }, 1500, function(){
                         window.location.hash = hash;
                     });
+            
                 } // End if
+            });';
+            if ( $foodle_democracy_textarea_template_set ) echo '
+            $("#foodle-template-insert-before").on("click", function(event) {
+              var foodle_template = "'.$foodle_democracy_textarea_template.'";
+              var new_democracy_textarea = foodle_template + "\n\n" + $("textarea[name=dmc_note]").val();
+              $("textarea[name=dmc_note]").focus().val(new_democracy_textarea).trigger("change").focus();
             });
-        });
+            $("#foodle-template-copy").on("click", function(event) {
+              var foodle_template = "'.$foodle_democracy_textarea_template.'";
+              var new_democracy_textarea = foodle_template;
+              $("textarea[name=dmc_note]").focus().val(new_democracy_textarea).trigger("change").focus();
+            });
+            $("#foodle-template-insert-after").on("click", function(event) {
+              var foodle_template = "'.$foodle_democracy_textarea_template.'";
+              var new_democracy_textarea = $("textarea[name=dmc_note]").val() + "\n\n" + foodle_template;
+              $("textarea[name=dmc_note]").focus().val(new_democracy_textarea).trigger("change").focus();
+            });
+            $("#foodle-textarea-clear").on("click", function(event) {
+              $("textarea[name=dmc_note]").val("").trigger("change");
+            });
+            ';
+echo '
+      });
     </script>
   ';
 }
-add_action('admin_footer', 'foodle_add_category_selection_to_democracy_poll', 9999999);
+add_action('admin_footer', 'foodle_add_category_selection_to_democracy_poll', 2147483647);
 
 
 
@@ -635,42 +640,50 @@ function foodle_watch_form_changes_without_saving_before_leave() {
 
     if ( ( get_current_screen()->base != 'settings_page_democracy-poll' ) && ( get_current_screen()->base != 'settings_page_foodle-admin-page' ) ) return; // Not the Democracy Poll or the Foodle settings page 
 
-    echo '
-        <script type="text/javascript" id="foodle-watch-form-changes-without-saving-before-leave">
-            var $ = jQuery;
-            $(document).ready( function() {
-                var foodle_href_check = window.location.href;
-                if ( ( foodle_href_check.indexOf("?page=foodle-admin-page") != -1 ) || ( foodle_href_check.indexOf("?page=democracy-poll&") != -1 ) ) {
-                    var $foodle_unload_trigger = true;
-                    $("input,textarea").addClass("unload-input-msg");
-                    $("select").addClass("unload-select-msg");
-                    $(".unload-input-msg").on("input",function(){
-                        foodle_unload_watch_on();
-                    });
-                    $(".unload-select-msg").change(function(){
-                        foodle_unload_watch_on();
-                    });
-                    $("form").submit(function() {
-                        foodle_unload_watch_off();
-                    });
-                    function foodle_unload_watch_on() {
-                        if ( true === $foodle_unload_trigger ) {
-                            $(window).on("beforeunload", function () {
-                                return "?";
-                            });
-                            $foodle_unload_trigger = false;
-                        }
-                    }
-                    function foodle_unload_watch_off() {
-                        $(window).off("beforeunload");
-                        $foodle_unload_trigger = true;
-                    }
-                }
+  echo '
+    <script type="text/javascript" id="foodle-watch-form-changes-without-saving-before-leave">
+      var $ = jQuery;
+      $(document).ready( function() {
+        setTimeout(function(){ // just for the first new answer handling
+          var foodle_href_check = window.location.href;
+          if ( ( foodle_href_check.indexOf("?page=foodle-admin-page") != -1 ) || ( foodle_href_check.indexOf("?page=democracy-poll&") != -1 ) ) {
+            var $foodle_unload_trigger = true;
+            $("input,textarea").addClass("unload-input-msg");
+            $("select").addClass("unload-select-msg");
+            $(".unload-input-msg").on("input",function(){
+              $(this).css("outline","2px solid GoldenRod");
+              foodle_unload_watch_on();
             });
-        </script>
-    ';
+            $(".unload-input-msg").change(function(){ // just for the template modifications buttons handling
+              $(this).css("outline","2px solid GoldenRod");
+              foodle_unload_watch_on();
+            });
+            $(".unload-select-msg").change(function(){
+              $(this).css("outline","2px solid GoldenRod");
+              foodle_unload_watch_on();
+            });
+            $("form").submit(function() {
+              foodle_unload_watch_off();
+            });
+            function foodle_unload_watch_on() {
+              if ( true === $foodle_unload_trigger ) {
+                $(window).on("beforeunload", function () {
+                  return "?";
+                });
+                $foodle_unload_trigger = false;
+              }
+            }
+            function foodle_unload_watch_off() {
+              $(window).off("beforeunload");
+              $foodle_unload_trigger = true;
+            }
+          }
+        },200); // just for the first new answer handling
+      });
+    </script>
+  ';
 }
-add_action('admin_footer', 'foodle_watch_form_changes_without_saving_before_leave', 9999999);
+add_action('admin_footer', 'foodle_watch_form_changes_without_saving_before_leave', 2147483647);
 
 
 
@@ -689,6 +702,7 @@ add_action('set_current_user', 'foodle_initialize_foodle_variables_in_user_meta'
 // Introduce AJAX call to foodle display function after democracy poll screen change and introduce a few adaptations
 function foodle_democracy_update( $html, $foodle_this ) {
   global $wpdb;
+  global $foodle_democracy_id;
   
   $foodle_user_id = get_current_user_id();
   $foodle_id = $foodle_this->id;
@@ -753,7 +767,7 @@ function foodle_democracy_update( $html, $foodle_this ) {
 
       $("#democracy-'.$foodle_id.' .dem-voted-this .dem-label").each(function(){
         if ( $(this).children().last().attr("class") != "democracy-your-vote" )
-          $(this).append("<div class=\"democracy-your-vote\">('.__("You voted here","foodle-for-democracy-poll").')</div");
+          $(this).append("<div class=\"democracy-your-vote\">('.__('You voted here','foodle-for-democracy-poll').')</div");
       });
 
       if ( $("#foodle-democracy-top-spacing-'.$foodle_id.'").length == 0 ) $("#democracy-'.$foodle_id.'").before("<p class=\'foodle-democracy-top-spacing\' id=\'foodle-democracy-top-spacing-'.$foodle_id.'\'></p>");
@@ -774,7 +788,6 @@ function foodle_democracy_update( $html, $foodle_this ) {
   if ( get_option('foodle_dem_categories')['delete_poll_IP_addresses'][$foodle_id] ) {
     $wpdb->query("UPDATE {$wpdb->democracy_log} SET ip = NULL WHERE qid = {$foodle_id}");
   }
-
   return $html.$foodle_fnscript;  // return $html.$update.$foodle_fnscript;  
 }
 add_filter( 'dem_vote_screen', 'foodle_democracy_update', 10, 2 );
@@ -787,13 +800,15 @@ add_filter( 'dem_result_screen', 'foodle_democracy_update', 10, 2 );
 function foodle_execute_shortcode_inside_democracy($output, $tag, $attr) {
   global $foodle_democracy_id;
 
-  $foodle_democracy_id = 0; // to initialize
   if ( ('democracy' == $tag) || ( 'democracy_archives' == $tag ) ) {
-    if (  isset($attr['id']) ) $foodle_democracy_id = $attr['id']; // store for use with [foodle-link-democracy-poll id="self"]
-    if ( 'democracy_archives' == $tag )
-      $output = preg_replace("/(?<=<b>).*?(?=:<\/b>)/",__("Found in posts","foodle-for-democracy-poll"),do_shortcode($output));
-    else
+    if (  isset($attr['id']) ) $foodle_democracy_id = $attr['id']; // store for use with [foodle-link-democracy-poll id="self"] or [foodle-comments id="self"]
+    if ( 'democracy_archives' == $tag ) {
       $output = do_shortcode($output);
+      $output = preg_replace("/(?<=<b>).*?(?=:<\/b>)/",__('Found in posts','foodle-for-democracy-poll'),$output);
+    }
+    else {
+      $output = do_shortcode($output);
+    }
     $foodle_democracy_id = 0; // we're out now
     return $output;
   } else {
@@ -809,7 +824,7 @@ add_filter( 'do_shortcode_tag','foodle_execute_shortcode_inside_democracy', 10, 
 function foodle_bi_monthly_interval( $schedules ) { 
     $schedules['two_months'] = array(
         'interval' => 60 * 60 * 24 * 30 * 2, // 2 months in seconds
-        'display'  => esc_html__( 'Every second month', 'foodle-for-democracy-poll' ),
+        'display'  => esc_html__('Every second month','foodle-for-democracy-poll' ),
     );
     return $schedules;
 }
@@ -1046,7 +1061,7 @@ function add_foodle_admin_menu_items() {
                         );
   add_action( 'load-'.$foodle_admin_page, 'foodle_add_help' ); // Add the help tabs callback function...
 }
-add_action('admin_menu','add_foodle_admin_menu_items', 9999999);
+add_action('admin_menu','add_foodle_admin_menu_items', 2147483647);
 
 
 
@@ -1257,6 +1272,8 @@ require('foodle-utilities.php'); // the main shortcode definition and supporting
 
 require('foodle-shortcode-tools.php'); // other shortcodes in separate file
 
+require('foodle-comments-shortcode.php'); // Foodle comments shortcode in separate file
+
 require('foodle-send-reminder.php'); // email function enqueuing and sending in separate file
 
 require('foodle-display-on-for-roles.php'); // shortcode (with separate end tag) to limit enclosed content for specific roles
@@ -1296,24 +1313,16 @@ add_action( 'wp_ajax_foodle_ajax_update_php', 'foodle_ajax_update_php' );
 
 
 // Check and record the related shortcodes' page/post usage and correct/update democracy's "in_posts" entries, which are sometimes not fully correct
-function foodle_check_shortcode_presence($post_id, $post, $update) {
+function foodle_check_shortcode_presence($post_id = "", $post = "", $update = "") {
     global $wpdb;
 
-    // Return if the post saving is not a valid page or post save
-    if ( $post->post_status !== 'publish' ) return;
-
-    // Retrieve all published {prefix}posts database entries for all registered post_types
+    // Retrieve all except 'inherit' {prefix}posts database entries for all registered post_types
+    $foodle_post_statuses = array_keys(get_post_statuses());
+    unset($foodle_post_statuses['inherit']);
     $pages_posts_args = array(
-        "posts_per_page"   => -1,
-        "paged"            => 1,
-        "orderby"          => "post_date",
-        "order"            => "DESC",
-        "include"          => array(),
-        "exclude"          => array(),
-        "meta_key"         => "",
-        "meta_value"       => "",
-        "post_type"        => get_post_types(),
-        "post_status"      => "publish",
+        "numberposts" => -1,
+        "post_type"   => array_keys(get_post_types()),
+        "post_status" => $foodle_post_statuses,
     );
     $pages_posts = get_posts($pages_posts_args);
 
@@ -1370,12 +1379,13 @@ function foodle_check_shortcode_presence($post_id, $post, $update) {
                     $wpdb->query($sql); // Add/update in_foodles entries
                 }
             }
-        }
+      }
     }
     update_option('foodle_democracy_post_usage', $foodle_democracy_list_imp, true);
     update_option('foodle_foodle_post_usage', $foodle_foodle_list_imp, true);
 }
-add_action('save_post', 'foodle_check_shortcode_presence', 9999999, 3); // Do this late
+add_action('save_post', 'foodle_check_shortcode_presence', 2147483647, 0); // Upon post save, search the Democracy and Foodle shortcode usage and do this late
+add_action('dem_poll_inserted', 'foodle_check_shortcode_presence', 2147483647, 0); // Upon Democracy poll save, search the Democracy and Foodle shortcode usage and do this late
 
 
 
@@ -1519,7 +1529,7 @@ function foodle_admin_page_callback() {
     foodle_pwx_admin_notice__success('<p>'.$foodle_admin_notice.'</p>');
   }
 
-  // handle and store the other settings in option 'foodle_settings'
+  // handle and store the other Foodle settings in option 'foodle_settings'
   if ( isset($_POST['save_foodle_settings']) ) {
     $foodle_admin_notice = '';
     $foodle_error = false;
@@ -1559,7 +1569,11 @@ function foodle_admin_page_callback() {
     else
       $foodle_page_post_exclusion = ( ( get_option('foodle_settings') ) && ( isset(get_option('foodle_settings')['foodle_page_post_exclusion']) ) ) ? get_option('foodle_settings')['foodle_page_post_exclusion'] : array();
 
-    if ( ( isset($_POST['foodle_date_format']) ) && ( $_POST['foodle_date_format'] != '' ) ) {
+    if ( ( current_user_can('manage_options') ) && ( isset($_POST['foodle_democracy_textarea_template']) ) ) { // last line of defence for an administrator privilege
+      $foodle_democracy_textarea_template_new = sanitize_textarea_field($_POST['foodle_democracy_textarea_template']);
+    }
+
+      if ( ( isset($_POST['foodle_date_format']) ) && ( $_POST['foodle_date_format'] != '' ) ) {
       $foodle_date_format = sanitize_text_field($_POST['foodle_date_format']);
     } else $foodle_date_format = 'mm/dd/yy';
 
@@ -1624,6 +1638,7 @@ function foodle_admin_page_callback() {
     $foodle_settings['vote-time-for-admins'] = $foodle_show_vote_time_admins;
     $foodle_settings['vote-date-for-specview'] = $foodle_show_vote_date_specview;
     $foodle_settings['vote-time-for-specview'] = $foodle_show_vote_time_specview;
+    $foodle_settings['foodle-democracy-textarea-template'] = $foodle_democracy_textarea_template_new;
 
     if ( $foodle_error ) {
       foodle_pwx_admin_notice__defined_error('<p>'.$foodle_admin_notice.'</p>');
@@ -2888,15 +2903,15 @@ function foodle_metafield_defaults_sorting() {
       if ( ( $foodle_user_meta_input != '•••not•used•yet•••' ) && ( $foodle_user_meta_input != 'Error: don\'t use!' ) ):
     ?>
             <td style="padding:10px 10px;"><?php echo '<span'.$help_sort_metafield_input.'>'.str_replace(' ', '&nbsp;', $foodle_user_meta_input.'  ('.$foodle_user_meta_count.')').'</span>' ?></td>
-            <td style="padding:10px 10px;"><label <?php echo $warning_sort_existing_metafield.$help_sort_metafield_input_replace ?>><?php echo sprintf(_n('Replace this entry by:', 'Replace all %d entries by:', $foodle_user_meta_count, 'foodle-for-democracy-poll'), $foodle_user_meta_count) ?><br><input type="<?php echo $foodle_user_metas_types[$foodle_user_meta] ?>" name="subreplace[<?php echo $foodle_user_meta.']['.$foodle_user_meta_input ?>]" placeholder="<?php echo $foodle_new_sub_category ?>"></label></td>
+            <td style="padding:10px 10px;"><label <?php echo $warning_sort_existing_metafield.$help_sort_metafield_input_replace ?>><?php echo sprintf(_n('Replace this entry by:','Replace all %d entries by:',$foodle_user_meta_count,'foodle-for-democracy-poll'), $foodle_user_meta_count) ?><br><input type="<?php echo $foodle_user_metas_types[$foodle_user_meta] ?>" name="subreplace[<?php echo $foodle_user_meta.']['.$foodle_user_meta_input ?>]" placeholder="<?php echo $foodle_new_sub_category ?>"></label></td>
     <?php
       elseif (  $foodle_user_meta_input == 'Error: don\'t use!' ):
     ?>
-            <td colspan="2" style="padding:10px 10px; color:darkred;"><?php echo '<span'.$warning_sort_metafield_error_dont_use.'>'.__('Error: don\'t use (array content found)', 'foodle-for-democracy-poll').'!!!'.'</span>' ?></td>
+            <td colspan="2" style="padding:10px 10px; color:darkred;"><?php echo '<span'.$warning_sort_metafield_error_dont_use.'>'.__('Error: don\'t use (array content found)','foodle-for-democracy-poll').'!!!'.'</span>' ?></td>
     <?php
       else:
     ?>
-            <td colspan="2" style="padding:10px 10px;"><?php echo '<span'.$help_sort_metafield_not_used_yet.'>'.__('Not used, yet', 'foodle-for-democracy-poll').'!'.'</span>' ?></td>
+            <td colspan="2" style="padding:10px 10px;"><?php echo '<span'.$help_sort_metafield_not_used_yet.'>'.__('Not used, yet','foodle-for-democracy-poll').'!'.'</span>' ?></td>
     <?php
       endif;
       if ( ( $foodle_row_count == 0 ) && ( $foodle_user_meta_input != 'Error: don\'t use!' ) ):
@@ -2912,7 +2927,7 @@ function foodle_metafield_defaults_sorting() {
       elseif ( $foodle_user_meta_input == 'Error: don\'t use!' ):
     ?>
             <td rowspan="<?php echo $foodle_number_of_lines ?>" style="padding:10px 10px; border-left: 1px solid #888888; color:darkred;">
-              <?php echo '<span'.$warning_sort_metafield_error_disabled.'>'.__('Error: Use has been disabled', 'foodle-for-democracy-poll').'!!!'.'</span>' ?>
+              <?php echo '<span'.$warning_sort_metafield_error_disabled.'>'.__('Error: Use has been disabled','foodle-for-democracy-poll').'!!!'.'</span>' ?>
             </td>
     <?php
       endif
@@ -3322,6 +3337,7 @@ function foodle_settings() {
   $help_settings_date_format = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('Define the date format to be used for the metafield input type \'foodle-date\'.<br>The jQuery datepicker documentation should be consulted for details.','foodle-for-democracy-poll').'" ' : '';
   $help_settings_roles = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('Define the roles which will have the capability to manage Foodle<br>(allowed functions can be tailored).<br><span style=\'color:DarkGoldenrod;\'>This settings line will remain an administrator privilege!</span><br>Democracy also provides roles delegation in the Democracy settings.','foodle-for-democracy-poll').'<br>'.__('Remark','foodle-for-democracy-poll').': \''._x("Subscriber",'User role').'\' '.__('is not included for safety reasons.','foodle-for-democracy-poll').'" ' : '';
   $help_settings_roles_allowance = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('Define the accessible Foodle functions for such roles carefully.<br><span style=\'color:DarkGoldenrod;\'>This settings line will remain an administrator privilege!</span>','foodle-for-democracy-poll').'" ' : '';
+  $help_democracy_textarea_template = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('Can be used to define a default content, e.g. inserting certain Foodle shortcodes.<br>The content can be copied into each Democracy poll\'s textarea during poll edit<br>by the click of a button.<br><span style=\'color:DarkGoldenrod;\'>This settings line will remain an administrator privilege!','foodle-for-democracy-poll').'" ' : '';
   $help_settings_show_in_admin_bar = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('When checked, the Foodle menu will be shown in the admin menu toolbar.','foodle-for-democracy-poll').'" ' : '';
   $help_settings_vote_expiry = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('When checked, a regular task will update the poll logs database to avoid vote expiry.<br>If not, Democracy Poll will not use any votes older than one year for re-voting.<br>In such case, the user can vote again in polls still active and his former vote<br>will remain visible in additon.<br><span style=\'color:DarkGoldenrod;\'>This settings line will remain an administrator privilege!</span>','foodle-for-democracy-poll').'" ' : '';
   $help_settings_show_extra_metafields = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('When checked, the Foodle metafields will be accessible in the user profile.<br>If not, the administrator will still see them, marked by a red dashed border.<br>There\'s as well a shortcode to access them in the front end.','foodle-for-democracy-poll').'" ' : '';
@@ -3329,6 +3345,9 @@ function foodle_settings() {
   $help_settings_disable_warnings = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('When checked, warning tooltips will be disabled.','foodle-for-democracy-poll').'" ' : '';
   $help_settings_no_safety_query = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('When checked, a safety query to avoid inadvertent saving will be disabled.<br>This will not affect the button to delete the metafield entries.','foodle-for-democracy-poll').'" ' : '';
   $help_settings_enable_frontend_tooltips = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('When checked, Tooltips (like this one) will be activated in the Foodle frontend.<br>This does not influence the administrator\'s individual use<br>of the tooltip function provided by Foodle.','foodle-for-democracy-poll').'" ' : '';
+
+  $foodle_democracy_textarea_template = ( ( get_option('foodle_settings') ) && ( isset(get_option('foodle_settings')['foodle-democracy-textarea-template']) ) ) ? get_option('foodle_settings')['foodle-democracy-textarea-template'] : "";
+  $foodle_democracy_textarea_template = str_replace("\'","'",str_replace('\"','"',$foodle_democracy_textarea_template));
 
   $foodle_vote_expiry_checked = '';
   if ( ( get_option('foodle_settings') ) && ( isset(get_option('foodle_settings')['remove-vote-expiry']) ) ) {
@@ -3492,6 +3511,16 @@ function foodle_settings() {
             <label style="float:right; white-space:nowrap;"><?php echo __('Email Definition','foodle-for-democracy-poll') ?> <input type="checkbox" style="font-size:0.95em;" id="foodle-roles-email" name="foodle-roles-email" <?php echo $foodle_roles_email_checked; ?> /></label><br>
             <label style="float:right; white-space:nowrap;"><?php echo __('Usage','foodle-for-democracy-poll') ?> <input type="checkbox" style="font-size:0.95em;" id="foodle-roles-usage" name="foodle-roles-usage" <?php echo $foodle_roles_usage_checked; ?> /></label><br>
             <label style="float:right; white-space:nowrap;"><?php echo __('Tips','foodle-for-democracy-poll') ?> <input type="checkbox" style="font-size:0.95em;" id="foodle-roles-tips" name="foodle-roles-tips" <?php echo $foodle_roles_tips_checked; ?> /></label>
+            </td>
+          </tr>
+          <tr <?php echo $foodle_row_hidden ?> <?php echo $help_democracy_textarea_template ?>class="foodle-standard-row">
+            <td style="padding:10px 10px;">
+              <span style="font-weight:bold;">
+              <?php echo __('Pre-defined user template for use in Democracy\'s textarea of each poll','foodle-for-democracy-poll').':' ?>
+              </span><br><?php echo '('.__('Can be inserted during poll edit by the click of a button','foodle-for-democracy-poll').')' ?>
+            </td>
+            <td class="foodle-settings-row-hidden" colspan="3" style="padding:10px 10px; background-image:url('<?php echo plugin_dir_url( __FILE__ ); ?>img/lock-open-red-22x30.png');">
+                <textarea type="text" style="font-size:0.95em;" id="foodle-democracy-textarea-template" name="foodle_democracy_textarea_template" rows="8" cols="50" placeholder="<?php echo __('Democracy textarea template','foodle-for-democracy-poll') ?>" ><?php echo $foodle_democracy_textarea_template; ?></textarea>
             </td>
           </tr>
           <tr <?php echo $help_settings_show_in_admin_bar ?>class="foodle-standard-row">
@@ -3688,7 +3717,8 @@ function foodle_usage() {
 
   echo '<figure class="foodle-block-table">';
   echo '<table class="foodle-usage-table">';
-  echo '<thead><tr class="foodle-header-row"><th style="padding:14px;">'.__('Poll ID','foodle-for-democracy-poll').'</th><th style="padding:14px;">'.__('Poll Name','foodle-for-democracy-poll').'</th><th style="padding:14px;">'.__('Democracy Shortcode Usage (Page/Post ID)','foodle-for-democracy-poll').'</th><th style="padding:14px;">'.__('Foodle Shortcode Usage (Page/Post ID)','foodle-for-democracy-poll').'</th></tr></thead><tbody>';
+  echo '<thead><tr class="foodle-header-row"><th style="padding:14px;">'.__('Poll ID','foodle-for-democracy-poll').'</th><th style="padding:14px;">'.__('Poll Name','foodle-for-democracy-poll').'</th><th style="padding:14px;">'.__('Democracy Shortcode Usage<br>(Page/Post ID, Status)','foodle-for-democracy-poll').'</th><th style="padding:14px;">'.__('Foodle Shortcode Usage<br>(Page/Post ID, Status)','foodle-for-democracy-poll').'</th></tr></thead><tbody>';
+  $post_has_pw = ' &#60;'.__('password','foodle-for-democracy-poll').'&#62;';
 
   foreach($wpdb->get_results("SELECT * FROM $wpdb->democracy_q ORDER BY id DESC") as $poll_list ) { // get the relevant poll data
     $in_posts = explode(',', $poll_list->in_posts);
@@ -3698,13 +3728,15 @@ function foodle_usage() {
     echo '<td style="padding:14px;"><a href="'.admin_url('options-general.php?page=democracy-poll&edit_poll='.$poll_list->id).'">'.$poll_list->question.'</a></td><td style="padding:14px;">';
     $in_posts_lines = array();
     foreach($in_posts as $in_post) {
-      if ( $in_post != '' ) $in_posts_lines[] = '<a href="'.get_permalink($in_post).'">'.get_the_title($in_post).'</a>&nbsp;('.$in_post.')';
+      $democracy_post_has_pw = ( get_post($in_post)->post_password !== "" ) ? $post_has_pw : '';
+      if ( $in_post != '' ) $in_posts_lines[] = '<a href="'.get_permalink($in_post).'">'.get_the_title($in_post).'</a>&nbsp;('.$in_post.', '.get_post_statuses()[get_post_status($in_post)].$democracy_post_has_pw.')';
     }
     echo implode('<br><br>', $in_posts_lines);
     echo '</td><td style="padding:14px;">';
     $in_foodles_lines = array();
     foreach($in_foodles as $in_foodle) {
-      if ( $in_foodle != '' ) $in_foodles_lines[] = '<a href="'.get_permalink($in_foodle).'">'.get_the_title($in_foodle).'</a>&nbsp;('.$in_foodle.')';
+      $foodle_post_has_pw = ( get_post($in_foodle)->post_password !== "" ) ? $post_has_pw : '';
+      if ( $in_foodle != '' ) $in_foodles_lines[] = '<a href="'.get_permalink($in_foodle).'">'.get_the_title($in_foodle).'</a>&nbsp;('.$in_foodle.', '.get_post_statuses()[get_post_status($in_foodle)].$foodle_post_has_pw.')';
     }
     echo implode('<br><br>', $in_foodles_lines);
     echo '</td></tr>';
@@ -3738,6 +3770,19 @@ function foodle_tips() {
   $the_shortcode_slug = __('The shortcode slug','foodle-for-democracy-poll').'.';
   $help_tips_edit_pic = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('The Democracy Poll edit page enhanced with a few Foodle features','foodle-for-democracy-poll').'." ' : '';
   ?>
+
+  <p class="foodle-headline"><?php echo __('Latest important updates','foodle-for-democracy-poll') ?></p>
+
+  <p class="foodle-text"><?php echo __('
+      <ul class="foodle-ul">
+      <li><strong>New from version 2.3.0.0: A new shortcode was introduced for logged-in users to collect and display user comments related to individual polls. And from version 2.3.7.0 onward, a user template for automated use in the Democracy Poll textarea is available.</strong></li>
+      <li><strong>New from version 2.2.0.0: Selection of roles is now possible for polls in order to easier control reminder emails and statistics.</strong></li>
+      <li><strong>New from version 2.1.0.0: A new back-end tab was introduced to display the usage of the Democracy shortcode and the Foodle main shortcode.</strong></li>
+      <li><strong>New from version 2.0.0.0: Major release with a number of improvements and enhancements.</strong></li>
+    </ul>','foodle-for-democracy-poll')
+    ?>
+  </p>
+
   <p class="foodle-headline"><?php echo __('Some General Considerations','foodle-for-democracy-poll') ?></p>
 
   <p class="foodle-text"><?php echo __('The basic idea for this plugin was developed when the need for polls arrived for the choir I have the pleasure to be part of: <a target="_blank" href="https://voicesunlimited.de">Voices Unlimited</a>.','foodle-for-democracy-poll') ?></p>
@@ -3760,8 +3805,9 @@ function foodle_tips() {
   <p class="foodle-text">
     <?php echo __('<strong>The list of Foodle features comprises:</strong>
       <ul class="foodle-ul">
-        <li>The interactive poll results table (shortcode)</li>
+        <li>The interactive poll results table (shortcode \'foodle-democracy-poll-list-log\')</li>
         <li>This shortcode only makes sense and therefore only works for registered users (else: no display) and registered voters (else: message)</li>
+        <li>A shortcode for logged-in users (\'foodle-comments\') to collect and display user comments related to individuall polls</li>
         <li>All other functions work regardless this necessary restriction</li>
         <li>Several Democracy Poll shortcodes on one page/post (like before)</li>
         <li>Full shortcode flexibility: Several Foodle shortcodes - even for the same Democracy Poll id with differing parameters - on one page/post</li>
@@ -3790,6 +3836,7 @@ function foodle_tips() {
         <li>A number of Foodle CSS classes to have the design control</li>
         <li>In parallel to the \'administrator\' role, managing Foodle can be delegated to other roles and their allowances can be tailored to your needs - some settings, however, will remain an administrator privilege (Foodle title, post exclusion, roles/allowances and vote expiry)</li>
         <li>Tracking of Foodle shortcode usage in pages/posts</li>
+        <li>A user template for automated use in the textarea of Democracy Poll is available</li>
         <li>Download of Foodle tables to Excel format (Beta)</li>
       </ul>','foodle-for-democracy-poll')
     ?>
@@ -3805,6 +3852,8 @@ function foodle_tips() {
         <li>In each poll edit page, you may decide whether to display an AJAX refresh button in the results displays (voted and/or not voted)</li>
         <li>In each poll edit page, you may decide whether to have marked users to be counted (columns sums and first-come/first-serve answers)</li>
         <li>In each poll edit page, you may decide whether to prevent from storing the voters\' IP adresses for this poll in order to preserve full functionality even when voters share the same IP address.<br><strong>Reminder:</strong> Democracy Poll\'s logging and IP storing option must remain activated in order for Foodle to work!</li>
+        <li>In each poll edit page, you may decide for which roles the related poll is intented. Will determine the display of shortcodes \'foodle-democracy-poll-list-log\' and \'foodle-comments\' as well as determine the user base for email reminders (besides the settings in tab \'Special Roles & Users\') and statistics</li>
+        <li>In each poll edit page, you can control the Democracy Poll textarea and the use of its user template by a few buttons.</li>
         <li>In the graphical poll results, a text will indicate the voter\'s choice(s)</li>
         <li>You can choose to avoid the vote expiry on polls lasting longer than 12 months</li>
         <li>The use of shortcodes is now possible inside the Democracy Poll\'s own text field located underneath the very poll</li>
@@ -3850,9 +3899,9 @@ function foodle_tips() {
       </thead>
       <tbody>
         <tr><td>[foodle-link-democracy-poll id="12" not_same="false" verbose="true" horizontal="left" status='logged-in, not-logged-in']</td><td><?php echo __('Foodle \'Link Democracy Poll\' shortcode use example.','foodle-for-democracy-poll') ?></td></tr>
-        <tr><td>[foodle-link-democracy-poll id="self" not_same="true" verbose="false" horizontal="center" status='logged-in']</td><td><?php echo __('Foodle \'Link Democracy Poll\' shortcode use example inside the Democracy Poll\'s own text field.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>[foodle-link-democracy-poll id="self" not_same="true" verbose="false" horizontal="center" status='logged-in']</td><td><?php echo __('Foodle \'Link Democracy Poll\' shortcode use example inside Democracy Poll\'s own text field.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>foodle-link-democracy-poll</td><td><?php echo $the_shortcode_slug ?></td></tr>
-        <tr><td>id="12"</td><td><?php echo __('Democracy Poll id.<br>The shortcode will generate an HTML-link to the first page/post referred to in the poll\'s database if there\'s one. For usage inside Democracy Poll\'s own text field, you may provide "self" as a valid value.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>id="12"</td><td><?php echo __('Democracy Poll id.<br>The shortcode will generate an HTML-link to the first page/post referred to in the poll\'s database if there\'s one. For usage inside Democracy Poll\'s own text field, you may provide "self" as a valid value (will not work in a Democracy archive).','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>not_same="true/false"</td><td><?php echo __('"true": No link dispay if the shortcode is on the main poll page, "false": Display the link in any case - default = "true".','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>verbose="true/false"</td><td><?php echo __('"true": Verbose mode: errors will be displayed, "false": Silent mode: errors will not be displayed - default = "true".','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>horizontal="left/center/right"</td><td><?php echo __('Defines the horizontal button alignment - default = "left".','foodle-for-democracy-poll') ?></td></tr>
@@ -3886,7 +3935,7 @@ function foodle_tips() {
       <tbody>
         <tr><td>[foodle-democracy-poll-database-check id="12" use="all"]</td><td><?php echo __('Foodle Poll Statistics and Database Check shortcode use example.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>foodle-democracy-poll-database-check</td><td><?php echo $the_shortcode_slug ?></td></tr>
-        <tr><td>id="12"</td><td><?php echo __('The Democracy Poll ID.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>id="12"</td><td><?php echo __('The Democracy Poll id.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>use="statistics/check/all"</td><td><?php echo __('"statistics": show the poll statistics, "check": show the logical database check results, "all": show both.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td colspan="2"><?php echo __('The shortcode\'s complete function set is used as a dashboard widget. However you may use it elswhere and configured as you like, e.g. for other registered users.','foodle-for-democracy-poll') ?></td></tr>
       </tbody>
@@ -3920,6 +3969,28 @@ function foodle_tips() {
         <tr><td>foodle-archive-do-not-show</td><td><?php echo $the_shortcode_slug ?></td></tr>
         <tr><td>do_not_show="aaa,bbb,..."</td><td><?php echo __('A comma-separated list of Foodle IDs for which the display in the content is to be inhibited.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td colspan="2"><?php echo __('Use case: the content needs to be the Democracy Poll archive shortcode, e.g. [democracy_archives active="1"], for which the display of certain Foodle IDs will be inhibited. This can be useful to display certain archive excerpts for specific user groups or avoid the display of private polls. There is no other option for this shortcode\'s content!','foodle-for-democracy-poll') ?></td></tr>
+      </tbody>
+    </table>
+  </figure>
+  <p>&nbsp;</p>
+  <p class="foodle-headline"><?php echo __('The Foodle \'Comments\' Shortcode','foodle-for-democracy-poll') ?></p>
+  <figure class="foodle-block-table">
+    <table class="foodle-tips-table">
+      <thead>
+        <tr class="foodle-header-row"><th style="width:33.34%; min-width:260px;"><?php echo $shortcode_parameters ?></th><th style="width:66.66%;"><?php echo $explanations ?></th></tr>
+      </thead>
+      <tbody>
+        <tr><td>[foodle-comments id="12" comments_active="true" show_comments="true" show_date="false" show_time="false" edit_comments="false" delete_comments="false"]</td><td><?php echo __('Foodle \'Comments\' shortcode use example.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>[foodle-comments id="self" comments_active="true" show_comments="true" show_date="false" show_time="false" edit_comments="false" delete_comments="false"]</td><td><?php echo __('Foodle \'Comments\' shortcode use example inside Democracy Poll\'s own text field.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>foodle-comments</td><td><?php echo $the_shortcode_slug ?></td></tr>
+        <tr><td>id="12"</td><td><?php echo __('The Democracy Poll id.<br>For usage inside Democracy Poll\'s own text field, you may provide "self" as a valid value (will not work in a Democracy archive).','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>comments_active="true/false"</td><td><?php echo __('Whether new comments are enabled (default = true).','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>show_comments="true/false"</td><td><?php echo __('Whether the comments to be displayed (default = true).','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>show_date="false/true"</td><td><?php echo __('Whether the comment date will be shown (default = false).','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>show_time="false/true"</td><td><?php echo __('Whether the comment time will be shown (relevant only if show_date="true", default = false).','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>edit_comments="false/true"</td><td><?php echo __('Whether the users can edit all comments of their own (default = false); will be indicated by changing background color and date.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>delete_comments="false/true"</td><td><?php echo __('Whether the users can delete all comments of their own (default = false); will be indicated by','foodle-for-democracy-poll')." '- - -'." ?></td></tr>
+        <tr><td colspan="2"><?php echo __('Use case: can be used anywhere in the front end, preferably in the vicinity of the poll and/or the Foodle table. Therefore, in order to have more control on the page, class \'foodle-table-bottom-spacing\' has been reduced by default to 0px (60px before). New comments can be switched off, e.g. for closed polls or when used inside Democracy Poll\'s own text field located underneath the very poll (in such a case, the table headline carrying the poll name will be removed). Therefore, the display of comments can as well be switched off, e.g. to just enter comments elsewhere without displaying them, maybe underneath the Democracy Poll window.','foodle-for-democracy-poll') ?></td></tr>
       </tbody>
     </table>
   </figure>
@@ -3965,6 +4036,18 @@ function foodle_tips() {
         <tr><td>.is-style-stripes</td><td><?php echo __('Used in the &lt;figure&gt; tag for the Foodle table.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>.has-subtle-light-grey-background-color</td><td><?php echo __('Used in the &lt;figure&gt; tag for the Foodle table.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>.foodle-table</td><td><?php echo __('The Foodle table.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>.foodle-comments-table</td><td><?php echo __('The table generated by the shortcode \'foodle-comments\'.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>#foodle_comments_table_X</td><td><?php echo __('The id for a specific Foodle comments table. X is to be replaced by the related poll id.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>.foodle-comments-table-headline</td><td><?php echo __('The first Foodle comments table headline with the poll name.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>#foodle_comments_table_headline_X</td><td><?php echo __('The id for a specific first Foodle comments table headline with the poll name. X is to be replaced by the related poll id.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>.foodle-comments-table-headline-columns</td><td><?php echo __('The second Foodle comments table headline with the column names.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>.foodle-comments-user</td><td><?php echo __('The user column of the Foodle comments table.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>.foodle-comments-date</td><td><?php echo __('The date column of the Foodle comments table.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>.foodle-comments-comment</td><td><?php echo __('The comments column of the Foodle comments table.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>.foodle-comments-delete</td><td><?php echo __('The delete column of the Foodle comments table.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>.foodle-poll-comment-text</td><td><?php echo __('The comment input textarea.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>#foodle_poll_comment_text_X</td><td><?php echo __('The id to address a certain comment input textarea. X is to be replaced by the related poll id.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>.foodle-comments-button</td><td><?php echo __('The button underneath the \'foodle-comments\' shortcode table to submit a comment.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>.category-inner-div</td><td><?php echo __('The inner category display underneath each answer column. In original state: just centered horizontally.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>.foodle-button</td><td><?php echo __('The button in the email-reminder area.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>.foodle-sort-is</td><td><?php echo __('The information above the Foodle Table\'s sort button, indicating the current sorting mode. In original state: "white-space:nowrap;" plus a few others.','foodle-for-democracy-poll') ?></td></tr>
@@ -3976,7 +4059,7 @@ function foodle_tips() {
         <tr><td>.foodle-reminder-email-area</td><td><?php echo __('The hidden reminder area content wrapper between the spacing towards horizontal lines.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>.foodle-table-top-spacing</td><td><?php echo __('The spacing above the Foodle table. Unused when solo="true".','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>.foodle-table-headline</td><td><?php echo __('The headline above the Foodle table. You might want to change it or switch it off independently from the shortcode parameter \'solo="true"\'.','foodle-for-democracy-poll') ?></td></tr>
-        <tr><td>.foodle-table-bottom-spacing</td><td><?php echo __('The spacing below the Foodle table.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>.foodle-table-bottom-spacing</td><td><?php echo __('The spacing below the Foodle table. With the introduction of shortcode \'foodle-comments\', its default was reduced to 0px (60px before).','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>.foodle-voters-header</td><td><?php echo __('The header of the voters column in the Foodle table.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>.foodle-datcol-header</td><td><?php echo __('The header of the date column in the Foodle table.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>.foodle-category-header</td><td><?php echo __('The header of the category column in the Foodle table.','foodle-for-democracy-poll') ?></td></tr>
@@ -4003,13 +4086,13 @@ function foodle_tips() {
         <tr><td>.foodle-extra-description</td><td><?php echo __('The metafields discription under the input field. In original state: not used.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>.foodle-extra-date-delete</td><td><?php echo __('The button to delete the foodle-date entry. In original state: adapted to the back-end profile page.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>.foodle-extra-button</td><td><?php echo __('The button to submit the form. In original state: not used.','foodle-for-democracy-poll') ?></td></tr>
-        <tr><td><?php echo __('Where to put my CSS','foodle-for-democracy-poll') ?>?</td><td><?php echo __('In the Democracy Poll administration pages, there is a tab called \'Theme Settings\' with a chapter \'Custom/Addition CSS styles\'.<br>This is the area to insert your own CSS, which can cover both, Democracy Poll and Foodle.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td><?php echo __('Where to put my CSS','foodle-for-democracy-poll') ?>?</td><td><?php echo __('A good first choice is the \'Customizer\' (Additional CSS) typically provided by your WordPress Theme. Furthermore, in the Democracy Poll administration pages, there is a tab called \'Theme Settings\' with a chapter \'Custom/Addition CSS styles\'.<br>This is the area to insert your own CSS, which can cover both, Democracy Poll and Foodle.','foodle-for-democracy-poll') ?></td></tr>
       </tbody>
     </table>
   </figure>
   <p>&nbsp;</p>
   <p class="foodle-headline"><?php echo __('The Democracy Poll Edit Page Updates','foodle-for-democracy-poll') ?></p>
-  <p class="foodle-text"><img style="border: 1px solid SteelBlue;" src="<?php echo plugin_dir_url(__FILE__) ?>img/democracy-edit-new.png"<? echo $help_tips_edit_pic ?>width="900"></p>
+  <p class="foodle-text"><img style="border: 1px solid SteelBlue;" src="<?php echo plugin_dir_url(__FILE__) ?>img/democracy-edit-new-00.png"<? echo $help_tips_edit_pic ?>width="900"></p>
   <p>&nbsp;</p>
   <p>&nbsp;</p>
   <p style="font-size:1.2em;"><?php echo $foodle_like_me_1 ?><img src="<?php echo plugin_dir_url( __FILE__ ) ?>img/PayPal-Logo-2019-kl.jpg" height="16" alt="PayPal"><?php echo $foodle_like_me_2 ?></p>
@@ -4088,7 +4171,7 @@ function foodle_pwx_admin_notice__error() {
   ?>
   <div class="notice error notice-error is-dismissible">
     <?php
-      echo '<h2 class="mfem-h2">'.__( 'ERROR: The action was most probably not properly performed!', 'foodle-for-democracy-poll' ).'</h2>';
+      echo '<h2 class="mfem-h2">'.__('ERROR: The action was most probably not properly performed!','foodle-for-democracy-poll' ).'</h2>';
     ?>
   </div>
   <?php

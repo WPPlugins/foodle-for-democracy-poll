@@ -5,7 +5,7 @@ Tags: democracy, poll, interactive, choir, feedback
 Requires at least: 4.3
 Tested up to: 6.4
 Requires PHP: 7.4
-Stable tag: 2.2.0.5
+Stable tag: 2.3.7.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,16 @@ Email reminders to users that didn't vote, yet. Flexible sorting options and muc
 Inspired by and enhancing: Tkama's Democracy Poll plugin.
 
 <br>
+<strong>Latest important updates:</strong>
+
+<ul style="list-style-type:disc;">
+  <li><strong>New from version 2.3.0.0: A new shortcode was introduced for logged-in users to collect and display user comments related to individual polls. And from version 2.3.7.0 onward, a user template for automated use in the Democracy Poll textarea is available.</strong></li>
+  <li><strong>New from version 2.2.0.0: Selection of roles is now possible for polls in order to easier control reminder emails and statistics.</strong></li>
+  <li><strong>New from version 2.1.0.0: A new back-end tab was introduced to display the usage of the Democracy shortcode and the Foodle main shortcode.</strong></li>
+  <li><strong>New from version 2.0.0.0: Major release with a number of improvements and enhancements.</strong></li>
+</ul>
+
+<br>
 <strong>Some General Considerations and more details:</strong>
 
 The basic idea for this plugin was developed when the need for polls arrived for the choir I have the pleasure to be part of: <a target="_blank" href="https://voicesunlimited.de">Voices Unlimited</a>.
@@ -32,7 +42,6 @@ This plugin can be used by any organization, association, union, society, club o
   <li>Or what could be winning ideas for the next concert stage dress (Democracy Poll with answers to be brought by the voters and be displayed for everyone easy to understand) and would this spread nicely in color on stage, considering the choir's stage order?</li>
 </ul>
 You will surely translate all this into your own environment and your own needs...
-<strong>New from version 2.2.0.0: Selection of roles is now possible for polls in order to easier control reminder emails and statistics.</strong>
 
 <strong>Main feature</strong> is the Foodle shortcode, which allows to display poll results in a configurable table format. Alongside the Democracy Poll shortcode, it will display the results interactively by use of AJAX communication.
 However, it can as well be used independently to just display poll results.
@@ -42,8 +51,9 @@ Together with the WordPress comments function in pages or posts, this can be con
 
 <strong>The list of Foodle features comprises:</strong>
 <ul style="list-style-type:disc;">
-  <li>The interactive poll results table (shortcode)</li>
+  <li>The interactive poll results table (shortcode 'foodle-democracy-poll-list-log')</li>
   <li>This shortcode only makes sense and therefore only works for registered users (else: no display) and registered voters (else: message)</li>
+  <li>A shortcode for logged-in users ('foodle-comments') to collect and display user comments related to individuall polls</li>
   <li>All other functions work regardless this necessary restriction</li>
   <li>Several Democracy Poll shortcodes on one page/post (like before)</li>
   <li>Full shortcode flexibility: Several Foodle shortcodes - even for the same Democracy Poll id with differing parameters - on one page/post</li>
@@ -72,6 +82,7 @@ Together with the WordPress comments function in pages or posts, this can be con
   <li>A number of Foodle CSS classes to have the design control</li>
   <li>In parallel to the 'administrator' role, managing Foodle can be delegated to other roles and their allowances can be tailored to your needs - some settings, however, will remain an administrator privilege (Foodle title, post exclusion, roles/allowances and vote expiry)</li>
   <li>Tracking of Foodle shortcode usage in pages/posts</li>
+  <li>A user template for automated use in the textarea of Democracy Poll is available</li>
   <li>Download of Foodle tables to Excel format (Beta)</li>
 </ul>
 
@@ -84,7 +95,8 @@ Together with the WordPress comments function in pages or posts, this can be con
   <li>In each poll edit page, you may decide whether to display an AJAX refresh button in the results displays (voted and/or not voted)</li>
   <li>In each poll edit page, you may decide whether to have marked users to be counted (columns sums and first-come-first-serve answers)</li>
   <li>In each poll edit page, you may decide whether to prevent from storing the voters' IP adresses for this poll in order to preserve full functionality even when voters share the same IP address.<br><strong>Reminder:</strong> Democracy Poll's logging and IP storing option must remain activated in order for Foodle to work!</li>
-  <li>In each poll edit page, you may select the user roles for which the related poll is intented. This will be used (alongside other Foodle settings for users/roles) for email reminders and statistics.</li>
+  <li>In each poll edit page, you may decide for which roles the related poll is intented. Will determine the display of shortcodes 'foodle-democracy-poll-list-log' and 'foodle-comments' as well as determine the user base for email reminders (besides the settings in tab 'Special Roles & Users') and statistics</li>
+  <li>In each poll edit page, you can control the Democracy Poll textarea and the use of its user template by a few buttons.</li>
   <li>In the graphical poll results, a text will indicate the voter's choice(s)</li>
   <li>You can choose to avoid the vote expiry on polls lasting longer than 12 months</li>
   <li>The use of shortcodes is now possible inside the Democracy Poll's own text field located underneath the very poll</li>
@@ -125,6 +137,103 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 11. User profile extract
 
 == Changelog ==
+
+= 2.3.7.6 =
+* (New) In the Democracy Poll edit window, an icon will indicate whether a poll did already receive comments (directly under the icon indicating the IP storage).
+
+= 2.3.7.5 =
+* (New) In the Democracy Poll's poll list, an icon will indicate whether a poll did already receive comments (directly under the icon indicating the IP storage).
+
+= 2.3.7.4 =
+* (New) During formular edit in Democracy and Foodle, changed fields (incl. the first new answer) are marked golden for better overview.
+* (Tweak) Minor improvements in the handling of the Democracy textarea input field.
+
+= 2.3.7.3 =
+* (New) Add an admin button to delete all comments for a poll.
+
+= 2.3.7.2 =
+* (Fix) Fix behaviour of backslash and backslash combinations in comments.
+
+= 2.3.7.1 =
+* (Tweak) Further improved the handling of the Democracy textarea.
+
+= 2.3.7.0 =
+* (New) Introduce a user template in the Foodle settings to define a default Democracy textarea for automated use.
+* (New) Parameter 'self' is now available as valid input for the Democracy id in shortcodes 'foodle-comments' and 'foodle-link-democracy-poll' when used inside the Democracy Poll textarea.
+* (Fix) Secure the handling of backslashes in the comments.
+* (Fix) Fix a few formats.
+
+= 2.3.6.5 =
+* (Fix) Optimize the use of single quotes in comments.
+
+= 2.3.6.4 =
+* (Fix) Secure line breaks in comments.
+
+= 2.3.6.3 =
+* (Fix) Comments are filtered in addition to enable the use of some special characters.
+
+= 2.3.6.2 =
+* (Fix) Bug upon multiple comment edits on one page.
+
+= 2.3.6.1 =
+* (Fix) Ensure a correct auto-scroll upon comment edit under multiple browsers/conditions.
+
+= 2.3.6.0 =
+* (New) Added a new parameter ('edit_comments') to shortcode 'foodle-comments' to allow or prohibit users to edit their own comments (see the tips tab).
+
+= 2.3.5.0 =
+* (New) In the shortcode usage list, the related page/post status is now indicated as well as whether a page/post is secured by a password.
+* (New) Make sure that the shortcode usage will address all post statuses except 'inherit' (so far only 'publish' and 'private').
+* (New) The search for shortcode usage is now performed as well upon Democracy polls being saved (so far only upon page/post save).
+
+= 2.3.4.3 =
+* (Fix) Make sure that the shortcode usage also addresses private posts (so far only published ones).
+
+= 2.3.4.2 =
+* (Tweak) A few smaller improvements including the search for shortcode uses, the democary poll edit page and some formats.
+
+= 2.3.4.1 =
+* (Tweak) Replaced the column header term 'Delete' by a clipart in order to reduce the column width.
+
+= 2.3.4.0 =
+* (New) Added a new parameter ('delete_comments') to shortcode 'foodle-comments' to allow or prohibit users to delete their own comments (see the tips tab).
+* (Tweak) Added a few classes and ids for the Foodle comments table and its headlines (please consult the tips tab for details).
+
+= 2.3.3.1 =
+* (Tweak) Added robustness for multiple uses of the same Foodle comments table inside and outside of the Democracy Poll window on one page.
+
+= 2.3.3.0 =
+* (New) First headline of the Foodle comments table with the poll name will be removed when used inside the Democracy Poll window.
+
+= 2.3.2.2 =
+* (Tweak) Some format optimizations in the Foodle comments table.
+* (Info) Description for changes in version 2.3.1.2 was corrected (the new ID comes with underscores). Please see below.
+
+= 2.3.2.1 =
+* (New) Updated the comment input headline to become a label for the textarea and indicating the poll's name.
+* (Info) Description for changes in version 2.3.1.2 was updated. Please see below.
+
+= 2.3.2.0 =
+* (Tweak) Display shortcode 'foodle-comments' only, if the poll id exists and if the current user's role relates to the poll's roles concerned.
+* (Tweak) Display shortcode 'foodle-democracy-poll-list-log' only, if the current user's role relates to the poll's roles concerned (poll id check was existing before).
+
+= 2.3.1.2 =
+* (Tweak) Adjusted some formats and added a few classes to have better CSS control over the new Foodle comments table (see the tips tab). Here's a brief list of the main additions: ID foodle-poll-comment-text changed to become a class instead and in parallel added ID foodle_poll_comment_text_X with X representing the related poll id; added Foodle comments table column classes foodle-comments-user, foodle-comments-date and foodle-comments-comment.
+
+= 2.3.1.1 =
+* (Fix) Ensure correct use of $_POST for sites with more than one instance of shortcode 'foodle_comments'.
+
+= 2.3.1.0 =
+* (New) Introduce parameter 'show_comments' for shortcode 'foodle-comments' in order to control the visibility of the comments.
+
+= 2.3.0.2 =
+* (Fix) Corrected shortcode slug from foodle_comments to foodle-comments.
+
+= 2.3.0.1 =
+* (Tweak) Make sure that shortcode 'foodle-comments' will work for logged-in users only.
+= 2.3.0.0 =
+* (New) Introduced shortcode 'foodle-comments' to collect and display user comments related to individual polls. More details can be found in the Foodle tips tab.
+* (Tweak) Following the new shortcode, in order to have more control over the page, the default value of class 'foodle-table-bottom-spacing' was reduced to 0px (60px before).
 
 = 2.2.0.5 =
 * (Tweak) The role names will now be translated (as far as available) at selection as roles concerned for each Foodle.
@@ -200,7 +309,7 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 = 2.1.0.0 =
 * (New) Append democracy_q database by column 'in_foodles' to be able to track Foodle shortcode usage.
 * (New) With each page/post save, update democracy_q database with shortcode usage information (correctly now for [democracy] and new for [foodle-for-democracy-poll-list-log]).
-* (New) New tab added to dispay the Democracy shortcode usage and Foodle shortcode usage in pages/posts for each Democracy Poll ID.
+* (New) New tab added to dispay the Democracy shortcode usage and Foodle shortcode usage in pages/posts for each Democracy Poll id.
 * (Tweak) Introduce option 'foodle_version' to better track updates (also through FTP) and necessary adaptations thereupon.
 * (Fix) A few minor optimizations here and there.
 
@@ -359,7 +468,7 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 * Thorough test with WordPress 6.1.1 version.
 
 = 1.7.1 =
-* Inserted an explanatory remark in the democracy poll edit window for the multiple answers option.
+* Inserted an explanatory remark in the Democracy Poll edit window for the multiple answers option.
 
 = 1.7.0 =
 * A shortcode was added to inhibit the display of certain Foodle IDs in a Democracy Poll archive shortcode.
@@ -538,7 +647,7 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 
 = 1.1.6.0 =
 * Several Democracy Poll shortcodes and several related Foodle shortcodes on the same page/post are possible now. However, several Foodle shortcodes for the same poll id will further not be allowed for the sake of the dynamic AJAX interaction. But - if really needed - you may choose to switch AJAX off on such pages/posts (see the Foodle Settings).
-* A number of further CSS classes added (see the tipps tab) for more administrator design control.
+* A number of further CSS classes added (see the tips tab) for more administrator design control.
 
 = 1.1.5.0 =
 * Format error in email-reminder-area corrected.
@@ -596,7 +705,7 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 = 1.1.0.0 =
 * Added Democracy Poll enhancement to allow mixed polls (checkboxes and radiobuttons in one poll).
 * Added Regular Expressions to control user profile fields.
-* Added full control of categories per poll from within the democracy poll edit screen.
+* Added full control of categories per poll from within the Democracy Poll edit screen.
 * Added further Foodle parameter settings.
 
 = 1.0.0.0 =

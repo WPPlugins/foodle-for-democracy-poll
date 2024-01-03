@@ -2,9 +2,9 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.0.0.0 (file separation @since V1.5.1.0)
- * Last change in plugin version: V1.7.3.2
- * Date: 31.01.2023
- * Tested with plugin version: V2.2.0.5
+ * Last change in plugin version: V2.3.7.0 (link img to display:inline-block)
+ * Date: 19.12.2023
+ * Tested with the latest plugin version
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
@@ -17,7 +17,7 @@ function foodle_link_democracy_poll( $atts ) {
   global $foodle_democracy_id;
 
   $foodle_link_text = __('Link','foodle-for-democracy-poll').': ';
-  $foodle_link_img = '<img style="vertical-align:-9px;" src="'.plugin_dir_url(__FILE__).'img/link.png" width="30">&nbsp;&nbsp;&nbsp;';
+  $foodle_link_img = '<img style="vertical-align:-9px;display:inline-block;" src="'.plugin_dir_url(__FILE__).'img/link.png" width="30">&nbsp;&nbsp;&nbsp;';
 
   $not_same = ( isset($atts['not_same']) ) ? ( $atts['not_same'] == 'true' ) : true ; // not_same="true" means: no link if shortcode is in main poll page
   $verbose = ( isset($atts['verbose']) ) ? ( $atts['verbose'] == 'true' ) : true ;
@@ -41,7 +41,7 @@ function foodle_link_democracy_poll( $atts ) {
       $poll_link = get_permalink( $poll_post, false );
       if ( $poll_link !== false ) {
         if ( ( ! $not_same ) || ( ( $not_same ) && ( $poll_post != get_the_ID() ) ) )
-          return "<p style='text-align:".$horizontal."; margin-top:0px; margin-bottom:0px; padding:0px;'><a class='foodle-link-button' poll-id='".$link_id."' href='".$poll_link."'>".$foodle_link_img.$foodle_title." '".$poll_title."'</a></p>";
+        return "<p style='text-align:".$horizontal."; margin-top:0px; margin-bottom:0px; padding:0px; white-space:nowrap !important;'><a class='foodle-link-button' poll-id='".$link_id."' href='".$poll_link."'>".$foodle_link_img.$foodle_title." '".$poll_title."'</a></p>";
         else return '';
       } else return ( $verbose ) ? '<div>'.$foodle_link_img.__('Permalink could not be retrieved','foodle-for-democracy-poll').'!</div>' : '' ;
     }

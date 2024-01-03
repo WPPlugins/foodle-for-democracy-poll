@@ -2,9 +2,9 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.0.0.0 (file separation @since V1.5.1.0)
- * Last change in plugin version: V2.1.7.0 // Check for administrator by 'manage_options' rather than 'administrator', if selected: add valid voter email link for administrators or non-admins, Column sums content remark does not appear with answer lists, selectable vote date, hour for admins & format corrections, table download(Beta) incl. a tooltip and switchabe tooltips.
- * Date: 24.10.2023
- * Tested with plugin version: V2.2.0.5
+ * Last change in plugin version: V2.3.2.0 (Do shortcode only, if the current user's role corresponds to the roles concerned for the poll)
+ * Date: 01.12.2023
+ * Tested with the latest plugin version
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
@@ -55,6 +55,14 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
   $poll_ende = $poll->end;
   $poll_closed = ( ( $poll->active == 0 ) || ( $poll->open == 0 ) );
   $poll_name = $poll->question;
+
+
+
+  // Check whether to do anything for the current user
+  $foodle_roles_concerned = maybe_unserialize($poll->roles_concerned); // if not yet filled
+  if ( $foodle_roles_concerned == "") $foodle_roles_concerned = array(); // if not yet filled
+  $current_user_roles = get_userdata(get_current_user_id())->roles;
+  if ( ( ! $foodle_roles_concerned == array() ) && ( count(array_intersect($foodle_roles_concerned,$current_user_roles)) == 0 ) ) return;
 
 
 
@@ -549,7 +557,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
       $count_voters = true;
     }
 
-    $only = "<br>".__("only","foodle-for-democracy-poll")."<br><div class='foodle-cell-is-in' style='margin:0px; padding:4px; border:2px solid lightgrey;'><div style='hight:0px; line-height:0px; opacity:0%;'>1</div><IMG class='foodle-tick' style='margin:0px; padding:0px;' SRC='".plugin_dir_url(__FILE__)."img/tick_1.png' height='16' width='16'></div>";
+    $only = "<br>".__('only','foodle-for-democracy-poll')."<br><div class='foodle-cell-is-in' style='margin:0px; padding:4px; border:2px solid lightgrey;'><div style='hight:0px; line-height:0px; opacity:0%;'>1</div><IMG class='foodle-tick' style='margin:0px; padding:0px;' SRC='".plugin_dir_url(__FILE__)."img/tick_1.png' height='16' width='16'></div>";
 
     if ($maxcount != 0 ) // the definition in these 4 lines will remain valid only if ( $answerlist )
       $max_p = "<span style='font-size:1em; margin-left:auto; margin-right:auto'><strong>max.&nbsp;".$maxcount.$only."</strong></span>";
