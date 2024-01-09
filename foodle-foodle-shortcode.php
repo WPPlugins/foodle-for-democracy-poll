@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.0.0.0 (file separation @since V1.5.1.0)
- * Last change in plugin version: V2.3.2.0 (Do shortcode only, if the current user's role corresponds to the roles concerned for the poll)
- * Date: 01.12.2023
+ * Last change in plugin version: V2.4.3.0 (Introduced the Foodle scroll up button as per Foodle settings)
+ * Date: 08.12.2023
  * Tested with the latest plugin version
 */
 
@@ -24,7 +24,10 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
   global $foodle_show_vote_time_admins;
   global $foodle_show_vote_date_specview;
   global $foodle_show_vote_time_specview;
+  global $foodle_scroll_up_button_visible;
 
+  if ( ( isset($foodle_scroll_up_button_visible['foodle']) ) && ( $foodle_scroll_up_button_visible['foodle'] ) ) foodle_provide_scroll_up_button();
+ 
   // check who is visiting
   if ( ! is_user_logged_in() ) return ''; // this shortcode doesn't make sense (and therefore doesn't work) for not logged-in users...
 
@@ -46,8 +49,6 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
   if ( $maxcount_answer == 0 ) $maxcount = 0; // just to be sure to avoid any malfuntion
   $ajmaxcount = $maxcount.'.'.$maxcount_answer; // the same parameter for an ajax call
 
-
-
   // skip everything, if there's not such poll, otherwise, set the main poll parameters
   $poll = $wpdb->get_row("SELECT * FROM $wpdb->democracy_q WHERE id = ".$dem_id);
   if ( ( ! isset($poll) ) && ( ! $ajax ) ) return; // skip onky, if it isn't an AJAX call...
@@ -56,15 +57,15 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
   $poll_closed = ( ( $poll->active == 0 ) || ( $poll->open == 0 ) );
   $poll_name = $poll->question;
 
-
-
-  // Check whether to do anything for the current user
+  // Check whether to display the shortcode for the current user
   $foodle_roles_concerned = maybe_unserialize($poll->roles_concerned); // if not yet filled
-  if ( $foodle_roles_concerned == "") $foodle_roles_concerned = array(); // if not yet filled
-  $current_user_roles = get_userdata(get_current_user_id())->roles;
-  if ( ( ! $foodle_roles_concerned == array() ) && ( count(array_intersect($foodle_roles_concerned,$current_user_roles)) == 0 ) ) return;
-
-
+  if ( ! is_array($foodle_roles_concerned) ) $foodle_roles_concerned = array(); // if not yet filled
+  if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['roles_show_foodle'][$dem_id]) ) )
+    $roles_show_foodle = get_option('foodle_dem_categories')['roles_show_foodle'][$dem_id];
+  else
+    $roles_show_foodle = true;
+  if ( ! ( ( $foodle_roles_concerned == array() ) || ( ! $roles_show_foodle ) || ( ( $roles_show_foodle ) && ( count(array_intersect((array)wp_get_current_user()->roles, $foodle_roles_concerned)) > 0 ) ) ) )
+    return; // hide Foodle
 
   // determine, whether the function is called from the shortcode or from an ajax call
   if ( ( $ajax ) && ( $maxlines_single_summary != 123456789 ) ) { // coming from AJAX, but not from the email reminder

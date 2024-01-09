@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V2.3.0.0
- * Last change in plugin version: V2.3.7.3 (add an admin button to delete all comments for a poll)
- * Date: 28.12.2023
+ * Last change in plugin version: V2.4.3.0 (Introduced the Foodle scroll up button as per Foodle settings)
+ * Date: 08.01.2024
  * Tested with the latest plugin version
 */
 
@@ -21,13 +21,14 @@ add_shortcode('foodle-comments',function($attr, $content){
   global $wpdb;
   global $foodle_title;
   global $foodle_frontend_tooltips;
-  global $foodle_democracy_id;
+  global $foodle_scroll_up_button_visible;
 
+  if ( ( isset($foodle_scroll_up_button_visible['comments']) ) && ( $foodle_scroll_up_button_visible['comments'] ) ) foodle_provide_scroll_up_button();
+ 
   // Not logged in or Foodle id is missing
   if ( ( ! is_user_logged_in() ) || ( ! isset($attr["id"]) ) ) return;
 
   $poll_id = $attr["id"];
-  if ( $poll_id == "self" ) $poll_id = $foodle_democracy_id;
 
   // Define some basic variables related to the democracy database (quit if poll does not exist)
   $sql = "SELECT * FROM $wpdb->democracy_q WHERE id={$poll_id}";
@@ -37,11 +38,15 @@ add_shortcode('foodle-comments',function($attr, $content){
   $foodle_poll_comments = maybe_unserialize($get_foodle_poll->poll_comments); // if not yet filled
   if ( $foodle_poll_comments == "") $foodle_poll_comments = array(); // if not yet filled
   $foodle_roles_concerned = maybe_unserialize($get_foodle_poll->roles_concerned); // if not yet filled
-  if ( $foodle_roles_concerned == "") $foodle_roles_concerned = array(); // if not yet filled
+  if ( ! is_array($foodle_roles_concerned) ) $foodle_roles_concerned = array(); // if not yet filled
 
   // Check whether to display the shortcode for the current user
-  $current_user_roles = get_userdata(get_current_user_id())->roles;
-  if ( ( ! $foodle_roles_concerned == array() ) && ( count(array_intersect($foodle_roles_concerned,$current_user_roles)) == 0 ) ) return;
+  if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['roles_show_comments'][$poll_id]) ) )
+    $roles_show_comments = get_option('foodle_dem_categories')['roles_show_comments'][$poll_id];
+  else
+    $roles_show_comments = true;
+  if ( ! ( ( $foodle_roles_concerned == array() ) || ( ! $roles_show_comments ) || ( ( $roles_show_comments ) && ( count(array_intersect((array)wp_get_current_user()->roles, $foodle_roles_concerned)) > 0 ) ) ) )
+    return; // hide comments
 
   // Define some basic variables related to the other shortcode parameters
   $comments_active = true; // default = true
@@ -159,10 +164,10 @@ add_shortcode('foodle-comments',function($attr, $content){
           if ( $edit_comments ) {
             $output .= "<td ".$help_edit_comment." style='border:none!important;margin:0px!important;padding:0px!important;'>";
             $output .= "<input type='submit' name='foodle_delete_row_".$poll_id."' value='&#9997;' style='margin:0px!important;padding:0px!important;text-align:center;color:white;font-size:13px;font-weight:400;width:20px;height:20px;".$foodle_del_comment_style." background-color:darkgreen; border-radius:20px;' ".$foodle_del_comment_attr."
-              onclick=\"if ( confirm('".__('Are you sure you want to edit your comment?','foodle-for-democracy-poll')."') ) { var $=jQuery; $(this).parents('.foodle-comments-table').find('[style*=\'outline\']').css('outline','none'); $(this).parent().parent().parent().parent().parent().parent().css('outline','2px solid darkgreen'); $('#comment_edit_no_".$poll_id."').val('".$comments_row."'); $('#foodle_poll_comment_text_".$poll_id."').val('".preg_replace('#<br\s*/?>#i', '\n', foodle_esc_attr($foodle_poll_comments[$comments_row][3]))."').focus();
+              onclick=\" var $=jQuery; if ( $('#foodle_poll_comment_text_".$poll_id."').length == 0) alert('".__('A valid input area for comments entry\nseems to be missing here!','foodle-for-democracy-poll')."'); else { if ( confirm('".__('Are you sure you want to edit your comment?','foodle-for-democracy-poll')."') ) { $(this).parents('.foodle-comments-table').find('[style*=\'outline\']').css('outline','none'); $(this).parents(':eq(5)').css('outline','2px solid darkgreen'); $('#comment_edit_no_".$poll_id."').val('".$comments_row."'); $('#foodle_poll_comment_text_".$poll_id."').val('".preg_replace('#<br\s*/?>#i', '\n', foodle_esc_attr($foodle_poll_comments[$comments_row][3]))."').focus();
               var visible_height = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
               $('html, body').animate({ scrollTop: $('#foodle_poll_comment_title_".$poll_id."').offset().top - ( visible_height / 2 ) }, 2000);
-              $('#foodle_poll_comment_title_pre_".$poll_id."').html('<span style=\'color:darkgreen;\'>(".__('Edit-Mode','foodle-for-democracy-poll').")</span> &nbsp;'); }\">";
+              $('#foodle_poll_comment_title_pre_".$poll_id."').html('<span style=\'color:darkgreen;\'>(".__('Edit-Mode','foodle-for-democracy-poll').")</span> &nbsp;'); } }\">";
             $output .= "</td>";
           }
           if ( $delete_comments ) {
