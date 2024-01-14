@@ -1,8 +1,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.4.0.0 (split version)
- * Last change in plugin version: V2.3.0.0 (added foodle-comments-table and foodle-comments-button)
- * Date: 28.11.2023
+ * Last change in plugin version: V2.5.0.5 (Further CSS cleanup to cover "aggressive" themes)
+ * Date: 11.01.2024
  * Tested with the latest plugin version
 */
 
@@ -105,10 +105,12 @@
 
 /* Front-End Foodle AJAX Container */
 
-#mf_foodle_email_load, #mf_sw_foodle_sort_load {
+#mf_foodle_email_load,
+#mf_sw_foodle_sort_load {
 	position: relative !important;
 }
-#mf_foodle_email_load .mf_foodle_email_overlay, #mf_sw_foodle_sort_load .mf_sw_foodle_sort_overlay {
+#mf_foodle_email_load .mf_foodle_email_overlay,
+#mf_sw_foodle_sort_load .mf_sw_foodle_sort_overlay {
 	position: absolute !important;
 	z-index: 2 !important;
   opacity: 0.6 !important;
@@ -117,7 +119,8 @@
 	background-position: center !important;
 	background-size:55px !important;
 }
-.mf_foodle_email_content, .mf_sw_foodle_sort_content {
+.mf_foodle_email_content,
+.mf_sw_foodle_sort_content {
 	position: relative !important;
 	z-index: 1 !important;
 	-moz-transition: all 0.2s ease-in-out !important;
@@ -274,7 +277,8 @@
 
 
 /* Front-End Download-Button */
-.foodle-download-button, .foodle-comments-button {
+.foodle-download-button,
+.foodle-new-comments-button {
   -moz-transition: all 0.06s ease-in-out !important;
   -webkit-transition: all 0.06s ease-in-out !important;
   -ie-transition: all 0.06s ease-in-out !important;
@@ -295,7 +299,8 @@
   padding: 2px 8px !important;
   white-space: nowrap !important;
 }
-.foodle-download-button:hover, .foodle-comments-button:hover {
+.foodle-download-button:hover,
+.foodle-new-comments-button:hover {
   -moz-transition: all 0.06s ease-in-out !important;
   -webkit-transition: all 0.06s ease-in-out !important;
   -ie-transition: all 0.06s ease-in-out !important;
@@ -307,7 +312,8 @@
   box-shadow: 1px 1px 2px lightgrey !important;
   background: lightgrey !important;
 }
-.foodle-download-button:active, .foodle-comments-button:active {
+.foodle-download-button:active,
+.foodle-new-comments-button:active {
   box-shadow: 0px 0px 0px #803434 !important;
   -moz-transition: all 0.06s ease-in-out !important;
   -webkit-transition: all 0.06s ease-in-out !important;
@@ -317,10 +323,10 @@
   transition: all 0.06s ease-in-out !important;
   transform: translate(4px,4px) !important;
 }
-.foodle-comments-button {
+.foodle-new-comments-button {
   background: #eeffee !important;
 }
-.foodle-comments-button:hover {
+.foodle-new-comments-button:hover {
   background: #ccffcc !important;
 }
 
@@ -352,44 +358,36 @@
   height: 20px;
   line-height: 20px;
 }
-
 .foodle-table-hidden-spacing { /* Spacing above the Foodle table */
   height: 0px;
   line-height: 0px;
 }
-
 .foodle-table-top-spacing { /* Spacing above the Foodle table */
   height: 40px;
   line-height: 40px;
 }
-
 .foodle-table-bottom-spacing { /* Spacing below the Foodle table */
   height: 0px; /* was 60 */
   line-height: 0px; /* was 60 */
 }
-
 .foodle-info-rows {
   background-color:#fff8f8;
 }
-
 .foodle-category-cells {
   background-color:#fffcfc;
 }
-
-.foodle-category-cell-maxcount-answer, .foodle-category-cell-maxcount-answer .category-inner-div {
+.foodle-category-cell-maxcount-answer,
+.foodle-category-cell-maxcount-answer .category-inner-div {
   background-color:#e8ffe8;
   color:darkgreen;
   font-weight:bold;
 }
-
 .foodle-cell-is-marked {
   background-color:#ffe8e8;
 }
-
 .foodle-cell-is-in {
   background-color:#e8ffe8;
 }
-
 .foodle-cell-is-marked-in {
   background: -moz-linear-gradient(right, #e8ffe8, #ffe8e8);
   background: -webkit-linear-gradient(right, #e8ffe8, #ffe8e8);
@@ -398,33 +396,81 @@
   background: -o-linear-gradient(right, #e8ffe8, #ffe8e8);
   background: linear-gradient(right, #e8ffe8, #ffe8e8);
 }
-
 .foodle-tick {
     display: block !important;
     margin-left: auto !important;
     margin-right: auto !important;
 }
-
-.foodle-table, .foodle-comments-table {
+.foodle-comments-complete {
+  border:1px solid #ebebeb;
+  margin:0px;
+  padding:6px;
+  background-color:#fbfbfb;
+}
+.foodle-table-headline {
+  margin-bottom:20px;
+}
+.foodle-comment-table-space {
+  height:0px;
+  margin:0px 0px 20px 0px;
+  padding:0px;
+}
+.foodle-poll-new-comment-title {
+	font-weight:normal;
+}
+.foodle-poll-new-comment-text {
+	width:100%;
+	padding:6px;
+  font-size:15px!important;
+	font-weight:normal!important;
+  word-break: normal !important; /* To work with themes like "McLuhan" */
+}
+.foodle-poll-new-comment-wrapper {
+  width:100%!important;
+  font-size:15px!important;
+  padding:0px!important;
+  margin:0px!important;
+}
+.foodle-table,
+.foodle-comments-table {
   width: 100% !important;
   margin: 0px !important;
   font-size: 0.72em; /* consolidated here */
   word-break: normal !important; /* To work with themes like "McLuhan" */
 }
-.foodle-table th, .foodle-table td, .foodle-table th:first-child, .foodle-table td:first-child
-.foodle-commments-table th, .foodle-commments-table td, .foodle-commments-table th:first-child, .foodle-commments-table td:first-child {
-  padding: 0.4em !important;
-  }
-.foodle-table th, .foodle-comments-table th {
+.dem-poll-shortcode .foodle-comments-table th,
+.dem-poll-shortcode .foodle-comments-table td {
+	font-size:1.1em;
+  padding: 4px !important;
+}
+.foodle-table th,
+.foodle-table td,
+.foodle-table th:first-child,
+.foodle-table td:first-child,
+.foodle-comments-table th,
+.foodle-comments-table td,
+.foodle-comments-table th:first-child,
+.foodle-comments-table td:first-child {
+  padding: 4px !important;
+}
+.foodle-table th,
+.foodle-comments-table th {
 	color: #500404;
 }
-.foodle-table td, .foodle-comments-table td {
+.foodle-table td,
+.foodle-comments-table td {
 	color: #333333;
 }
-.foodle-table th, .foodle-table td, .foodle-comments-table th, .foodle-comments-table td {
+.foodle-table th,
+.foodle-table td,
+.foodle-comments-table th,
+.foodle-comments-table td {
 	text-align:center;
 }
-.foodle-table th, .foodle-table td, .foodle-comments-table th, .foodle-comments-table td {
+.foodle-table th,
+.foodle-table td,
+.foodle-comments-table th,
+.foodle-comments-table td {
 	border: 1px solid #cccccc !important;
 }
 .foodle-comments-table th {
@@ -444,31 +490,92 @@
 }
 
 
-/* Horizontally moveable table for small screens */
+/* Bar graph to display the vote rate in percent */
 
-figure.foodle-block-table, figure.foodle-comments-table {
-  overflow-x: auto !important;
-  overflow-y: hidden !important;
-  margin: 1.5em 0px 0px 0px !important;
-  padding: 2px !important;
+.foodle-graph-wrapper {
+	margin:25px 0px 25px 0px;
+}
+.foodle-graph-title {
+  font-size:0.8em;
+  margin-bottom:2px;
+}
+.foodle-graph-box {
+  border:1px solid #a8bfa8;
+  padding:2px;
+}
+.foodle-graph {
+  position:relative;
+  color:#555;
+  color:rgba(0,0,0,.6);
+  box-sizing:content-box;
+  background-color:#FFC45A33;
+  width:100%; display:table;
+  height:1.4em;
+  line-height:1.4em; /* because display:table; */
+}
+.foodle-fill {
+  position:absolute;
+  top:0;
+  left:0;
+  height:100%;
+  background-color:#c8dfc8; /* #AAC60988 */
+  border:1px solid #a8bfa8;
+}
+.foodle-votes-txt {
+  position:relative;
+  display:table-cell;
+  width:100%;
+  padding-left:0.3em;
+  vertical-align:middle;
+  font-size:0.8em;
+}
+.foodle-votes-txt-votes,
+.foodle-votes-txt-percent {
+  text-shadow: 1px 1px #e0f7e0;
+}
+.dem-poll-note .foodle-graph {
+	height:1.7em;
+	line-height:1.7em;
+}
+.dem-poll-note .foodle-votes-txt-votes,
+.dem-poll-note .foodle-votes-txt-percent {
+	font-size:1.1em;
 }
 
+
+/* Horizontally moveable table for small screens */
+
+figure.foodle-block-table,
+figure.foodle-comments-table-figure {
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+  margin: 0px 0px 0px 0px !important; /* 1.5em */
+  padding: 2px !important;
+}
 
 .foodle-block-table .has-fixed-layout {
   table-layout: fixed !important;
   width:100%;
 }
 
-.foodle-block-table .has-fixed-layout td, .foodle-block-table .has-fixed-layout th {
+.foodle-block-table .has-fixed-layout td,
+.foodle-block-table .has-fixed-layout th {
   word-break:break-word !important;
 }
 
-.foodle-block-table.aligncenter, .foodle-block-table.alignleft, .foodle-block-table.alignright {
-  display: table !important;
+.foodle-block-table.aligncenter,
+.foodle-block-table.alignleft,
+.foodle-block-table.alignright {
+  display:table !important;
   width:auto;
 }
 
-.foodle-block-table.aligncenter td, .foodle-block-table.aligncenter th, .foodle-block-table.alignleft td, .foodle-block-table.alignleft th, .foodle-block-table.alignright td, .foodle-block-table.alignright th {
+.foodle-block-table.aligncenter td,
+.foodle-block-table.aligncenter th,
+.foodle-block-table.alignleft td,
+.foodle-block-table.alignleft th,
+.foodle-block-table.alignright td,
+.foodle-block-table.alignright th {
   word-break:break-word !important;
 }
 

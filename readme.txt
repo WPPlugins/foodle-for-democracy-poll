@@ -5,7 +5,7 @@ Tags: democracy, poll, interactive, choir, feedback
 Requires at least: 4.3
 Tested up to: 6.4
 Requires PHP: 7.4
-Stable tag: 2.4.3.0
+Stable tag: 2.5.0.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,7 @@ Inspired by and enhancing: Tkama's Democracy Poll plugin.
 <strong>Latest important updates:</strong>
 
 <ul style="list-style-type:disc;">
+  <li><strong>New from version 2.5.0.0: A new shortcode to display the participation rate of individual polls by means of a bar graph.</strong></li>
   <li><strong>New from version 2.4.0.0: Visibility Management: In each Democracy Poll edit page, the poll-related visibility of Democracy Poll, Foodle and the poll's comments can be tailored in detail depending on the users' roles.</strong></li>
   <li><strong>New from version 2.3.0.0: A new shortcode was introduced for logged-in users to collect and display user comments related to individual polls. And from version 2.3.7.0 onward, a user template for automated use in the Democracy Poll textarea is available.</strong></li>
   <li><strong>New from version 2.2.0.0: Selection of roles is now possible for polls in order to easier control reminder emails and statistics.</strong></li>
@@ -52,10 +53,11 @@ Together with the WordPress comments function in pages or posts, this can be con
 
 <strong>The list of Foodle features comprises:</strong>
 <ul style="list-style-type:disc;">
-  <li>The interactive poll results table (shortcode 'foodle-democracy-poll-list-log')</li>
+  <li>The interactive poll results table (shortcode [foodle-democracy-poll-list-log])</li>
   <li>This shortcode only makes sense and therefore only works for registered users (else: no display) and registered voters (else: message)</li>
   <li>All other functions work regardless this necessary restriction</li>
-  <li>A shortcode for logged-in users ('foodle-comments') to collect and display user comments related to individuall polls</li>
+  <li>A shortcode for logged-in users ([foodle-comments]) to collect and display user comments related to individuall polls</li>
+  <li>A shortcode for logged-in users ([foodle-poll-bar-graph]) to display the participation rate of individual polls by means of a bar graph</li>
   <li>Several Democracy Poll shortcodes on one page/post (like before)</li>
   <li>Full shortcode flexibility: Several Foodle shortcodes - even for the same Democracy Poll id with differing parameters - on one page/post</li>
   <li>Email reminders for users who are late to vote</li>
@@ -143,6 +145,34 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 13. User profile extract example
 
 == Changelog ==
+
+= 2.5.0.7 =
+* (Fix) Make sure that the first ("original") use of each of both shortcodes, [democracy] and [foodle-democracy-poll-list-log], will stay as the first in the list to be properly used by shortcode [foodle-link-democracy-poll].
+* (Tweak) Optimized the navigation tabs on the foodle admin page.
+
+= 2.5.0.6 =
+* (Tweak) Bar graph visibility is now controlled as set in the Foodle settings like all other Foodle parts.
+* (Tweak) CSS structures further improved.
+* (Fix) A few strings improved.
+
+= 2.5.0.5 =
+* (Tweak) Further CSS cleanup to cover "aggressive" themes.
+
+= 2.5.0.4 =
+* (Tweak) Optimized the display logic of the 'so far no comments' message and some spacing with related CSS.
+
+= 2.5.0.3 =
+* (Tweak) Optimized the display logic and text size of the new comment input title.
+
+= 2.5.0.2 =
+* (Tweak) The title of both, the Foodle bar graph and the Foodle comments table, will only be removed, when inside the correct (!) Democracy textarea.
+
+= 2.5.0.1 =
+* (Tweak) The participation rate bar graph will now update simultaneously when a vote is done or changed.
+* (Fix) Corrected a string.
+
+= 2.5.0.0 =
+* (New) A new shortcode [foodle-poll-bar-graph] to display the participation rate of individual polls by means of a bar graph.
 
 = 2.4.3.0 =
 * (New) The visibility of the Foodle scroll up button can now be controlled in detail throughout front end and back end.

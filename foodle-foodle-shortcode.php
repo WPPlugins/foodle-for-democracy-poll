@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.0.0.0 (file separation @since V1.5.1.0)
- * Last change in plugin version: V2.4.3.0 (Introduced the Foodle scroll up button as per Foodle settings)
- * Date: 08.12.2023
+ * Last change in plugin version: V2.5.0.4 (Optimized some classes and their CSS for proper spacing)
+ * Date: 13.12.2023
  * Tested with the latest plugin version
 */
 
@@ -221,7 +221,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
     if ( ( ! $ajax ) && ( ! $solo ) ) {
       $out1 .= "<p class='foodle-table-top-spacing'></p>";
       if ( $foodle_results_text != '---' )
-        $out1 .= "<div class='foodle-table-headline'><strong>".$foodle_results_text."</strong><br/></div>";
+        $out1 .= "<div class='foodle-table-headline'><strong>".$foodle_results_text."</strong></div>";
     }
 
   // AJAX area starts here
