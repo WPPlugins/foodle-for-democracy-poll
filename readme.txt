@@ -5,7 +5,7 @@ Tags: democracy, poll, interactive, choir, feedback
 Requires at least: 4.3
 Tested up to: 6.4
 Requires PHP: 7.4
-Stable tag: 2.5.0.7
+Stable tag: 2.5.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,7 @@ Inspired by and enhancing: Tkama's Democracy Poll plugin.
 <strong>Latest important updates:</strong>
 
 <ul style="list-style-type:disc;">
+  <li><strong>New from version 2.5.1.0: A comment's preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon, which indicates that comments are available for a poll.</strong></li>
   <li><strong>New from version 2.5.0.0: A new shortcode to display the participation rate of individual polls by means of a bar graph.</strong></li>
   <li><strong>New from version 2.4.0.0: Visibility Management: In each Democracy Poll edit page, the poll-related visibility of Democracy Poll, Foodle and the poll's comments can be tailored in detail depending on the users' roles.</strong></li>
   <li><strong>New from version 2.3.0.0: A new shortcode was introduced for logged-in users to collect and display user comments related to individual polls. And from version 2.3.7.0 onward, a user template for automated use in the Democracy Poll textarea is available.</strong></li>
@@ -145,6 +146,9 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 13. User profile extract example
 
 == Changelog ==
+
+= 2.5.1.0 =
+* (New) A comments table preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon, which indicates that comments are available for a poll.
 
 = 2.5.0.7 =
 * (Fix) Make sure that the first ("original") use of each of both shortcodes, [democracy] and [foodle-democracy-poll-list-log], will stay as the first in the list to be properly used by shortcode [foodle-link-democracy-poll].

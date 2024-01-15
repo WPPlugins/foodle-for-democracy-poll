@@ -1,8 +1,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.4.0.0 (split version)
- * Last change in plugin version: V2.1.6.1 (added font-size)
- * Date: 24.10.2023
+ * Last change in plugin version: V2.5.1.0 (added #foodle_com_jqueryTooltip: A comments table preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon, which indicates that comments are available for a poll)
+ * Date: 15.01.2024
  * Tested with the latest plugin version
 */
 
@@ -34,3 +34,16 @@
   z-index:999999999;
 }
 
+/* Front-End Comments Tooltip format */
+
+#foodle_com_jqueryTooltip {
+  position:absolute; /* to enable the tooltip to follow the mousepointer */
+  display:none; /* to prevent an empty tooltip from being displayed */
+  border:1px solid #196717;
+  border-radius:6px;
+  background:FloralWhite;
+  opacity:0.95;
+  font-size: 10pt;
+  padding:4px;
+  z-index:999999998;
+}

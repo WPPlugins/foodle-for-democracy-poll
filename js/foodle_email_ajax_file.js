@@ -27,9 +27,9 @@ function send_foodle_email(v_id, confirm_message) {
       type: 'POST',
       url: mf_bob.ajaxurl,
       data: {
-        action    :   'foodle_php_send_email',
-        title     :   mf_bob.title,
-        foodle_id :   v_id
+        action    : 'foodle_php_send_email',
+        title     : mf_bob.title,
+        foodle_id : v_id
       },
       success: function (data, textStatus, XMLHttpRequest) {
         foodle_email_response.id = "mf_foodle_email_response_" + v_id;

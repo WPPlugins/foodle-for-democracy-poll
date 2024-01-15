@@ -1,8 +1,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.4.0.0 (split version)
- * Last change in plugin version: V2.2.0.4 (Introduced classes foodle-meta-row and foodle-functions-row)
- * Date: 20.11.2023
+ * Last change in plugin version: V2.5.1.0 (Introduce styles for comments AJAX: A comments table preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon, which indicates that comments are available for a poll)
+ * Date: 15.01.2024
  * Tested with the latest plugin version
 */
 
@@ -72,5 +72,80 @@ tr.foodle-meta-row {
 tr.foodle-functions-row {
     border-top: 1px solid #888888 !important;
     background-color:#dddddd !important;
+}
+
+
+/* Back end part for the comments AJAX */
+
+/* Back End Foodle AJAX Container */
+
+#mf_foodle_comments_load {
+	position: relative !important;
+}
+#mf_foodle_comments_load .mf_foodle_comments_overlay {
+	position: absolute !important;
+	z-index: 99999999999 !important;
+  opacity: 0.6 !important;
+	background-image: url(../img/loader.svg) !important;
+	background-repeat: no-repeat !important;
+	background-position: center !important;
+	background-size:55px !important;
+}
+.mf_foodle_comments_content {
+	position: relative !important;
+	z-index: 1 !important;
+	-moz-transition: all 0.05s ease-in-out !important;
+	-webkit-transition: all 0.05s ease-in-out !important;
+	-ie-transition: all 0.05s ease-in-out !important;
+	-ms-transition: all 0.05s ease-in-out !important;
+	-o-transition: all 0.05s ease-in-out !important;
+	transition: all 0.05s ease-in-out !important;
+}
+
+/* Back End Comments Structure and Table */
+
+.foodle-comments-complete {
+  border:1px solid #ebebeb!important;
+  margin:0px!important;
+  padding:6px!important;
+  background-color:#fbfbfb!important;
+}
+.foodle-comment-table-space {
+  height:0px!important;
+  margin:0px 0px 20px 0px!important;
+  padding:0px!important;
+}
+.foodle-comments-table {
+  width: 100% !important;
+  margin: 0px !important;
+  border-collapse:collapse!important;
+  font-size: 0.72em!important; /* consolidated here */
+  word-break: normal !important; /* To work with themes like "McLuhan" */
+}
+.foodle-comments-table th,
+.foodle-comments-table td,
+.foodle-comments-table th:first-child,
+.foodle-comments-table td:first-child {
+  padding: 4px !important;
+}
+.foodle-comments-table th {
+	color: #500404!important;
+}
+.foodle-comments-table td {
+	color: #333333!important;
+}
+.foodle-comments-table th,
+.foodle-comments-table td {
+	text-align:center!important;
+}
+.foodle-comments-table th,
+.foodle-comments-table td {
+	border: 1px solid #cccccc !important;
+}
+.foodle-comments-table th {
+  background-color:#f7f7f7!important;
+}
+.foodle-comments-table td {
+  background-color:#fdfdfd!important;
 }
 

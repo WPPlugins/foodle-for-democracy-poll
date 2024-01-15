@@ -11,6 +11,52 @@ if(!defined('ABSPATH')) die(); // no direct access
 
 
 
+// Description: Front end AJAX-Function, displaying the Democracy Poll results from its database interactively.
+function foodle_update_hook_ajax_script() {
+  $js_url = plugin_dir_url(__FILE__).'js/foodle_update_sort_ajax_file.js';
+  wp_register_script( 'foodle_update_ajax_script', $js_url, array('jquery'), FOODLE_VERSION, false );
+  wp_enqueue_script( 'foodle_update_ajax_script' );
+
+  wp_localize_script( 'foodle_update_ajax_script', 'foodle_update_ajax_var', array(
+    'ajaxurl' => admin_url( 'admin-ajax.php' ),
+    'title' => get_the_title()
+    )
+  );
+}
+add_action( 'wp_enqueue_scripts', 'foodle_update_hook_ajax_script' ); // for the front end
+
+
+
+function foodle_ajax_update_php() {
+  global $foodle_undefined_error;
+
+  $out = $foodle_undefined_error;
+
+  if ( isset($_POST["id"]) && isset($_POST["answerlist"]) && isset($_POST["categorysort"]) ) {
+    
+    $id           = sanitize_text_field($_POST["id"]);         // The foodle's id
+    $showdate     = sanitize_text_field($_POST["showdate"]);   // The boolean value string whether to show the participation date (true) or not (false)
+    $showcategory = sanitize_text_field($_POST["showcategory"]);  // The boolean value string whether to show the participant's category (true) or not (false)
+    $categories   = sanitize_text_field($_POST["categories"]);     // The boolean value string whether to add a count of categorys per foodle answer (true)
+    $mlss         = sanitize_text_field($_POST["mlss"]);       // The max number of returns with only one row providing a sum per answer
+    $answerlist   = sanitize_text_field($_POST["answerlist"]); // The boolean value string whether to display doodle-like (false) or as an answerlist (true)
+    $categorysort = sanitize_text_field($_POST["categorysort"]);  // The boolean value string whether to sort by categorys (true) or date of entry (false)
+    $blocksort    = sanitize_text_field($_POST["blocksort"]);  // The boolean value string whether to change the sorting is blocked (true) or not (false)
+    $solo         = sanitize_text_field($_POST["solo"]);       // The boolean value string whether to display less, i.e. just the detailed answers (true)
+    $maxcount     = sanitize_text_field($_POST["maxcount"]);   // The maximum number of responses selected in a foodle (0 or 0,y = ignore)
+    
+    $out = do_shortcode("[foodle-democracy-poll-list-log id='".$id."' show_date='".$showdate."' show_category='".$showcategory."' categories='".$categories."' ml_single_sum='".$mlss."' answerlist='".$answerlist."' categorysort='".$categorysort."' blocksort='".$blocksort."' solo='".$solo."' maxcount='".$maxcount."' ajax='true']");
+    
+  } else { $out = "<div style='color:red;'>".__('Error!<br />Essential parameters for shortcode execution are missing!','foodle-for-democracy-poll')."</div>"; }
+
+  echo $out;
+  die();
+}
+add_action( 'wp_ajax_nopriv_foodle_ajax_update_php', 'foodle_ajax_update_php' );
+add_action( 'wp_ajax_foodle_ajax_update_php', 'foodle_ajax_update_php' );
+
+
+
 function foodle_democracy_poll_list_log( $atts, $out = "" ) {
   global $wpdb;
   global $foodle_title;

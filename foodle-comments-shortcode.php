@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V2.3.0.0
- * Last change in plugin version: V2.5.0.5 (Further CSS cleanup to cover "aggressive" themes)
- * Date: 13.01.2024
+ * Last change in plugin version: V2.5.1.0 (AJAX: A comments table preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon, which indicates that comments are available for a poll)
+ * Date: 15.01.2024
  * Tested with the latest plugin version
 */
 
@@ -14,6 +14,50 @@ if(!defined('ABSPATH')) die(); // no direct access
 function foodle_esc_attr( $foodle_string ) {
   return str_replace('\\','.',str_replace('&lt;br&gt;','<br>',esc_attr(str_replace("&#39;","´",str_replace("&#039;","´",$foodle_string)))));
 }
+
+
+
+// Description: AJAX-Function, displaying the comments of a poll interactively.
+function foodle_comments_hook_ajax_script() {
+  $js_url = plugin_dir_url(__FILE__).'js/foodle_comments_ajax_file.js';
+  wp_register_script( 'foodle_comments_ajax_script', $js_url, array('jquery'), FOODLE_VERSION, false );
+  wp_enqueue_script( 'foodle_comments_ajax_script' );
+
+  wp_localize_script( 'foodle_comments_ajax_script', 'foodle_comments_ajax_var', array(
+    'ajaxurl' => admin_url( 'admin-ajax.php' ),
+    'message' => __('Waiting for the comments<br>regarding Democracy id ','foodle-for-democracy-poll')
+    )
+  );
+}
+add_action( 'wp_enqueue_scripts', 'foodle_comments_hook_ajax_script' ); // for front end...
+add_action( 'admin_enqueue_scripts', 'foodle_comments_hook_ajax_script' ); // ...and back end
+
+
+
+// Copy the related comments to the calling tooltip
+function foodle_copy_comments_to_tooltip() {
+  global $foodle_undefined_error;
+
+  $out = $foodle_undefined_error;
+
+  if ( isset($_POST["foodle_id"]) && isset($_POST["comments_active"]) && isset($_POST["show_comments"]) && isset($_POST["show_date"]) && isset($_POST["show_time"]) && isset($_POST["edit_comments"]) && isset($_POST["delete_comments"]) ) {
+    $id              = sanitize_text_field($_POST["foodle_id"]);       // The Democracy id
+    $comments_active = sanitize_text_field($_POST["comments_active"]); // The boolean value string whether comments can be entered (true) or not (false)
+    $show_comments   = sanitize_text_field($_POST["show_comments"]);   // The boolean value string whether comments shall be visible (true) or not (false)
+    $show_date       = sanitize_text_field($_POST["show_date"]);       // The boolean value string whether to show the comments' date (true) or not (false)
+    $show_time       = sanitize_text_field($_POST["show_time"]);       // The boolean value string whether to show the comments' time (true) or not (false)
+    $edit_comments   = sanitize_text_field($_POST["edit_comments"]);   // The boolean value string whether comments can be edited (true) or not (false)
+    $delete_comments = sanitize_text_field($_POST["delete_comments"]); // The boolean value string whether comments can be deleted (true) or not (false)
+    
+    $out = do_shortcode("[foodle-comments id='".$id."' comments_active='".$comments_active."' show_comments='".$show_comments."' show_date='".$show_date."' show_time='".$show_time."' edit_comments='".$edit_comments."' delete_comments='".$delete_comments."' ajax='true']");
+    
+  } else { $out = "<div style='color:red;'>".__('Error!<br />Essential parameters for shortcode execution are missing!','foodle-for-democracy-poll')."</div>"; }
+
+  echo $out;
+  die();
+}
+add_action( 'wp_ajax_nopriv_foodle_copy_comments_to_tooltip', 'foodle_copy_comments_to_tooltip' );
+add_action( 'wp_ajax_foodle_copy_comments_to_tooltip', 'foodle_copy_comments_to_tooltip' );
 
 
 
@@ -119,7 +163,8 @@ add_shortcode('foodle-comments',function($attr, $content){
       if ( $show_time ) $output .= "<br>".__('Time','foodle-for-democracy-poll');
       if ( $show_date ) $output .= "</th>";
       $delete_all_visible = ( current_user_can('manage_options') ) ? "" : "display:none!important;" ;
-      $output .= "<th class='foodle-comments-comment' style='padding:auto;text-align:center;width:66%;'>".__('Comment','foodle-for-democracy-poll')."<form style='float:right;padding:auto;margin:0px;' action='' method='post'><input type='hidden' name='foodle_delete_all_comments_".$poll_id."' value=''><input ".$help_delete_all_comments." type='image' style='float:right;".$delete_all_visible."padding:auto;margin:0px;opacity:0.9;' width='22px' height='22px' src='".plugin_dir_url(__FILE__)."img/delete_all.png' onclick='return ( confirm(\"".sprintf(__('Administrator function:\nDo you really want to delete all comments for\npoll \"%s\"?\nThis will be irreversible!','foodle-for-democracy-poll'),$poll_title)."\") && confirm(\"".__('Are you really sure?','foodle-for-democracy-poll')."\") )'></form></th>";
+      $foodle_delete_all_comments_form = ( ! isset($attr["ajax"]) ) ? "<form style='float:right;padding:auto;margin:0px;' action='' method='post'><input type='hidden' name='foodle_delete_all_comments_".$poll_id."' value=''><input ".$help_delete_all_comments." type='image' style='float:right;".$delete_all_visible."padding:auto;margin:0px;opacity:0.9;' width='22px' height='22px' src='".plugin_dir_url(__FILE__)."img/delete_all.png' onclick='return ( confirm(\"".sprintf(__('Administrator function:\nDo you really want to delete all comments for\npoll \"%s\"?\nThis will be irreversible!','foodle-for-democracy-poll'),$poll_title)."\") && confirm(\"".__('Are you really sure?','foodle-for-democracy-poll')."\") )'></form>" : "" ;
+      $output .= "<th class='foodle-comments-comment' style='padding:auto;text-align:center;width:66%;'>".__('Comment','foodle-for-democracy-poll').$foodle_delete_all_comments_form."</th>";
       if ( ( $edit_comments ) || ( $delete_comments ) ) {
         $output .= "<th class='foodle-comments-edit-delete' style='text-align:center;'>";
         $output .= "<table class='comment-execute-table' style='border-collapse:collapse;margin:0px;padding:0px;'><tbody><tr>";
@@ -155,7 +200,7 @@ add_shortcode('foodle-comments',function($attr, $content){
         if ( $show_date ) $output .= "<td style='text-align:center;font-size:0.7em;'>".$poll_comment_date;
         if ( $show_time ) $output .= "<br>".$poll_comment_time;
         if ( $show_date ) $output .= "</td>";
-        $output .= "<td style='text-align:left;'>".$poll_comment."</td>";
+        $output .= "<td style='text-align:left!important;'>".$poll_comment."</td>";
         if ( ( $edit_comments ) || ( $delete_comments ) ) {
           $output .= "<td style='text-align:center;'>";
           $output .= "<table class='comment-execute-table' style='border-collapse:collapse;margin:0px;padding:0px;'><tbody><tr>";
@@ -182,7 +227,7 @@ add_shortcode('foodle-comments',function($attr, $content){
         $output .= "</tr>";
       }
       $output .= "</table>";
-      $output .= "<figcaption><div class='foodle-figcaption' style='font-size:9pt; color:#888888; font-weight:normal;'>(".__('Hint for small screens: horizontal scrolling may be available through trackpad use, screen wiping or arrow keys','foodle-for-democracy-poll').")</div></figcaption>";
+      if ( ! isset($attr["ajax"]) ) $output .= "<figcaption><div class='foodle-figcaption' style='font-size:9pt; color:#888888; font-weight:normal;'>(".__('Hint for small screens: horizontal scrolling may be available through trackpad use, screen wiping or arrow keys','foodle-for-democracy-poll').")</div></figcaption>";
       $output .= "</figure>";
     }
     // remove headline, when inside the Democracy textarea

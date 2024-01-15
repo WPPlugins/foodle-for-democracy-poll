@@ -16,13 +16,13 @@
  *
  * Licence: GPLv2 or later
  *
- * Version: 2.5.0.7
- * Date: 14.01.2024
+ * Version: 2.5.1.0
+ * Date: 15.01.2024
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
 
-const FOODLE_VERSION = '2.5.0.7';
+const FOODLE_VERSION = '2.5.1.0';
 global $foodle_title;                    // just the administrator's choice
 global $foodle_admin_menu_color;         // color value
 global $foodle_help_tooltips;            // boolean
@@ -599,7 +599,7 @@ function foodle_add_category_selection_to_democracy_poll() {
             $("td.column-id").each(function(){
               $foodle_poll_ID = $(this).html().substr(0,$(this).html().indexOf("<button"));
               if ( $foodle_ID_IP_list[$foodle_poll_ID] == 1 ) $(this).append("<br /><img align=\"right\"'.$foodle_ip_off_help.' src=\"'.plugin_dir_url(__FILE__).'img/same_wlan_ok.png'.'\">"); else $(this).append("<br /><img align=\"right\"'.$foodle_ip_on_help.' src=\"'.plugin_dir_url(__FILE__).'img/same_wlan_no.png'.'\">");
-              if ( $foodle_comment_list[$foodle_poll_ID] == 1 ) $(this).append("<br /><img style=\"margin-top:3px;\" align=\"right\"'.$foodle_comments_received_help.' src=\"'.plugin_dir_url(__FILE__).'img/comments_yes.png'.'\">"); else $(this).append("<br /><img style=\"margin-top:3px;\" align=\"right\"'.$foodle_no_comments_received_help.' src=\"'.plugin_dir_url(__FILE__).'img/comments_no.png'.'\">");
+              if ( $foodle_comment_list[$foodle_poll_ID] == 1 ) $(this).append("<br /><img style=\"margin-top:3px;\" align=\"right\" foodle_com_tooltip=\"" + $foodle_poll_ID + "\" src=\"'.plugin_dir_url(__FILE__).'img/comments_yes.png'.'\">"); else $(this).append("<br /><img style=\"margin-top:3px;\" align=\"right\"'.$foodle_no_comments_received_help.' src=\"'.plugin_dir_url(__FILE__).'img/comments_no.png'.'\">");
             });
           }';
 
@@ -608,7 +608,7 @@ function foodle_add_category_selection_to_democracy_poll() {
           else
             echo '$(".dem-new-poll").before("<br /><br /><img'.$foodle_ip_off_help.' src=\''.plugin_dir_url(__FILE__).'img/same_wlan_ok.png\'/>");';
           if ( $foodle_comments_exist_here )
-            echo '$(".dem-new-poll").before("<br /><img'.$foodle_comments_received_help.' style=\"margin-top:3px;\" src=\''.plugin_dir_url(__FILE__).'img/comments_yes.png\'/><br />");';
+            echo '$(".dem-new-poll").before("<br /><img foodle_com_tooltip=\"'.$poll_id.'\" style=\"margin-top:3px;\" src=\''.plugin_dir_url(__FILE__).'img/comments_yes.png\'/><br />");';
           else
             echo '$(".dem-new-poll").before("<br /><img'.$foodle_no_comments_received_help.' style=\"margin-top:3px;\" src=\''.plugin_dir_url(__FILE__).'img/comments_no.png\'/><br />");';
 
@@ -1061,7 +1061,7 @@ add_action( 'admin_enqueue_scripts', 'hook_foodle_touch_punch_script' ); // for 
 
 // Enqueue back end plugin style-file
 function add_back_end_foodle_stylesheet( $foodle_hook ) {
-  if ( strpos($foodle_hook,'foodle-admin-page') !== false ) { // only in 'Foodle'
+  if ( ( strpos($foodle_hook,'foodle-admin-page') !== false ) || ( strpos($foodle_hook,'democracy-poll') !== false ) ) { // only in 'Foodle' and 'Democracy'
     $css_url = plugin_dir_url(__FILE__).'styles/foodle-for-democracy-poll-back-end.css';
     wp_register_style( 'foodle-back-end-css', $css_url, array(), FOODLE_VERSION, 'all' );
     wp_enqueue_style( 'foodle-back-end-css' );
@@ -1082,6 +1082,17 @@ add_action( 'wp_enqueue_scripts', 'hook_foodle_tooltips_script' ); // for the fr
 
 
 
+// enqueue back end and front end comments tooltips js
+function hook_foodle_comments_tooltips_script() {
+  $js_url = plugin_dir_url(__FILE__).'js/foodle_comments_tooltips.js';
+  wp_register_script( 'foodle-comments-tooltips-script', $js_url, array('jquery'), FOODLE_VERSION, true ); // true = 'in_footer' to reach Democracy Poll from here
+  wp_enqueue_script( 'foodle-comments-tooltips-script' );
+}
+add_action( 'admin_enqueue_scripts', 'hook_foodle_comments_tooltips_script' ); // for the admin area
+add_action( 'wp_enqueue_scripts', 'hook_foodle_comments_tooltips_script' ); // for the front end as well
+
+
+
 // enqueue front end jQuery table2excel script
 function hook_foodle_table2excel_script() {
   $js_url = plugin_dir_url(__FILE__).'js/foodle_jquery.table2excel.js';
@@ -1092,7 +1103,7 @@ function hook_foodle_table2excel_script() {
 
 
 
-// enqueue back end and front end tooltips style-file
+// enqueue back end and front end tooltips style-file including comments tooltips
 function hook_foodle_tooltips_stylesheet() {
   $css_url = plugin_dir_url(__FILE__).'styles/foodle-tooltips.css';
   wp_register_style( 'foodle-tooltips-css', $css_url, array(), FOODLE_VERSION, 'all' );
@@ -1131,22 +1142,6 @@ function hook_foodle_smoothscroll_script() {
 }
 add_action( 'admin_enqueue_scripts', 'hook_foodle_smoothscroll_script' ); // for the admin area
 add_action( 'wp_enqueue_scripts', 'hook_foodle_smoothscroll_script' ); // for the front end as well
-
-
-
-// Description: Front end AJAX-Function, displaying the Democracy Poll results from its database interactively.
-function foodle_update_hook_ajax_script() {
-  $js_url = plugin_dir_url(__FILE__).'js/foodle_update_sort_ajax_file.js';
-  wp_register_script( 'foodle_update_ajax_script', $js_url, array('jquery'), FOODLE_VERSION, false );
-  wp_enqueue_script( 'foodle_update_ajax_script' );
-
-  wp_localize_script( 'foodle_update_ajax_script', 'foodle_update_ajax_var', array(
-    'ajaxurl' => admin_url( 'admin-ajax.php' ),
-    'title' => get_the_title()
-    )
-  );
-}
-add_action( 'wp_enqueue_scripts', 'foodle_update_hook_ajax_script' ); // for the front end
 
 
 
@@ -1399,36 +1394,6 @@ require('foodle-display-on-for-roles-shortcode.php'); // the [foodle-display-on-
 require('foodle-archive-do-not-show-shortcode.php'); // the [foodle-archive-do-not-show] shortcode (with separate end tag) to not display certain ids in an archive listing
 
 require('foodle-poll-bar-graph-shortcode.php'); // the [foodle-poll-bar-graph] shortcode to display a bar graph for a poll, indicating the percentage of voters that voted
-
-
-
-function foodle_ajax_update_php() {
-  global $foodle_undefined_error;
-
-  $out = $foodle_undefined_error;
-
-  if ( isset($_POST["id"]) && isset($_POST["answerlist"]) && isset($_POST["categorysort"]) ) {
-    
-    $id           = sanitize_text_field($_POST["id"]);         // The foodle's id
-    $showdate     = sanitize_text_field($_POST["showdate"]);   // The boolean value string whether to show the participation date (true) or not (false)
-    $showcategory = sanitize_text_field($_POST["showcategory"]);  // The boolean value string whether to show the participant's category (true) or not (false)
-    $categories   = sanitize_text_field($_POST["categories"]);     // The boolean value string whether to add a count of categorys per foodle answer (true)
-    $mlss         = sanitize_text_field($_POST["mlss"]);       // The max number of returns with only one row providing a sum per answer
-    $answerlist   = sanitize_text_field($_POST["answerlist"]); // The boolean value string whether to display doodle-like (false) or as an answerlist (true)
-    $categorysort = sanitize_text_field($_POST["categorysort"]);  // The boolean value string whether to sort by categorys (true) or date of entry (false)
-    $blocksort    = sanitize_text_field($_POST["blocksort"]);  // The boolean value string whether to change the sorting is blocked (true) or not (false)
-    $solo         = sanitize_text_field($_POST["solo"]);       // The boolean value string whether to display less, i.e. just the detailed answers (true)
-    $maxcount     = sanitize_text_field($_POST["maxcount"]);   // The maximum number of responses selected in a foodle (0 or 0,y = ignore)
-    
-    $out = do_shortcode("[foodle-democracy-poll-list-log id='".$id."' show_date='".$showdate."' show_category='".$showcategory."' categories='".$categories."' ml_single_sum='".$mlss."' answerlist='".$answerlist."' categorysort='".$categorysort."' blocksort='".$blocksort."' solo='".$solo."' maxcount='".$maxcount."' ajax='true']");
-    
-  } else { $out = "<div style='color:red;'>".__('Error!<br />Essential parameters for shortcode execution are missing!','foodle-for-democracy-poll')."</div>"; }
-
-  echo $out;
-  die();
-}
-add_action( 'wp_ajax_nopriv_foodle_ajax_update_php', 'foodle_ajax_update_php' );
-add_action( 'wp_ajax_foodle_ajax_update_php', 'foodle_ajax_update_php' );
 
 
 
@@ -4013,7 +3978,7 @@ function foodle_usage() {
   if ( current_user_can('manage_options') ) {
     echo '<p>&nbsp;</p>';
     echo '<p><form action="'.admin_url( 'admin.php?page=foodle-admin-page&tab=foodle-usage' ).'" method="post">';
-    echo '<input'.$help_trigger.' type="submit" class="button-primary" name="update_shortcode_usage" value="'.__('Update the shortcode use data','foodle-for-democracy-poll').'..."'; if ( ! $foodle_no_safety_query ) echo ' onclick="return confirm(\''.__('Are you sure to trigger the shortcode use update?\n(This will automatically be accomplished with\neach page/post save)','foodle-for-democracy-poll').'\');"'; echo '/></form></p>';
+    echo '<input'.$help_trigger.' type="submit" class="button-primary" name="update_shortcode_usage" value="'.__('Update the shortcode use data','foodle-for-democracy-poll').'..."'; if ( ! $foodle_no_safety_query ) echo ' onclick="return confirm(\''.__('Are you sure to update the shortcode use data?\n(This will automatically be accomplished with\neach page/post and poll save)','foodle-for-democracy-poll').'\');"'; echo '/></form></p>';
   }
 }
 
@@ -4065,6 +4030,7 @@ function foodle_tips() {
   <p class="foodle-headline" name="latest_important_updates"><?php echo __('Latest important updates','foodle-for-democracy-poll') ?></p>
   <p class="foodle-text"><?php echo __('
     <ul class="foodle-ul">
+      <li><strong>New from version 2.5.1.0: A comments table preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon, which indicates that comments are available for a poll.</strong></li>
       <li><strong>New from version 2.5.0.0: A new shortcode to display the participation rate of individual polls by means of a bar graph.</strong></li>
       <li><strong>New from version 2.4.0.0: Visibility Management: In each Democracy Poll edit page, the poll-related visibility of Democracy Poll, Foodle and the poll\'s comments can be tailored in detail depending on the users\' roles.</strong></li>
       <li><strong>New from version 2.3.0.0: A new shortcode was introduced for logged-in users to collect and display user comments related to individual polls. And from version 2.3.7.0 onward, a user template for automated use in the Democracy Poll textarea is available.</strong></li>

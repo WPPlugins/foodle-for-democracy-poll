@@ -29,18 +29,18 @@ function mf_sw_foodle_sort_js(jsid,jsshowdate,jsshowcategory,jscategories,jsmlss
       type: 'POST',
       url: foodle_update_ajax_var.ajaxurl,
       data: {
-        action        : 'foodle_ajax_update_php',
-        title         : foodle_update_ajax_var.title,
-        id            : jsid,
-        showdate      : jsshowdate,
-        showcategory  : jsshowcategory,
-        categories    : jscategories,
-        mlss          : jsmlss,
-        answerlist    : jsanswerlist,
-        categorysort  : jscategorysort,
-        blocksort     : jsblocksort,
-        solo          : jssolo,
-        maxcount      : jsmaxcount
+        action       : 'foodle_ajax_update_php',
+        title        : foodle_update_ajax_var.title,
+        id           : jsid,
+        showdate     : jsshowdate,
+        showcategory : jsshowcategory,
+        categories   : jscategories,
+        mlss         : jsmlss,
+        answerlist   : jsanswerlist,
+        categorysort : jscategorysort,
+        blocksort    : jsblocksort,
+        solo         : jssolo,
+        maxcount     : jsmaxcount
       },
       success: function (data, textStatus, XMLHttpRequest) {
         foodle_email_response.id = "mf_foodle_email_response_" + jsid;
