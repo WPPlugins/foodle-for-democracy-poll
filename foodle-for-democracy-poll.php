@@ -16,13 +16,13 @@
  *
  * Licence: GPLv2 or later
  *
- * Version: 2.5.1.0
- * Date: 15.01.2024
+ * Version: 2.5.2.1
+ * Date: 17.01.2024
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
 
-const FOODLE_VERSION = '2.5.1.0';
+const FOODLE_VERSION = '2.5.2.1';
 global $foodle_title;                    // just the administrator's choice
 global $foodle_admin_menu_color;         // color value
 global $foodle_help_tooltips;            // boolean
@@ -3505,7 +3505,7 @@ function foodle_settings() {
   $help_settings_show_extra_metafields = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('When checked, the Foodle metafields will be accessible in the user profile.<br>If not, the administrator will still see them, marked by a red dashed border.<br>There\'s as well a shortcode to access them in the front end.','foodle-for-democracy-poll').'" ' : '';
   $help_settings_enable_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('When checked, Help-Tooltips (like this one) will be activated.','foodle-for-democracy-poll').'" ' : '';
   $help_settings_disable_warnings = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('When checked, warning tooltips will be disabled.','foodle-for-democracy-poll').'" ' : '';
-  $help_settings_no_safety_query = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('When checked, a safety query to avoid inadvertent saving will be disabled.<br>This will not affect the button to delete the metafield entries.','foodle-for-democracy-poll').'" ' : '';
+  $help_settings_no_safety_query = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('When checked, the safety query to avoid inadvertent saving will be<br>disabled in the Foodle admin tabs.<br>This will not affect the button to delete the orphaned metafield entries.','foodle-for-democracy-poll').'" ' : '';
   $help_settings_enable_frontend_tooltips = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('When checked, Tooltips (like this one) will be activated in the Foodle frontend.<br>This does not influence the administrator\'s individual use<br>of the tooltip function provided by Foodle.','foodle-for-democracy-poll').'" ' : '';
   $help_settings_scroll_up_button = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('Select the locations where to display the Foodle scroll up button.<br>You can thus also avoid conflicts with the theme or other plugins.<br><span style=\'color:DarkGoldenrod;\'>This settings line will remain an administrator privilege!</span>','foodle-for-democracy-poll').'" ' : '';
 
@@ -4030,7 +4030,7 @@ function foodle_tips() {
   <p class="foodle-headline" name="latest_important_updates"><?php echo __('Latest important updates','foodle-for-democracy-poll') ?></p>
   <p class="foodle-text"><?php echo __('
     <ul class="foodle-ul">
-      <li><strong>New from version 2.5.1.0: A comments table preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon, which indicates that comments are available for a poll.</strong></li>
+      <li><strong>New from version 2.5.1.0: A comments table preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon, which indicates that comments are available for a poll, <span style="color:#2271b1;">or when touching the green icon on touch screens</span>.</strong></li>
       <li><strong>New from version 2.5.0.0: A new shortcode to display the participation rate of individual polls by means of a bar graph.</strong></li>
       <li><strong>New from version 2.4.0.0: Visibility Management: In each Democracy Poll edit page, the poll-related visibility of Democracy Poll, Foodle and the poll\'s comments can be tailored in detail depending on the users\' roles.</strong></li>
       <li><strong>New from version 2.3.0.0: A new shortcode was introduced for logged-in users to collect and display user comments related to individual polls. And from version 2.3.7.0 onward, a user template for automated use in the Democracy Poll textarea is available.</strong></li>
@@ -4327,6 +4327,7 @@ function foodle_tips() {
       </thead>
       <tbody>
         <tr><td>.democracy</td><td><?php echo __('The Democracy Poll front end in general. The main place to handle the design is the tab \'Theme Settings\' in Democracy Poll\'s administration pages. Foodle\'s (friendly) CSS allows you to also remove or adjust the design changes done by Foodle. The default Foodle CSS is based on the Democracy \'block.css\' selection in \'Theme Settings\').','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>.dem-poll-note</td><td><?php echo __('The Democracy Poll\'s textarea. Listed here, as Democracy Poll sets it to \'opacity:0.8;\' - just in case this needs to be changed.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>.democracy-voting</td><td><?php echo __('The Democracy Poll front end when voting. For all other explanations: see class \'.democracy\'.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>.democracy-results</td><td><?php echo __('The Democracy Poll front end when displaying the voting results. For all other explanations: see class \'.democracy\'.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>.democracy-voted</td><td><?php echo __('The Democracy Poll front end when the viewing user did already vote for this poll. For all other explanations: see class \'.democracy\'.','foodle-for-democracy-poll') ?></td></tr>

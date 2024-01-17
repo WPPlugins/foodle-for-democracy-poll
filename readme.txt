@@ -5,7 +5,7 @@ Tags: democracy, poll, interactive, choir, feedback
 Requires at least: 4.3
 Tested up to: 6.4
 Requires PHP: 7.4
-Stable tag: 2.5.1.0
+Stable tag: 2.5.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,7 +25,7 @@ Inspired by and enhancing: Tkama's Democracy Poll plugin.
 <strong>Latest important updates:</strong>
 
 <ul style="list-style-type:disc;">
-  <li><strong>New from version 2.5.1.0: A comment's preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon, which indicates that comments are available for a poll.</strong></li>
+  <li><strong>New from version 2.5.1.0: A comment's preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon <span style="color:#2271b1;">(or when touching it on touch screens)</span>, which indicates that comments are available for a poll.</strong></li>
   <li><strong>New from version 2.5.0.0: A new shortcode to display the participation rate of individual polls by means of a bar graph.</strong></li>
   <li><strong>New from version 2.4.0.0: Visibility Management: In each Democracy Poll edit page, the poll-related visibility of Democracy Poll, Foodle and the poll's comments can be tailored in detail depending on the users' roles.</strong></li>
   <li><strong>New from version 2.3.0.0: A new shortcode was introduced for logged-in users to collect and display user comments related to individual polls. And from version 2.3.7.0 onward, a user template for automated use in the Democracy Poll textarea is available.</strong></li>
@@ -146,6 +146,13 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 13. User profile extract example
 
 == Changelog ==
+
+= 2.5.2.1 =
+* (Fix) Fixed a bug introduced with the interactive comments tooltip: the safety query before deleting all comments of a poll is back.
+
+= 2.5.2.0 =
+* (Tweak) The interactive tooltip display of poll comments is now also available on touch screens (just touch the green icon).
+* (Fix) Added two missing CSS styles for the comments table in the back end.
 
 = 2.5.1.0 =
 * (New) A comments table preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon, which indicates that comments are available for a poll.

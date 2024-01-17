@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V2.3.0.0
- * Last change in plugin version: V2.5.1.0 (AJAX: A comments table preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon, which indicates that comments are available for a poll)
- * Date: 15.01.2024
+ * Last change in plugin version: V2.5.2.1 (Corrected the availability of a dialogue prior all comments being deleted - a bug after AJAX introduction)
+ * Date: 17.01.2024
  * Tested with the latest plugin version
 */
 
@@ -162,9 +162,8 @@ add_shortcode('foodle-comments',function($attr, $content){
       if ( $show_date ) $output .= "<th class='foodle-comments-date' style='text-align:center;font-size:0.7em;'>".__('Date','foodle-for-democracy-poll');
       if ( $show_time ) $output .= "<br>".__('Time','foodle-for-democracy-poll');
       if ( $show_date ) $output .= "</th>";
-      $delete_all_visible = ( current_user_can('manage_options') ) ? "" : "display:none!important;" ;
-      $foodle_delete_all_comments_form = ( ! isset($attr["ajax"]) ) ? "<form style='float:right;padding:auto;margin:0px;' action='' method='post'><input type='hidden' name='foodle_delete_all_comments_".$poll_id."' value=''><input ".$help_delete_all_comments." type='image' style='float:right;".$delete_all_visible."padding:auto;margin:0px;opacity:0.9;' width='22px' height='22px' src='".plugin_dir_url(__FILE__)."img/delete_all.png' onclick='return ( confirm(\"".sprintf(__('Administrator function:\nDo you really want to delete all comments for\npoll \"%s\"?\nThis will be irreversible!','foodle-for-democracy-poll'),$poll_title)."\") && confirm(\"".__('Are you really sure?','foodle-for-democracy-poll')."\") )'></form>" : "" ;
-      $output .= "<th class='foodle-comments-comment' style='padding:auto;text-align:center;width:66%;'>".__('Comment','foodle-for-democracy-poll').$foodle_delete_all_comments_form."</th>";
+      $delete_all_visible = ( ( current_user_can('manage_options') ) && ( ! isset($attr["ajax"]) ) ) ? "" : "display:none!important;" ;
+      $output .= "<th class='foodle-comments-comment' style='padding:auto;text-align:center;width:66%;'>".__('Comment','foodle-for-democracy-poll')."<form style='float:right;padding:auto;margin:0px;' action='' method='post'><input type='hidden' name='foodle_delete_all_comments_".$poll_id."' value=''><input ".$help_delete_all_comments." type='image' style='float:right;".$delete_all_visible."padding:auto;margin:0px;opacity:0.9;' width='22px' height='22px' src='".plugin_dir_url(__FILE__)."img/delete_all.png' onclick='return ( confirm(\"".sprintf(__('Administrator function:\nDo you really want to delete all comments for\npoll \"%s\"?\nThis will be irreversible!','foodle-for-democracy-poll'),$poll_title)."\") && confirm(\"".__('Are you really sure?','foodle-for-democracy-poll')."\") )'></form></th>";
       if ( ( $edit_comments ) || ( $delete_comments ) ) {
         $output .= "<th class='foodle-comments-edit-delete' style='text-align:center;'>";
         $output .= "<table class='comment-execute-table' style='border-collapse:collapse;margin:0px;padding:0px;'><tbody><tr>";

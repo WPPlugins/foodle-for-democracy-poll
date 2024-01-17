@@ -498,6 +498,9 @@
 .foodle-comments-table td {
   background-color:#fdfdfd;
 }
+.foodle-comment-edited td {
+  background-color: AliceBlue;
+}
 .foodle-vertical {
 	font-size: 0.7em;
 	-webkit-transform: rotate(0deg);
@@ -644,8 +647,3 @@ figure.foodle-comments-table-figure {
 .foodle-block-table.is-foodle-stripes tbody tr:nth-child(even) {
   background-color:#ece8e8;
 }
-
-.foodle-comment-edited td {
-  background-color: AliceBlue;
-}
-

@@ -1,8 +1,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.4.0.0 (split version)
- * Last change in plugin version: V2.5.1.0 (Introduce styles for comments AJAX: A comments table preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon, which indicates that comments are available for a poll)
- * Date: 15.01.2024
+ * Last change in plugin version: V2.5.2.0 (Added two missing styles for the comments table in the back end)
+ * Date: 16.01.2024
  * Tested with the latest plugin version
 */
 
@@ -148,4 +148,12 @@ tr.foodle-functions-row {
 .foodle-comments-table td {
   background-color:#fdfdfd!important;
 }
-
+.foodle-comment-edited td {
+  background-color: AliceBlue!important;
+}
+figure.foodle-comments-table-figure {
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+  margin: 0px 0px 0px 0px !important; /* 1.5em */
+  padding: 2px !important;
+}
