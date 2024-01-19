@@ -5,7 +5,7 @@ Tags: democracy, poll, interactive, choir, feedback
 Requires at least: 4.3
 Tested up to: 6.4
 Requires PHP: 7.4
-Stable tag: 2.5.2.1
+Stable tag: 2.5.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -146,6 +146,12 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 13. User profile extract example
 
 == Changelog ==
+
+= 2.5.3.0 =
+* (New) In each Democracy Poll edit page, it can be decided separately, whether administrators count for the pool of voters (bar graph), even if they are selected. This provides additional flexibility for the visibility setup.
+* (Tweak) The shortcode [foodle-link-democracy-poll] is no longer visible in Democracy Poll archives, as these archives provide a link anyway.
+* (Tweak) Added classes 'foodle-link-shortcode' and 'foodle-link-shortcode-xx' with xx being the poll id to the [foodle-link-democracy-poll] output link.
+* (Tweak) Added some robustness to the bar graph animation function.
 
 = 2.5.2.1 =
 * (Fix) Fixed a bug introduced with the interactive comments tooltip: the safety query before deleting all comments of a poll is back.

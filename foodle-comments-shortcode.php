@@ -232,8 +232,8 @@ add_shortcode('foodle-comments',function($attr, $content){
     // remove headline, when inside the Democracy textarea
     $output .= '
       <script type="text/javascript">
+        var $=jQuery;
         $(document).ready(function() {
-          var $=jQuery;
           $(".foodle-comments-table-'.$poll_id.'").parents("div#democracy-'.$poll_id.'").find("#foodle_comments_table_headline_'.$poll_id.'").remove();
           $(".foodle-no-comments-detailed-message-'.$poll_id.'").parents("div#democracy-'.$poll_id.'").find("#foodle_no_comments_detailed_message_'.$poll_id.'").remove();
           $(".foodle-poll-new-comment-title-'.$poll_id.'").parents("div#democracy-'.$poll_id.'").find("#foodle_poll_new_comment_title_for_part_'.$poll_id.'").remove();

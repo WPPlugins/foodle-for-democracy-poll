@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.0.0.0 (file separation @since V1.5.1.0)
- * Last change in plugin version: V2.4.3.0 (isolated from [foodle-democracy-poll-database-check] shortcode and related dashboard widget)
- * Date: 09.01.2024
+ * Last change in plugin version: V2.5.3.0 (add classes foodle-link-shortcode and foodle-link-shortcode-xx and remove the link, if we are inside a Democracy archive)
+ * Date: 19.01.2024
  * Tested with the latest plugin version
 */
 
@@ -40,7 +40,14 @@ function foodle_link_democracy_poll( $atts ) {
       $poll_link = get_permalink( $poll_post, false );
       if ( $poll_link !== false ) {
         if ( ( ! $not_same ) || ( ( $not_same ) && ( $poll_post != get_the_ID() ) ) )
-        return "<p style='text-align:".$horizontal."; margin-top:0px; margin-bottom:0px; padding:0px; white-space:nowrap !important;'><a class='foodle-link-button' poll-id='".$link_id."' href='".$poll_link."'>".$foodle_link_img.$foodle_title." '".$poll_title."'</a></p>";
+        // Set the link but then remove it by jQuery, if we are inside a Democracy Poll archive
+        return "<p class='foodle-link-shortcode foodle-link-shortcode-".$link_id."' style='text-align:".$horizontal."; margin-top:0px; margin-bottom:0px; padding:0px; white-space:nowrap !important;'><a class='foodle-link-button' poll-id='".$link_id."' href='".$poll_link."'>".$foodle_link_img.$foodle_title." '".$poll_title."'</a></p>
+                <script type='text/javascript'>
+                  var $ = jQuery;
+                  $(document).ready(function() {
+                    $('.foodle-link-shortcode-".$link_id."').parents('div.dem-archives').find('.foodle-link-shortcode-".$link_id."').remove();
+                  });
+                </script>";
         else return '';
       } else return ( $verbose ) ? '<div>'.$foodle_link_img.__('Permalink could not be retrieved','foodle-for-democracy-poll').'!</div>' : '' ;
     }
