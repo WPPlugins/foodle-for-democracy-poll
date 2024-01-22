@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.1.0.0
- * Last change in plugin version: V2.2.0.1 (Introduced roles concerned per Foodle in row 92)
- * Date: 20.11.2023
+ * Last change in plugin version: V2.5.4.1 (Improve robustness: esc_html() for strings entered by users)
+ * Date: 22.01.2024
  * Tested with the latest plugin version
 */
 
@@ -48,7 +48,7 @@ function foodle_php_send_email() {
       $poll_end = $poll->end;
       $poll_url = get_permalink( explode(",",$poll->in_posts)[0], false );
       $poll_link = '<a href="'.$poll_url.'">'.$foodle_title.__(' link','foodle-for-democracy-poll').'...</a>';
-      $poll_title = $poll->question;
+      $poll_title = esc_html($poll->question);
       $poll_voted = $poll->users_voted;
 
       if ( ($poll_start <> 0) && ($poll_start <> "") ) {

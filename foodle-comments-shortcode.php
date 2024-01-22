@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V2.3.0.0
- * Last change in plugin version: V2.5.2.1 (Corrected the availability of a dialogue prior all comments being deleted - a bug after AJAX introduction)
- * Date: 17.01.2024
+ * Last change in plugin version: V2.5.4.1 (Improve robustness: esc_html() for strings entered by users)
+ * Date: 22.01.2024
  * Tested with the latest plugin version
 */
 
@@ -78,7 +78,7 @@ add_shortcode('foodle-comments',function($attr, $content){
   $sql = "SELECT * FROM $wpdb->democracy_q WHERE id={$poll_id}";
   $get_foodle_poll = $wpdb->get_row($sql);
   if ( ! isset($get_foodle_poll) ) return; // no such poll id
-  $poll_title = $get_foodle_poll->question;
+  $poll_title = esc_html($get_foodle_poll->question);
   $foodle_poll_comments = maybe_unserialize($get_foodle_poll->poll_comments); // if not yet filled
   if ( $foodle_poll_comments == "") $foodle_poll_comments = array(); // if not yet filled
   $foodle_roles_concerned = maybe_unserialize($get_foodle_poll->roles_concerned); // if not yet filled
@@ -91,6 +91,16 @@ add_shortcode('foodle-comments',function($attr, $content){
     $roles_show_comments = true;
   if ( ! ( ( $foodle_roles_concerned == array() ) || ( ! $roles_show_comments ) || ( ( $roles_show_comments ) && ( count(array_intersect((array)wp_get_current_user()->roles, $foodle_roles_concerned)) > 0 ) ) ) )
     return; // hide comments
+
+  // Check whether to display the new comments textarea
+  if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['roles_do_comments'][$poll_id]) ) )
+    $roles_allow_new_comments = get_option('foodle_dem_categories')['roles_do_comments'][$poll_id];
+  else
+    $roles_allow_new_comments = false; // for backward compatibility
+  if ( ! ( ( $foodle_roles_concerned == array() ) || ( ! $roles_allow_new_comments ) || ( ( $roles_allow_new_comments ) && ( count(array_intersect((array)wp_get_current_user()->roles, $foodle_roles_concerned)) > 0 ) ) ) )
+    $allow_new_comments = false;
+  else
+    $allow_new_comments = true;
 
   // Define some basic variables related to the other shortcode parameters
   $comments_active = true; // default = true
@@ -163,7 +173,7 @@ add_shortcode('foodle-comments',function($attr, $content){
       if ( $show_time ) $output .= "<br>".__('Time','foodle-for-democracy-poll');
       if ( $show_date ) $output .= "</th>";
       $delete_all_visible = ( ( current_user_can('manage_options') ) && ( ! isset($attr["ajax"]) ) ) ? "" : "display:none!important;" ;
-      $output .= "<th class='foodle-comments-comment' style='padding:auto;text-align:center;width:66%;'>".__('Comment','foodle-for-democracy-poll')."<form style='float:right;padding:auto;margin:0px;' action='' method='post'><input type='hidden' name='foodle_delete_all_comments_".$poll_id."' value=''><input ".$help_delete_all_comments." type='image' style='float:right;".$delete_all_visible."padding:auto;margin:0px;opacity:0.9;' width='22px' height='22px' src='".plugin_dir_url(__FILE__)."img/delete_all.png' onclick='return ( confirm(\"".sprintf(__('Administrator function:\nDo you really want to delete all comments for\npoll \"%s\"?\nThis will be irreversible!','foodle-for-democracy-poll'),$poll_title)."\") && confirm(\"".__('Are you really sure?','foodle-for-democracy-poll')."\") )'></form></th>";
+      $output .= '<th class="foodle-comments-comment" style="padding:auto;text-align:center;width:66%;">'.__('Comment','foodle-for-democracy-poll').'<form style="float:right;padding:auto;margin:0px;" action="" method="post"><input type="hidden" name="foodle_delete_all_comments_'.$poll_id.'" value=""><input '.$help_delete_all_comments.' type="image" style="float:right;'.$delete_all_visible.'padding:auto;margin:0px;opacity:0.9;" width="22px" height="22px" src="'.plugin_dir_url(__FILE__).'img/delete_all.png" onclick="return ( confirm(\''.sprintf(__('Administrator function:\nDo you really want to delete all comments for\npoll \`%s\`?\nThis will be irreversible!','foodle-for-democracy-poll'),$poll_title).'\') && confirm(\''.__('Are you really sure?','foodle-for-democracy-poll').'\') )"></form></th>';
       if ( ( $edit_comments ) || ( $delete_comments ) ) {
         $output .= "<th class='foodle-comments-edit-delete' style='text-align:center;'>";
         $output .= "<table class='comment-execute-table' style='border-collapse:collapse;margin:0px;padding:0px;'><tbody><tr>";
@@ -243,9 +253,9 @@ add_shortcode('foodle-comments',function($attr, $content){
     ';
   }
 
-  if ( ( $show_comments ) && ( $comments_active ) ) $output .= '<div class="foodle-comment-table-space">&nbsp;</div>';
+  if ( ( $show_comments ) && ( $comments_active ) && ( $allow_new_comments ) ) $output .= '<div class="foodle-comment-table-space">&nbsp;</div>';
 
-  if ( $comments_active ) {
+  if ( ( $comments_active ) && ( $allow_new_comments ) ){
     $output .= '<form action="" method="post">';
     if ( $show_comments )
       $output .= '<p class="foodle-poll-new-comment-wrapper" ><label class="foodle-poll-new-comment-title foodle-poll-new-comment-title-'.$poll_id.'" id="foodle_poll_new_comment_title_'.$poll_id.'" for="foodle_poll_new_comment_text_'.$poll_id.'"><span id="foodle_poll_new_comment_title_pre_'.$poll_id.'"></span>'.__('New comment','foodle-for-democracy-poll').'<br>';
@@ -258,7 +268,7 @@ add_shortcode('foodle-comments',function($attr, $content){
     $output .= '</form>';
   }
 
-  if ( ( $show_comments ) && ( $comments_active ) ) $output .= '</div>';
+  if ( ( $show_comments ) && ( $comments_active )  && ( $allow_new_comments ) ) $output .= '</div>';
 
 	return $output;
 });

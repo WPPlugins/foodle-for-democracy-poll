@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V2.5.0.0
- * Last change in plugin version: V2.5.3.0 (Add some robustness to the bar graph animation)
- * Date: 19.01.2024
+ * Last change in plugin version: V2.5.4.1 (Allow additional text / Improve robustness: esc_html() for strings entered by users / Added an optimization if the number of users to vote is zero or if the participation rate is above 100%)
+ * Date: 22.01.2024
  * Tested with the latest plugin version
 */
 
@@ -37,14 +37,14 @@ add_shortcode('foodle-poll-bar-graph',function($attr, $content){
   $get_foodle_poll = $wpdb->get_row($sql);
   if ( ! isset($get_foodle_poll) ) return; // no such poll id
 
-  $poll_title = $get_foodle_poll->question;
+  $poll_title = esc_html($get_foodle_poll->question);
 
   if ( ( isset($foodle_scroll_up_button_visible['bar_graph']) ) && ( $foodle_scroll_up_button_visible['bar_graph'] ) ) foodle_provide_scroll_up_button();
 
   // determine the vote rate for the poll
   $foodle_roles_concerned = maybe_unserialize($get_foodle_poll->roles_concerned); // in case not yet filled
   if ( ! is_array($foodle_roles_concerned) ) $foodle_roles_concerned = array(); // if not yet filled
-  if ( $foodle_roles_concerned == array() ) $foodle_roles_concerned = wp_roles()->get_names();
+  if ( $foodle_roles_concerned == array() ) $foodle_roles_concerned = array_keys(wp_roles()->get_names());
   if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['roles_show_admin'][$poll_id]) ) && ( get_option('foodle_dem_categories')['roles_show_admin'][$poll_id] ) )
     $foodle_remove_admin = false;
   else
@@ -56,9 +56,9 @@ add_shortcode('foodle-poll-bar-graph',function($attr, $content){
     $number_of_users_to_vote += count(get_users( $args ));
   }
   $poll_users_voted = $get_foodle_poll->users_voted;
-  if ( $number_of_users_to_vote == 0 ) $number_of_users_to_vote = 0.000001;
-  $foodle_vote_rate = (string)round($poll_users_voted / $number_of_users_to_vote * 100,0);
-  if ( round($poll_users_voted / $number_of_users_to_vote * 100,0) > 100 ) $foodle_vote_rate = '101'; // indicates: something's wrong with the votes and the users concernd
+  if ( $number_of_users_to_vote == 0 ) $number_of_users_to_vote = 0.001;
+  $foodle_vote_rate = round($poll_users_voted / $number_of_users_to_vote * 100,0); // >100 indicates to the JS function: something's wrong with the votes and the users concernd
+  $foodle_vote_rate_initial = ( $foodle_vote_rate > 100 ) ? 0 : $foodle_vote_rate; // for the initial bar graph
 
   // Check whether to display the shortcode for the current user
   if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['roles_show_bar_graph'][$poll_id]) ) )
@@ -78,7 +78,7 @@ add_shortcode('foodle-poll-bar-graph',function($attr, $content){
           <span class="foodle-fill foodle-fill-'.$poll_id.'" id="foodle_fill_'.$poll_id.'" style="width:0%;"></span>
           <div class="foodle-votes-txt">
             <span class="foodle-votes-txt-votes">'. __('Rate of participation','foodle-for-democracy-poll') .': </span>
-            <span class="foodle-votes-txt-percent foodle-votes-txt-percent-'.$poll_id.'">'.$foodle_vote_rate.'%</span>
+            <span class="foodle-votes-txt-percent foodle-votes-txt-percent-'.$poll_id.'">'.$foodle_vote_rate_initial.'%</span>
           </div>
         </div>
       </div>
@@ -87,7 +87,7 @@ add_shortcode('foodle-poll-bar-graph',function($attr, $content){
       var $ = jQuery;
       $(document).ready(function() {
         $(".foodle-graph-wrapper-'.$poll_id.'").parents("div#democracy-'.$poll_id.'").find("#foodle_graph_title_'.$poll_id.'").remove();
-        setTimeout(function(){ $(".foodle-fill-'.$poll_id.'").foodle_adjust_bar_graph('.$foodle_vote_rate.'); }, 50);
+        setTimeout(function(){ $(".foodle-fill-'.$poll_id.'").foodle_adjust_bar_graph('.$foodle_vote_rate.',"('.$poll_users_voted.'/'.(int)$number_of_users_to_vote.')"); }, 50);
       });
     </script>
   ';

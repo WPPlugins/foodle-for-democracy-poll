@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.0.0.0 (file separation @since V1.5.1.0)
- * Last change in plugin version: V2.5.3.0 (add classes foodle-link-shortcode and foodle-link-shortcode-xx and remove the link, if we are inside a Democracy archive)
- * Date: 19.01.2024
+ * Last change in plugin version: V2.5.4.1 (Improve robustness: esc_html() for strings entered by users)
+ * Date: 22.01.2024
  * Tested with the latest plugin version
 */
 
@@ -36,7 +36,7 @@ function foodle_link_democracy_poll( $atts ) {
 */
     if ( in_array($is_user_logged_in, $status) ) {
       $poll_post = explode(",",$poll->in_posts)[0];
-      $poll_title = $poll->question;
+      $poll_title = esc_html($poll->question);
       $poll_link = get_permalink( $poll_post, false );
       if ( $poll_link !== false ) {
         if ( ( ! $not_same ) || ( ( $not_same ) && ( $poll_post != get_the_ID() ) ) )

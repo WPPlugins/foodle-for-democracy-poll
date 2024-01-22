@@ -48,7 +48,7 @@ function foodle_democracy_poll_database_check( $atts ) {
   
   foreach($wpdb->get_results("SELECT * FROM $wpdb->democracy_q ORDER BY id ASC") as $poll ) {
     $democracy_polls[$poll->id] = $poll->users_voted;
-    $democracy_poll_names[$poll->id] = $poll->question;
+    $democracy_poll_names[$poll->id] = esc_html($poll->question);
     $foodle_count += 1;
     $foodle_participants_count += $poll->users_voted;
     if ( $poll->active == 1 ) $foodle_active_count += 1;
@@ -62,7 +62,7 @@ function foodle_democracy_poll_database_check( $atts ) {
   
   foreach($wpdb->get_results("SELECT * FROM $wpdb->democracy_a ORDER BY qid ASC") as $poll ) {
     $democracy_answers[$poll->qid][$poll->aid] = $poll->votes;
-    $democracy_answer_names[$poll->aid] = $poll->answer;
+    $democracy_answer_names[$poll->aid] = esc_html($poll->answer);
     $foodle_votes_count += $poll->votes;
   }
   

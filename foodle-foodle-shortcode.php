@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.0.0.0 (file separation @since V1.5.1.0)
- * Last change in plugin version: V2.5.0.4 (Optimized some classes and their CSS for proper spacing)
- * Date: 13.12.2023
+ * Last change in plugin version: V2.5.4.1 (Improve robustness: esc_html() for strings entered by users / Minor optimization in Excel download tooltip string)
+ * Date: 22.01.2024
  * Tested with the latest plugin version
 */
 
@@ -97,11 +97,11 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
 
   // skip everything, if there's not such poll, otherwise, set the main poll parameters
   $poll = $wpdb->get_row("SELECT * FROM $wpdb->democracy_q WHERE id = ".$dem_id);
-  if ( ( ! isset($poll) ) && ( ! $ajax ) ) return; // skip onky, if it isn't an AJAX call...
+  if ( ( ! isset($poll) ) && ( ! $ajax ) ) return; // skip only, if it isn't an AJAX call...
 
   $poll_ende = $poll->end;
   $poll_closed = ( ( $poll->active == 0 ) || ( $poll->open == 0 ) );
-  $poll_name = $poll->question;
+  $poll_name = esc_html($poll->question);
 
   // Check whether to display the shortcode for the current user
   $foodle_roles_concerned = maybe_unserialize($poll->roles_concerned); // if not yet filled
@@ -124,7 +124,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
     $dem_id = $dem_id; // Poll ID submitted through shortcode like id="x" stays what it is, just to be complete for better understanding
     $foodle_private_token = mt_rand(1000000000, 1999999999).$dem_id; // a new one
   }
-
+  
   // initialize some variables
   $out = "";
   $out1 = "";
@@ -319,9 +319,9 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
 
       $answer_participant_count[$answer_count] = 0;                                     // Initialize partizipant count per answer
       if ( $answerlist ) {
-        $all_answers[$answers->aid] = str_replace('••','',$answers->answer);
+        $all_answers[$answers->aid] = str_replace('••','',esc_html($answers->answer));
       } else {
-        $out1 .= "<th class='foodle-answer-header'>".str_replace('••','',$answers->answer)."</th>";
+        $out1 .= "<th class='foodle-answer-header'>".str_replace('••','',esc_html($answers->answer))."</th>";
       }
     }
 
@@ -710,11 +710,11 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
       $out3 .= '</tr>';
     }
     $out3 .= '</tbody></table>';
-    $foodle_download_help = ( $foodle_frontend_tooltips ) ? " foodle_tooltip='".sprintf(__('Download the %s table to Excel format (Beta).<br>Excel will complain for format issues.<br>Just hit "OK" for loading into Excel!','foodle-for-democracy-poll'),$foodle_title)."'" : "";
-    $out3 .= '<a style="text-decoration:none;" href="javascript:foodle_table2excel_'.$foodle_private_token.'();"><span '.$foodle_download_help.' class="foodle-download-button">'.__('Download table to XLS-format','foodle-for-democracy-poll').' (Beta)</span></a>';
-    $out3 .= "<figcaption><div class='foodle-figcaption' style='font-size:9pt; color:#888888; font-weight:normal;'>(".__('Hint for small screens: horizontal scrolling may be available through trackpad use, screen wiping or arrow keys','foodle-for-democracy-poll').")</div></figcaption>";
-    $out3 .= "</figure>";
-    $out3 .= "</div></div>";
+    $foodle_download_help = ( $foodle_frontend_tooltips ) ? ' foodle_tooltip="'.sprintf(__('Download the %s table to Excel format (Beta).<br>Excel will probably complain for format issues.<br>Just hit &lt; OK &gt; for loading into Excel anyway!','foodle-for-democracy-poll'),$foodle_title).'"' : '';
+    $out3 .= '<label '.$foodle_download_help.'><input type="submit" onclick="javascript:foodle_table2excel_'.$foodle_private_token.'();" class="foodle-download-button" value="'.__('Download table to XLS-format','foodle-for-democracy-poll').' (Beta)"/></label>';
+    $out3 .= '<figcaption><div class="foodle-figcaption" style="font-size:9pt; color:#888888; font-weight:normal;">('.__('Hint for small screens: horizontal scrolling may be available through trackpad use, screen wiping or arrow keys','foodle-for-democracy-poll').')</div></figcaption>';
+    $out3 .= '</figure>';
+    $out3 .= '</div></div>';
     $out3 .= '
       <script src="//cdn.rawgit.com/rainabba/jquery-table2excel/1.1.2/dist/jquery.table2excel.min.js"></script>
       <script id="foodle_table2excel" type="text/javascript">
@@ -730,9 +730,9 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
     ';
     if ( ! $ajax ) $out3 .= "<p class='foodle-table-bottom-spacing'></p>";
     if ( $participant_count > $maxlines_single_summary ) {
-      $out = $out1.$outsumo.$out2.$outsumu.$out3;
+      $out = $out = $out1.$outsumo.$out2.$outsumu.$out3;
     } else {
-      $out = $out1.$outsumo.$out2.$out3;
+      $out = $out = $out1.$outsumo.$out2.$out3;
     }
   } else $out = $out1;
 

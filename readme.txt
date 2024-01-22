@@ -5,7 +5,7 @@ Tags: democracy, poll, interactive, choir, feedback
 Requires at least: 4.3
 Tested up to: 6.4
 Requires PHP: 7.4
-Stable tag: 2.5.3.0
+Stable tag: 2.5.4.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,8 @@ Inspired by and enhancing: Tkama's Democracy Poll plugin.
 <strong>Latest important updates:</strong>
 
 <ul style="list-style-type:disc;">
+  <li><strong>New from version 2.5.4.0: Only voters asigned for a poll are able to vote. For each poll, entering new comments can be controlled by roles and administrators' vote option is controllable as well (since 2.5.3.0).</strong></li>
+  <li><strong>New from version 2.5.1.0: A comments table preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon, which indicates that comments are available for a poll, <span style="color:#2271b1;">or when touching the green icon on touch screens (since 2.5.2.0)</span>.</strong></li>
   <li><strong>New from version 2.5.1.0: A comment's preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon <span style="color:#2271b1;">(or when touching it on touch screens)</span>, which indicates that comments are available for a poll.</strong></li>
   <li><strong>New from version 2.5.0.0: A new shortcode to display the participation rate of individual polls by means of a bar graph.</strong></li>
   <li><strong>New from version 2.4.0.0: Visibility Management: In each Democracy Poll edit page, the poll-related visibility of Democracy Poll, Foodle and the poll's comments can be tailored in detail depending on the users' roles.</strong></li>
@@ -147,8 +149,22 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 
 == Changelog ==
 
+
+= 2.5.4.2 =
+* (fix) Fixed a bug with hiding Democracy Poll and Democracy Poll archives for certain roles.
+
+= 2.5.4.1 =
+* (Tweak) Added some information to the bar graph (number of users that did vote and total number of users concerned by this poll, plus an indication in case the participation rate exceeds 100%).
+* (Tweak) A few optimizations for robustness.
+* (Fix) Fixed a bug where administrators could eventually not vote as long as the Foodle poll parameters weren't yet saved at least once for a poll.
+
+= 2.5.4.0 =
+* (New) Only voters assigned for a poll will be able to vote, provided, they can see the poll anyway. This logic includes the administrator role.
+* (New) Aside the visibility of comments, it can now be decided for each poll, whether comments can be entered, depending on roles.
+* (Tweak) Some strings were improved for better clarity.
+
 = 2.5.3.0 =
-* (New) In each Democracy Poll edit page, it can be decided separately, whether administrators count for the pool of voters (bar graph), even if they are selected. This provides additional flexibility for the visibility setup.
+* (New) In each Democracy Poll edit page, it can be decided separately, whether administrators count for the pool of voters (bar graph), when they are selected. This provides additional flexibility for the visibility setup.
 * (Tweak) The shortcode [foodle-link-democracy-poll] is no longer visible in Democracy Poll archives, as these archives provide a link anyway.
 * (Tweak) Added classes 'foodle-link-shortcode' and 'foodle-link-shortcode-xx' with xx being the poll id to the [foodle-link-democracy-poll] output link.
 * (Tweak) Added some robustness to the bar graph animation function.

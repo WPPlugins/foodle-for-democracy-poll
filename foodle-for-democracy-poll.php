@@ -16,13 +16,13 @@
  *
  * Licence: GPLv2 or later
  *
- * Version: 2.5.3.0
- * Date: 19.01.2024
+ * Version: 2.5.4.2
+ * Date: 22.01.2024
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
 
-const FOODLE_VERSION = '2.5.3.0';
+const FOODLE_VERSION = '2.5.4.2';
 global $foodle_title;                    // just the administrator's choice
 global $foodle_admin_menu_color;         // color value
 global $foodle_help_tooltips;            // boolean
@@ -290,7 +290,7 @@ register_uninstall_hook( __FILE__, 'foodle_for_democracy_poll_uninstall' );
 
 // Set title from option
 if ( ( get_option('foodle_settings') ) && ( isset(get_option('foodle_settings')['foodle_title']) ) && ( get_option('foodle_settings')['foodle_title'] != '' ) ) {
-  $foodle_title = get_option('foodle_settings')['foodle_title'];
+  $foodle_title = esc_html(get_option('foodle_settings')['foodle_title']);
 } else $foodle_title = 'Foodle';
 
 
@@ -327,7 +327,7 @@ function foodle_add_category_selection_to_democracy_poll() {
   global $wp_roles;
   global $foodle_title;
   global $foodle_sorting;
-  global $foodle_help_tooltips;
+  global $foodle_help_tooltips;   // 
   global $foodle_no_safety_query;
   global $foodle_scroll_up_button_visible;
 
@@ -342,11 +342,12 @@ function foodle_add_category_selection_to_democracy_poll() {
   $foodle_delete_poll_IP_addresses = __('Prevent from storing voter IP addresses for this poll','foodle-for-democracy-poll');
   $foodle_select_roles_concerned = __('Select the roles concerned for this Foodle (none selected = all roles)','foodle-for-democracy-poll');
   $foodle_democracy_email_reminders_users = __('Impact &rArr; Reminder email recipients','foodle-for-democracy-poll');
-  $foodle_democracy_count_as_voters_users = __('Impact &rArr; Count as voters (bar graph)','foodle-for-democracy-poll');
-  $foodle_select_roles_admin = __('This is also valid for administrators (bar graph)','foodle-for-democracy-poll');
+  $foodle_democracy_count_as_voters_users = __('Impact &rArr; Count as voters (bar graph / voting)','foodle-for-democracy-poll');
+  $foodle_select_roles_admin = _x('Administrator','User role').': '.__('Roll members can be voters','foodle-for-democracy-poll');
   $foodle_select_roles_democracy = __('Impact &rArr; Democracy Poll visibility','foodle-for-democracy-poll');
   $foodle_select_roles_foodle = __('Impact &rArr; Foodle visibility','foodle-for-democracy-poll');
   $foodle_select_roles_comments = __('Impact &rArr; Comments visibility','foodle-for-democracy-poll');
+  $foodle_select_roles_do_comments = __('Impact &rArr; Entering new comments','foodle-for-democracy-poll').'&nbsp;☝️';
   $foodle_select_roles_bar_graph = __('Impact &rArr; Bar graph visibility','foodle-for-democracy-poll');
 
   // Check, whether this is invoked from saving the foodle poll settings and react accordingly
@@ -400,6 +401,10 @@ function foodle_add_category_selection_to_democracy_poll() {
     $foodle_roles_show_comments_checked = ( get_option('foodle_dem_categories')['roles_show_comments'][$poll_id] ) ? " checked='checked'" : "";
   else
     $foodle_roles_show_comments_checked = " checked='checked'";
+  if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['roles_do_comments'][$poll_id]) ) )
+    $foodle_roles_do_comments_checked = ( get_option('foodle_dem_categories')['roles_do_comments'][$poll_id] ) ? " checked='checked'" : "";
+  else
+    $foodle_roles_do_comments_checked = ""; // for backward compatibility
   if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['roles_show_bar_graph'][$poll_id]) ) )
     $foodle_roles_show_bar_graph_checked = ( get_option('foodle_dem_categories')['roles_show_bar_graph'][$poll_id] ) ? " checked='checked'" : "";
   else
@@ -444,11 +449,12 @@ function foodle_add_category_selection_to_democracy_poll() {
   $foodle_insert_after_textarea_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__('Insert the template after existing text<br>in the Democracy Poll textarea.','foodle-for-democracy-poll').'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
   $foodle_clear_textarea_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__('Clear the Democracy Poll<br>textarea content.','foodle-for-democracy-poll').'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
   $foodle_roles_email_reminders_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__('The roles selection will influence the reminder email recipients.<br><strong>Remark: Additional control through Foodle\'s \'Special Roles & Users\' tab</strong>.','foodle-for-democracy-poll').'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
-  $foodle_roles_count_as_voters_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__('The roles selected will be considered to be part of the pool of voters for a poll (bar graph).<br><strong>Remark: Additional control for administrators with the next selection below</strong>.','foodle-for-democracy-poll').'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
-  $foodle_roles_show_admin_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__('Decide whether administrators shall really be considered to be part of the pool of voters (bar graph),<br>even if they are selected (left). By this, you can e.g. control the visibility without being \'in the game\'.<br><strong>Remark: Additional control through Foodle\'s \'Special Roles & Users\' tab (reminders)</strong>.','foodle-for-democracy-poll').'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
+  $foodle_roles_count_as_voters_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__('The roles selected will be considered to be part of the pool of voters for a poll (bar graph / voting).<br><strong>Remark: Additional control for administrators with the next selection below</strong>.','foodle-for-democracy-poll').'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
+  $foodle_roles_show_admin_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__('Decide whether administrators shall really be considered to be part of the pool of voters (bar graph / voting)<br>when they are selected (left). By this, you can e.g. control the visibility without being \'in the game\'.<br><strong>Remark: Additional control through Foodle\'s \'Special Roles & Users\' tab (reminders)</strong>.','foodle-for-democracy-poll').'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
   $foodle_roles_show_democracy_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__('Decide whether the roles selection will influence the Democracy Poll visibility.','foodle-for-democracy-poll').'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
   $foodle_roles_show_foodle_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__('Decide whether the roles selection will influence the Foodle visibility.<br><strong>Remark: Foodle will only be visible for logged-in users.</strong>','foodle-for-democracy-poll').'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
   $foodle_roles_show_comments_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__('Decide whether the roles selection will influence the comments visibility.<br><strong>Remark: Comments will only be visible for logged-in users.</strong>','foodle-for-democracy-poll').'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
+  $foodle_roles_do_comments_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__('Decide whether the roles selection will influence being able to enter new comments.<br>Remark: The textarea for new comments must be visible (check above the general<br>visibility of comments).','foodle-for-democracy-poll').'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
   $foodle_roles_show_bar_graph_help = ( $foodle_help_tooltips ) ? ' foodle_tooltip=\"'.__('Decide whether the roles selection will influence the bar graph visibility.<br><strong>Remark: The bar graph will only be visible for logged-in users.</strong>','foodle-for-democracy-poll').'\"' : ''; // " must be escaped here due to introduction by echo'append("...")';
 
   $foodle_dem_poll_form = "
@@ -535,6 +541,8 @@ function foodle_add_category_selection_to_democracy_poll() {
     <label".$foodle_roles_show_foodle_help."><input type='checkbox' name='foodle_roles_show_foodle' value='yes'".$foodle_roles_show_foodle_checked."/><strong>".$foodle_select_roles_foodle."</strong></label>
     <br><br>
     <label".$foodle_roles_show_comments_help."><input type='checkbox' name='foodle_roles_show_comments' value='yes'".$foodle_roles_show_comments_checked."/><strong>".$foodle_select_roles_comments."</strong></label>
+    <br><br>
+    <label".$foodle_roles_do_comments_help."><input type='checkbox' name='foodle_roles_do_comments' value='yes'".$foodle_roles_do_comments_checked."/><strong>".$foodle_select_roles_do_comments."</strong></label>
     <br><br>
     <label".$foodle_roles_show_bar_graph_help."><input type='checkbox' name='foodle_roles_show_bar_graph' value='yes'".$foodle_roles_show_bar_graph_checked."/><strong>".$foodle_select_roles_bar_graph."</strong></label>
     </td></tr></tbody></table>
@@ -767,12 +775,12 @@ function foodle_democracy_update( $html, $foodle_this ) {
   global $foodle_scroll_up_button_visible;
 
   if ( ( isset($foodle_scroll_up_button_visible['democracy']) ) && ( $foodle_scroll_up_button_visible['democracy'] ) ) foodle_provide_scroll_up_button();
- 
+
   $foodle_user_id = get_current_user_id();
   $foodle_id = $foodle_this->id;
   $foodle_variables = (array)get_user_meta($foodle_user_id, 'foodle_variables', true);
-  echo '<script type="text/javascript">
-    var $ = jQuery;'; // open script
+  $foodle_update = ""; // for use below (AJAX) or not
+
   if ( isset($foodle_variables[$foodle_id]) ) foreach( $foodle_variables[$foodle_id] as $foodle_private_token => $dummy ) {
     $gl_ajshow_date = $foodle_variables[$foodle_id][$foodle_private_token]["gl_ajshow_date"];
     $gl_ajshow_category = $foodle_variables[$foodle_id][$foodle_private_token]["gl_ajshow_category"];
@@ -795,54 +803,60 @@ function foodle_democracy_update( $html, $foodle_this ) {
     }
 
     // call the AJAX function
-    $update = "";
     $not_post = array();
     if ( ( get_option('foodle_settings') ) && ( isset(get_option('foodle_settings')['foodle_page_post_exclusion']) ) && ( get_option('foodle_settings')['foodle_page_post_exclusion'] != '' ) ) $not_post = (array)get_option('foodle_settings')['foodle_page_post_exclusion'];
     if ( !in_array( $foodle_the_post_id, $not_post ) ) {
-      $update = '
+      $foodle_update = '
         if ( $("#mf_sw_foodle_sort_content_'.$foodle_private_token.'").length > 0 ) mf_sw_foodle_sort_js('.$foodle_private_token.','.$gl_ajshow_date.','.$gl_ajshow_category.','.$gl_ajdem_categories.','.$gl_maxlines_single_summary.','.$gl_ajanswerlist.','.$gl_ajcategorysort.','.$gl_ajblocksort.','.$gl_ajsolo.','.$gl_maxcount.');';
     }
-
-    // determine the vote rate for the poll and update the related bar graph(s)
-    $foodle_roles_concerned = maybe_unserialize($foodle_this->roles_concerned); // in case not yet filled
-    if ( ! is_array($foodle_roles_concerned) ) $foodle_roles_concerned = array(); // if not yet filled
-    if ( $foodle_roles_concerned == array() ) $foodle_roles_concerned = wp_roles()->get_names();
-    if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['roles_show_admin'][$foodle_id]) ) && ( get_option('foodle_dem_categories')['roles_show_admin'][$foodle_id] ) )
-      $foodle_remove_admin = false;
-    else
-      $foodle_remove_admin = true;
-    $number_of_users_to_vote = 0;
-    foreach( $foodle_roles_concerned as $foodle_role_concerned ) {
-      if ( ( $foodle_remove_admin ) && ( $foodle_role_concerned == "administrator" ) ) continue;
-      $args = array( 'role' => $foodle_role_concerned );
-      $number_of_users_to_vote += count(get_users( $args ));
-    }
-    $sql = "SELECT * FROM $wpdb->democracy_q WHERE id={$foodle_id}";
-    $get_foodle_poll = $wpdb->get_row($sql); //renew the number of users_voted
-    $poll_users_voted = $get_foodle_poll->users_voted; //renew the number of users_voted
-    if ( $number_of_users_to_vote == 0 ) $number_of_users_to_vote = 0.000001;
-    $foodle_vote_rate = (string)round($poll_users_voted / $number_of_users_to_vote * 100,0);
-    if ( round($poll_users_voted / $number_of_users_to_vote * 100,0) > 100 ) $foodle_vote_rate = '101'; // indicates: something's wrong with the votes and the users concernd
-
-    // animate the existing related bar graphs and delay this a little bit in order to be robust
-    $update .= '
-    setTimeout(function(){ $(".foodle-fill-'.$foodle_id.'").foodle_adjust_bar_graph('.$foodle_vote_rate.'); }, 50);
-    ';
-    echo $update;
   }
-  echo '
-      foodle_radio();
-    </script>'; // close script
+
+  // determine the vote rate for the poll and update the related bar graph(s)
+  $foodle_roles_concerned = maybe_unserialize($foodle_this->roles_concerned); // in case not yet filled
+  if ( ! is_array($foodle_roles_concerned) ) $foodle_roles_concerned = array(); // if not yet filled
+  if ( $foodle_roles_concerned == array() ) $foodle_roles_concerned = array_keys(wp_roles()->get_names());
+  if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['roles_show_admin'][$foodle_id]) ) )
+    $foodle_remove_admin = ( ! get_option('foodle_dem_categories')['roles_show_admin'][$foodle_id] );
+  else
+    $foodle_remove_admin = false;
+  $number_of_users_to_vote = 0;
+  foreach( $foodle_roles_concerned as $foodle_role_concerned ) {
+    if ( ( $foodle_remove_admin ) && ( $foodle_role_concerned == "administrator" ) ) continue;
+    $args = array( 'role' => $foodle_role_concerned );
+    $number_of_users_to_vote += count(get_users( $args ));
+  }
+  $sql = "SELECT * FROM $wpdb->democracy_q WHERE id={$foodle_id}";
+  $get_foodle_poll = $wpdb->get_row($sql); //renew the number of users_voted
+  $poll_users_voted = $get_foodle_poll->users_voted; //renew the number of users_voted
+  if ( $number_of_users_to_vote == 0 ) $number_of_users_to_vote = 0.001;
+  $foodle_vote_rate = round($poll_users_voted / $number_of_users_to_vote * 100,0); // >100 indicates to the JS function: something's wrong with the votes and the users concernd
+
+  // prohibit administrators and others to vote if they are not part of the pool of voters
+  $current_user_is_allowed_to_vote = ( count(array_intersect((array)wp_get_current_user()->roles, $foodle_roles_concerned)) > 0 );
+  if ( ( ( $foodle_remove_admin ) && ( in_array('administrator',(array)wp_get_current_user()->roles ) ) ) || ( ! $current_user_is_allowed_to_vote ) )
+    $foodle_disable_to_vote = '
+      $("#democracy-'.$foodle_id.'").find("[data-dem-act=\'vote\']").attr("disabled",true);
+    ';
+  else
+    $foodle_disable_to_vote = '';
+
+  // animate the existing related bar graphs and delay this a little bit in order to be robust
+  $foodle_animate = '
+    setTimeout(function(){ $(".foodle-fill-'.$foodle_id.'").foodle_adjust_bar_graph('.$foodle_vote_rate.',"('.$poll_users_voted.'/'.(int)$number_of_users_to_vote.')"); }, 50);
+  ';
+
+  // enable to have check and radio buttons in parallel
+  $foodle_radio = '
+    foodle_radio();
+  ';
   $html = str_replace('<form ', '<form id="mf_foodle_form" ', $html); // Mark the Democracy Poll form with a unique ID
 
   // Check whether to display Democracy Poll for the current user
-  $foodle_roles_concerned = maybe_unserialize($wpdb->get_row($sql)->roles_concerned); // if not yet filled
-  if ( ! is_array($foodle_roles_concerned) ) $foodle_roles_concerned = array(); // if not yet filled
   if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['roles_show_democracy'][$foodle_id]) ) )
     $roles_show_democracy = get_option('foodle_dem_categories')['roles_show_democracy'][$foodle_id];
   else
     $roles_show_democracy = false;
-  if ( ( $foodle_roles_concerned == array() ) || ( ! $roles_show_democracy ) || ( ( $roles_show_democracy ) && ( count(array_intersect((array)wp_get_current_user()->roles, $foodle_roles_concerned)) > 0 ) ) )
+  if ( ( ! $roles_show_democracy ) || ( ( $roles_show_democracy ) && ( $current_user_is_allowed_to_vote ) ) )
     // show Democracy Poll
     $foodle_show_or_delete_democracy = '';
   else
@@ -852,9 +866,14 @@ function foodle_democracy_update( $html, $foodle_this ) {
       $(".dem-archives-shortcode").find("#democracy-'.$foodle_id.'").parents(".dem-elem-wrap").first().unbind().hide();
     ';
 
-  $foodle_fnscript = '
+  // Start the script
+  $foodle_script_start = '
     <script type="text/javascript">
-      var $ = jQuery;'.$foodle_show_or_delete_democracy.'
+      var $ = jQuery;
+    ';
+
+  // replace the original function temporarily to support check and radio buttons in parallel
+  $foodle_fnscript = '
       $("#mf_foodle_form").parent().parent().mouseenter( function () {
         ';
   if ( ! get_option('foodle_change_demCollectAnsw')) {
@@ -890,16 +909,19 @@ function foodle_democracy_update( $html, $foodle_this ) {
       $("#democracy-'.$foodle_id.'.democracy-results.democracy-voted .dem-poll-info").append("<button type=\"submit\" margin-top:5px; style=\"float:right; box-shadow:5px 5px 5px SteelBlue; font-size:0.65em;\" class=\"dem-button democracy-refresh-button\" data-dem-act=\"view\">'.$foodle_refresh.'&nbsp;&nbsp;<img src=\"'.$foodle_refresh_pic.'\" width=\"18\"></button>");';
   if ( ( $foodle_this->poll->open == 1 ) && ( isset(get_option('foodle_dem_categories')['refresh_button_not_voted'][$foodle_id])) && ( get_option('foodle_dem_categories')['refresh_button_not_voted'][$foodle_id]) ) $foodle_fnscript .= '
       $("#democracy-'.$foodle_id.'.democracy-results.democracy-not-voted .dem-poll-info").append("<button type=\"submit\" margin-top:5px; style=\"float:right; box-shadow:5px 5px 5px SteelBlue; font-size:0.65em;\" class=\"dem-button democracy-refresh-button\" data-dem-act=\"view\">'.$foodle_refresh.'&nbsp;&nbsp;<img src=\"'.$foodle_refresh_pic.'\" width=\"18\"></button>");
+  '; // add foodle-democracy-top-spacing only once in case it doesn't exist, yet, and add some classes for use with CSS
+
+  // End the script
+  $foodle_script_end = '
+    </script>
   ';
-  $foodle_fnscript .= '
-    </script>'; // add foodle-democracy-top-spacing only once in case it doesn't exist, yet, and add some classes for use with CSS
 
   // Delete the poll voters' IP addresses - if requested for this poll
   if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['delete_poll_IP_addresses'][$foodle_id]) ) )
   if ( get_option('foodle_dem_categories')['delete_poll_IP_addresses'][$foodle_id] ) {
     $wpdb->query("UPDATE {$wpdb->democracy_log} SET ip = NULL WHERE qid = {$foodle_id}");
   }
-  return $html.$foodle_fnscript;
+  return $html.$foodle_script_start.$foodle_show_or_delete_democracy.$foodle_fnscript.$foodle_radio.$foodle_update.$foodle_animate.$foodle_disable_to_vote.$foodle_script_end;
 }
 add_filter( 'dem_vote_screen', 'foodle_democracy_update', 10, 2 );
 add_filter( 'dem_result_screen', 'foodle_democracy_update', 10, 2 );
@@ -1522,7 +1544,7 @@ function foodle_provide_scroll_up_button() {
 }
 if ( ( isset($foodle_scroll_up_button_visible['frontend']) ) && ( $foodle_scroll_up_button_visible['frontend'] ) ) add_action('wp_print_footer_scripts', 'foodle_provide_scroll_up_button', 2147483647, 0); // for front end
 if ( ( isset($foodle_scroll_up_button_visible['backend']) ) && ( $foodle_scroll_up_button_visible['backend'] ) ) add_action('admin_footer', 'foodle_provide_scroll_up_button', 2147483647, 0); // for back end
-
+//-----------------------------------------
 function foodle_remove_scroll_up_button() {
   // Remove the same dynamic scroll up button - just for the Foodle settings to have immediate effect :)
   echo "<script type='text/javascript' id='foodle_scroll_to_top_remove'>
@@ -1643,6 +1665,10 @@ function foodle_admin_page_callback() {
             $foodle_dem_categories['roles_show_comments'][$poll_id] = ( $_POST['foodle_roles_show_comments'] == 'yes' );
           else
             $foodle_dem_categories['roles_show_comments'][$poll_id] = false;
+          if ( isset($_POST['foodle_roles_do_comments']) ) // determine whether storage of IP addresses shall be inhibited for this Democracy Poll id
+            $foodle_dem_categories['roles_do_comments'][$poll_id] = ( $_POST['foodle_roles_do_comments'] == 'yes' );
+          else
+            $foodle_dem_categories['roles_do_comments'][$poll_id] = false;
           if ( isset($_POST['foodle_roles_show_bar_graph']) ) // determine whether storage of IP addresses shall be inhibited for this Democracy Poll id
             $foodle_dem_categories['roles_show_bar_graph'][$poll_id] = ( $_POST['foodle_roles_show_bar_graph'] == 'yes' );
           else
@@ -3973,7 +3999,7 @@ function foodle_usage() {
     $in_foodles = explode(',', $poll_list->in_foodles);
     echo '<tr'.$help_usage.' class="foodle-standard-row">';
     echo '<td style="padding:14px; text-align:center;">'.$poll_list->id.'</td>';
-    echo '<td style="padding:14px;"><a href="'.admin_url('options-general.php?page=democracy-poll&edit_poll='.$poll_list->id).'">'.$poll_list->question.'</a></td><td style="padding:14px;">';
+    echo '<td style="padding:14px;"><a href="'.admin_url('options-general.php?page=democracy-poll&edit_poll='.$poll_list->id).'">'.esc_html($poll_list->question).'</a></td><td style="padding:14px;">';
     $in_posts_lines = array();
     $foodle_first_use = 0;
     foreach($in_posts as $in_post) {
@@ -4053,7 +4079,8 @@ function foodle_tips() {
   <p class="foodle-headline" name="latest_important_updates"><?php echo __('Latest important updates','foodle-for-democracy-poll') ?></p>
   <p class="foodle-text"><?php echo __('
     <ul class="foodle-ul">
-      <li><strong>New from version 2.5.1.0: A comments table preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon, which indicates that comments are available for a poll, <span style="color:#2271b1;">or when touching the green icon on touch screens</span>.</strong></li>
+      <li><strong>New from version 2.5.4.0: Only voters assigned for a poll are able to vote. For each poll, entering new comments can be controlled by roles and administrators\' vote option is controllable as well (since 2.5.3.0).</strong></li>
+      <li><strong>New from version 2.5.1.0: A comments table preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon, which indicates that comments are available for a poll, <span style="color:#2271b1;">or when touching the green icon on touch screens (since 2.5.2.0)</span>.</strong></li>
       <li><strong>New from version 2.5.0.0: A new shortcode to display the participation rate of individual polls by means of a bar graph.</strong></li>
       <li><strong>New from version 2.4.0.0: Visibility Management: In each Democracy Poll edit page, the poll-related visibility of Democracy Poll, Foodle and the poll\'s comments can be tailored in detail depending on the users\' roles.</strong></li>
       <li><strong>New from version 2.3.0.0: A new shortcode was introduced for logged-in users to collect and display user comments related to individual polls. And from version 2.3.7.0 onward, a user template for automated use in the Democracy Poll textarea is available.</strong></li>

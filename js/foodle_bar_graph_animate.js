@@ -1,8 +1,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V2.5.3.0
- * Last change in plugin version: V2.5.3.0 (Initial verion)
- * Date: 19.01.2024
+ * Last change in plugin version: V2.5.4.1 (Allow additional text / Added a reaction if the participation rate is above 100%)
+ * Date: 22.01.2024
  * Tested with the latest plugin version
 */
 
@@ -14,10 +14,18 @@ var foodle_bar_graph_animation_delay = 400;
 var foodle_bar_graph_animation_speed = 1500;
 var foodle_bar_graph_animation_stop = foodle_bar_graph_animation_speed + 500;
 
-if ( ! $().foodle_adjust_bar_graph ) $.fn.foodle_adjust_bar_graph = function( foodle_vote_rate ){
-  this.parent().find("span.foodle-votes-txt-percent").text( foodle_vote_rate + "%" );
-  setTimeout(() => { this.animate({ width: foodle_vote_rate + "%" }, foodle_bar_graph_animation_speed); }, foodle_bar_graph_animation_delay), "linear";
-  setTimeout(() => { this.stop(); }, foodle_bar_graph_animation_stop);
+if ( ! $().foodle_adjust_bar_graph ) $.fn.foodle_adjust_bar_graph = function( foodle_vote_rate, foodle_additional_text = "" ){
+  if ( foodle_vote_rate > 100 ) {
+    if ( ! ( foodle_additional_text == "" ) ) foodle_graph_text = '<span style="color:red">&#x26A0;</span>&nbsp;&nbsp;' + foodle_additional_text;
+    this.parent().find("span.foodle-votes-txt-percent").html( foodle_graph_text );
+    setTimeout(() => { this.animate({ width: "0%" }, foodle_bar_graph_animation_speed); }, foodle_bar_graph_animation_delay), "linear";
+    setTimeout(() => { this.stop(); }, foodle_bar_graph_animation_stop);
+  } else {
+    if ( ! ( foodle_additional_text == '' ) ) foodle_additional_text = '&nbsp;&nbsp;' + foodle_additional_text;
+    this.parent().find("span.foodle-votes-txt-percent").html( foodle_vote_rate + "%" + foodle_additional_text );
+    setTimeout(() => { this.animate({ width: foodle_vote_rate + "%" }, foodle_bar_graph_animation_speed); }, foodle_bar_graph_animation_delay), "linear";
+    setTimeout(() => { this.stop(); }, foodle_bar_graph_animation_stop);
+  }
   return this;
 };
 
