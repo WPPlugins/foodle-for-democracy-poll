@@ -1,8 +1,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.4.0.0 (split version)
- * Last change in plugin version: V2.5.2.0 (Added two missing styles for the comments table in the back end)
- * Date: 16.01.2024
+ * Last change in plugin version: V2.5.5.1 (Introduce styles for non-voters AJAX: A table with a list of users that did not vote so far for a poll is being displayed interactively as a tooltip when hovering with the mouse over the related bar graph)
+ * Date: 23.01.2024
  * Tested with the latest plugin version
 */
 
@@ -79,10 +79,12 @@ tr.foodle-functions-row {
 
 /* Back End Foodle AJAX Container */
 
-#mf_foodle_comments_load {
+#mf_foodle_comments_load,
+#mf_foodle_non_voters_load {
 	position: relative !important;
 }
-#mf_foodle_comments_load .mf_foodle_comments_overlay {
+#mf_foodle_non_voters_load .mf_foodle_non_voters_overlay,
+#mf_foodle_non_voters_load .mf_foodle_non_voters_overlay {
 	position: absolute !important;
 	z-index: 99999999999 !important;
   opacity: 0.6 !important;
@@ -91,7 +93,8 @@ tr.foodle-functions-row {
 	background-position: center !important;
 	background-size:55px !important;
 }
-.mf_foodle_comments_content {
+.mf_foodle_comments_content,
+.mf_foodle_non_voters_content {
 	position: relative !important;
 	z-index: 1 !important;
 	-moz-transition: all 0.05s ease-in-out !important;
@@ -115,7 +118,8 @@ tr.foodle-functions-row {
   margin:0px 0px 20px 0px!important;
   padding:0px!important;
 }
-.foodle-comments-table {
+.foodle-comments-table,
+.foodle-non-voters-table {
   width: 100% !important;
   margin: 0px !important;
   border-collapse:collapse!important;
@@ -125,33 +129,47 @@ tr.foodle-functions-row {
 .foodle-comments-table th,
 .foodle-comments-table td,
 .foodle-comments-table th:first-child,
-.foodle-comments-table td:first-child {
+.foodle-comments-table td:first-child,
+.foodle-non-voters-table th,
+.foodle-non-voters-table td,
+.foodle-non-voters-table th:first-child,
+.foodle-non-voters-table td:first-child {
   padding: 4px !important;
 }
-.foodle-comments-table th {
+.foodle-comments-table th,
+.foodle-non-voters-table th {
 	color: #500404!important;
 }
-.foodle-comments-table td {
+.foodle-comments-table td,
+.foodle-non-voters-table td {
 	color: #333333!important;
 }
 .foodle-comments-table th,
-.foodle-comments-table td {
+.foodle-comments-table td,
+.foodle-non-voters-table th,
+.foodle-non-voters-table td {
 	text-align:center!important;
 }
 .foodle-comments-table th,
-.foodle-comments-table td {
+.foodle-comments-table td,
+.foodle-non-voters-table th,
+.foodle-non-voters-table td {
 	border: 1px solid #cccccc !important;
 }
-.foodle-comments-table th {
+.foodle-comments-table th,
+.foodle-non-voters-table th {
   background-color:#f7f7f7!important;
 }
-.foodle-comments-table td {
+.foodle-comments-table td,
+.foodle-non_voters-table td {
   background-color:#fdfdfd!important;
 }
-.foodle-comment-edited td {
+.foodle-comment-edited td,
+.foodle-non-voters-edited td {
   background-color: AliceBlue!important;
 }
-figure.foodle-comments-table-figure {
+figure.foodle-comments-table-figure,
+figure.foodle-non-voters-table-figure {
   overflow-x:auto !important;
   overflow-y:hidden !important;
   margin: 0px 0px 0px 0px !important; /* 1.5em */

@@ -16,13 +16,13 @@
  *
  * Licence: GPLv2 or later
  *
- * Version: 2.5.4.2
- * Date: 22.01.2024
+ * Version: 2.5.5.1
+ * Date: 23.01.2024
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
 
-const FOODLE_VERSION = '2.5.4.2';
+const FOODLE_VERSION = '2.5.5.1';
 global $foodle_title;                    // just the administrator's choice
 global $foodle_admin_menu_color;         // color value
 global $foodle_help_tooltips;            // boolean
@@ -327,7 +327,7 @@ function foodle_add_category_selection_to_democracy_poll() {
   global $wp_roles;
   global $foodle_title;
   global $foodle_sorting;
-  global $foodle_help_tooltips;   // 
+  global $foodle_help_tooltips;
   global $foodle_no_safety_query;
   global $foodle_scroll_up_button_visible;
 
@@ -340,6 +340,7 @@ function foodle_add_category_selection_to_democracy_poll() {
   $foodle_show_refresh_button_not_voted = __('Show refresh button <u>before</u> voting','foodle-for-democracy-poll');
   $foodle_count_marked_voters = __('Count marked voters in the answer column sum','foodle-for-democracy-poll');
   $foodle_delete_poll_IP_addresses = __('Prevent from storing voter IP addresses for this poll','foodle-for-democracy-poll');
+  $foodle_non_voters_to_admin_only = __('Display the bar graph tooltip with non-voting users to admins only','foodle-for-democracy-poll');
   $foodle_select_roles_concerned = __('Select the roles concerned for this Foodle (none selected = all roles)','foodle-for-democracy-poll');
   $foodle_democracy_email_reminders_users = __('Impact &rArr; Reminder email recipients','foodle-for-democracy-poll');
   $foodle_democracy_count_as_voters_users = __('Impact &rArr; Count as voters (bar graph / voting)','foodle-for-democracy-poll');
@@ -389,6 +390,10 @@ function foodle_add_category_selection_to_democracy_poll() {
     $democracy_delete_poll_IP_addresses_checked = ( get_option('foodle_dem_categories')['delete_poll_IP_addresses'][$poll_id] ) ? " checked='checked'" : "";
   else
     $democracy_delete_poll_IP_addresses_checked = '';
+  if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['non_voters_to_admin_only'][$poll_id]) ) )
+    $democracy_non_voters_to_admin_only_checked = ( get_option('foodle_dem_categories')['non_voters_to_admin_only'][$poll_id] ) ? " checked='checked'" : "";
+  else
+    $democracy_non_voters_to_admin_only_checked = " checked='checked'";
   if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['roles_show_democracy'][$poll_id]) ) )
     $foodle_roles_show_democracy_checked = ( get_option('foodle_dem_categories')['roles_show_democracy'][$poll_id] ) ? " checked='checked'" : "";
   else
@@ -435,6 +440,7 @@ function foodle_add_category_selection_to_democracy_poll() {
   $foodle_count_marked_voters_help = ( $foodle_help_tooltips ) ? " foodle_tooltip='".__('Decide whether or not to count marked voters<br>in the total sum of an answer column.','foodle-for-democracy-poll')."'" : "";
   $foodle_send_category_selection = ( $foodle_help_tooltips ) ? " foodle_tooltip='".__('Submit your Foodle category & parameter<br>selections with this button.','foodle-for-democracy-poll')."'" : "";
   $foodle_delete_poll_IP_adresses_help = ( $foodle_help_tooltips ) ? " foodle_tooltip='".__('When set, IP addresses will not be stored for this poll, preserving<br>full functionality even when voters have the same IP address.<br>Logging and IP storage of Democracy Poll must remain activated!','foodle-for-democracy-poll')."'" : "";
+  $foodle_non_voters_to_admin_only_help = ( $foodle_help_tooltips ) ? " foodle_tooltip='".__('When set, the bar graph tooltip showing users that<br>did not vote will only be displayed for administrators.','foodle-for-democracy-poll')."'" : "";
   $foodle_select_roles_concerned_help = ( $foodle_help_tooltips ) ? " foodle_tooltip='".__('Select the roles concerned for this Foodle.<br>The selected roles are typically used for the reminder emails and for statistics.<br>You might want to use this feature for polls, which just concern selected roles.<br>For backward compatibility, with no role selected, all roles are considered concerned.','foodle-for-democracy-poll')."'" : "";
   $foodle_log_and_ip_help = ( $foodle_help_tooltips ) ? __('<strong>This is mandatory for Foodle to work!</strong><br>In order to overcome the restrictions<br>when voting with the same IP address,<br>you can prohibit IP address storage<br>for each poll individually.','foodle-for-democracy-poll') : ""; // special format due to introduction by .attr("foodle_tooltip","...")
   $foodle_registered_only_help = ( $foodle_help_tooltips ) ? __('Whether you select this one here as a general selection,<br>do this individually in each poll admin page or alternatively<br>only provide Foodle on pages accessible<br>just for registered users:<br><strong>The Foodle shortcode only makes sense for registered<br>voters! All other features will of course work :).</strong>','foodle-for-democracy-poll') : ""; // special format due to introduction by .attr("foodle_tooltip","...")
@@ -515,6 +521,8 @@ function foodle_add_category_selection_to_democracy_poll() {
     <label".$foodle_count_marked_voters_help."><input type='checkbox' name='democracy_count_marked_voters' value='yes'".$democracy_count_marked_voters_checked."/><strong>".$foodle_count_marked_voters."</strong></label>
     <br><br>
     <label".$foodle_delete_poll_IP_adresses_help."><input type='checkbox' name='democracy_delete_poll_IP_addresses' value='yes'".$democracy_delete_poll_IP_addresses_checked."/><strong>".$foodle_delete_poll_IP_addresses."</strong></label>
+    <br><br>
+    <label".$foodle_non_voters_to_admin_only_help."><input type='checkbox' name='democracy_non_voters_to_admin_only' value='yes'".$democracy_non_voters_to_admin_only_checked."/><strong>".$foodle_non_voters_to_admin_only."</strong></label>
     <br><br>
     <table style='border:1px solid #e4e4e4;border-radius:4px;border-spacing:6px;border-collapse:separate;background-color:#f4f4f4;'><tbody>
     <tr><th colspan='2'><span".$foodle_select_roles_concerned_help."><strong>".$foodle_select_roles_concerned."</strong></span><br></th></tr><tr>
@@ -620,6 +628,7 @@ function foodle_add_category_selection_to_democracy_poll() {
               $foodle_poll_ID = $(this).html().substr(0,$(this).html().indexOf("<button"));
               if ( $foodle_ID_IP_list[$foodle_poll_ID] == 1 ) $(this).append("<br /><img align=\"right\"'.$foodle_ip_off_help.' src=\"'.plugin_dir_url(__FILE__).'img/same_wlan_ok.png'.'\">"); else $(this).append("<br /><img align=\"right\"'.$foodle_ip_on_help.' src=\"'.plugin_dir_url(__FILE__).'img/same_wlan_no.png'.'\">");
               if ( $foodle_comment_list[$foodle_poll_ID] == 1 ) $(this).append("<br /><img style=\"margin-top:3px;\" align=\"right\" foodle_com_tooltip=\"" + $foodle_poll_ID + "\" src=\"'.plugin_dir_url(__FILE__).'img/comments_yes.png'.'\">"); else $(this).append("<br /><img style=\"margin-top:3px;\" align=\"right\"'.$foodle_no_comments_received_help.' src=\"'.plugin_dir_url(__FILE__).'img/comments_no.png'.'\">");
+              $(this).append("<br /><img style=\"margin-top:3px;width:25px;\" align=\"right\" foodle_non_voters_tooltip=\"" + $foodle_poll_ID + "\" src=\"'.plugin_dir_url(__FILE__).'img/not_voted_yet.png'.'\">");
             });
           }';
 
@@ -628,9 +637,10 @@ function foodle_add_category_selection_to_democracy_poll() {
           else
             echo '$(".dem-new-poll").before("<br /><br /><img'.$foodle_ip_off_help.' src=\''.plugin_dir_url(__FILE__).'img/same_wlan_ok.png\'/>");';
           if ( $foodle_comments_exist_here )
-            echo '$(".dem-new-poll").before("<br /><img foodle_com_tooltip=\"'.$poll_id.'\" style=\"margin-top:3px;\" src=\''.plugin_dir_url(__FILE__).'img/comments_yes.png\'/><br />");';
+            echo '$(".dem-new-poll").before("<br /><img foodle_com_tooltip=\"'.$poll_id.'\" style=\"margin-top:3px;\" src=\''.plugin_dir_url(__FILE__).'img/comments_yes.png\'/>");';
           else
-            echo '$(".dem-new-poll").before("<br /><img'.$foodle_no_comments_received_help.' style=\"margin-top:3px;\" src=\''.plugin_dir_url(__FILE__).'img/comments_no.png\'/><br />");';
+            echo '$(".dem-new-poll").before("<br /><img'.$foodle_no_comments_received_help.' style=\"margin-top:3px;\" src=\''.plugin_dir_url(__FILE__).'img/comments_no.png\'/>");';
+          echo '$(".dem-new-poll").before("<br /><img foodle_non_voters_tooltip=\"'.$poll_id.'\" style=\"margin-top:3px;width:25px;\" src=\''.plugin_dir_url(__FILE__).'img/not_voted_yet.png\'/><br />");';
 
                 echo '
                 if ( foodle_href_check.indexOf("&subpage=general_settings") != -1 ) {
@@ -1131,6 +1141,17 @@ function hook_foodle_comments_tooltips_script() {
 }
 add_action( 'admin_enqueue_scripts', 'hook_foodle_comments_tooltips_script' ); // for the admin area
 add_action( 'wp_enqueue_scripts', 'hook_foodle_comments_tooltips_script' ); // for the front end as well
+
+
+
+// enqueue back end and front end non-voters tooltips js
+function hook_foodle_non_voters_tooltips_script() {
+  $js_url = plugin_dir_url(__FILE__).'js/foodle_non_voters_tooltips.js';
+  wp_register_script( 'foodle-non-voters-tooltips-script', $js_url, array('jquery'), FOODLE_VERSION, true ); // true = 'in_footer' to reach Democracy Poll from here
+  wp_enqueue_script( 'foodle-non-voters-tooltips-script' );
+}
+add_action( 'admin_enqueue_scripts', 'hook_foodle_non_voters_tooltips_script' ); // for the admin area
+add_action( 'wp_enqueue_scripts', 'hook_foodle_non_voters_tooltips_script' ); // for the front end as well
 
 
 
@@ -1653,6 +1674,10 @@ function foodle_admin_page_callback() {
             $foodle_dem_categories['delete_poll_IP_addresses'][$poll_id] = ( $_POST['democracy_delete_poll_IP_addresses'] == 'yes' );
           else
             $foodle_dem_categories['delete_poll_IP_addresses'][$poll_id] = false;
+          if ( isset($_POST['democracy_non_voters_to_admin_only']) ) // determine whether the tooltip with users that did not vote for a poll shall only be displayed for administrators
+            $foodle_dem_categories['non_voters_to_admin_only'][$poll_id] = ( $_POST['democracy_non_voters_to_admin_only'] == 'yes' );
+          else
+            $foodle_dem_categories['non_voters_to_admin_only'][$poll_id] = false;
           if ( isset($_POST['foodle_roles_show_democracy']) ) // determine whether storage of IP addresses shall be inhibited for this Democracy Poll id
             $foodle_dem_categories['roles_show_democracy'][$poll_id] = ( $_POST['foodle_roles_show_democracy'] == 'yes' );
           else

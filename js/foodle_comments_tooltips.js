@@ -55,7 +55,7 @@ function foodle_activate_comments_tooltips() {
   
   // Action for touchscreens
   $('[foodle_com_tooltip]').on({
-    touch : function() { // Touched
+    touch : function(e) { // Touched
       $('[foodle_com_tooltip]').unbind('mousedown');
       $('[foodle_com_tooltip]').unbind('hover');
       $('[foodle_com_tooltip]').unbind('mousemove');

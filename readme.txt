@@ -5,7 +5,7 @@ Tags: democracy, poll, interactive, choir, feedback
 Requires at least: 4.3
 Tested up to: 6.4
 Requires PHP: 7.4
-Stable tag: 2.5.4.2
+Stable tag: 2.5.5.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -149,9 +149,14 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 
 == Changelog ==
 
+= 2.5.5.1 =
+* (Tweak) The tooltip table with users who did not yet vote is also available in the back end poll list an in each poll edit page.
+
+= 2.5.5.0 =
+* (New) A table with a list of users who did not vote so far for a poll is being displayed interactively as a tooltip when hovering with the mouse over the related bar graph (also available on touch screens: just touch the bar graph). Can be limited to administrators for each poll individually (= default).
 
 = 2.5.4.2 =
-* (fix) Fixed a bug with hiding Democracy Poll and Democracy Poll archives for certain roles.
+* (Fix) Fixed a bug with hiding Democracy Poll and Democracy Poll archives for certain roles.
 
 = 2.5.4.1 =
 * (Tweak) Added some information to the bar graph (number of users that did vote and total number of users concerned by this poll, plus an indication in case the participation rate exceeds 100%).

@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V2.5.0.0
- * Last change in plugin version: V2.5.4.1 (Allow additional text / Improve robustness: esc_html() for strings entered by users / Added an optimization if the number of users to vote is zero or if the participation rate is above 100%)
- * Date: 22.01.2024
+ * Last change in plugin version: V2.5.5.0 (A table with a list of users that did not vote so far for a poll is being displayed interactively as a tooltip when hovering with the mouse over the related bar graph)
+ * Date: 23.01.2024
  * Tested with the latest plugin version
 */
 
@@ -18,6 +18,87 @@ function hook_foodle_bar_graph_script() {
   wp_enqueue_script( 'foodle-bar-graph-script' );
 }
 add_action( 'wp_enqueue_scripts', 'hook_foodle_bar_graph_script' ); // for the front end as well
+
+
+
+// Description: AJAX-Function, displaying the comments of a poll interactively.
+function foodle_non_voters_hook_ajax_script() {
+  $js_url = plugin_dir_url(__FILE__).'js/foodle_non_voters_ajax_file.js';
+  wp_register_script( 'foodle_non_voters_ajax_script', $js_url, array('jquery'), FOODLE_VERSION, false );
+  wp_enqueue_script( 'foodle_non_voters_ajax_script' );
+
+  wp_localize_script( 'foodle_non_voters_ajax_script', 'foodle_non_voters_ajax_var', array(
+    'ajaxurl' => admin_url( 'admin-ajax.php' ),
+    'message' => __('Waiting for the users that did not yet<br>vote regarding Democracy id ','foodle-for-democracy-poll')
+    )
+  );
+}
+add_action( 'wp_enqueue_scripts', 'foodle_non_voters_hook_ajax_script' ); // for front end...
+add_action( 'admin_enqueue_scripts', 'foodle_non_voters_hook_ajax_script' ); // ...and back end
+
+
+
+// Copy the related non-voting members to the calling tooltip
+function foodle_copy_non_voters_to_tooltip() {
+  global $foodle_undefined_error;
+
+  $out = $foodle_undefined_error;
+
+  if ( isset($_POST["foodle_id"]) ) {
+    $id  = sanitize_text_field($_POST["foodle_id"]); // The Democracy id
+    $out = foodle_get_non_voters($id);
+    
+  } else { $out = "<div style='color:red;'>".__('Error!<br />Essential parameters for AJAX execution are missing!','foodle-for-democracy-poll')."</div>"; }
+
+  echo $out;
+  die();
+}
+add_action( 'wp_ajax_nopriv_foodle_copy_non_voters_to_tooltip', 'foodle_copy_non_voters_to_tooltip' );
+add_action( 'wp_ajax_foodle_copy_non_voters_to_tooltip', 'foodle_copy_non_voters_to_tooltip' );
+
+
+
+function foodle_get_non_voters($foodle_id) {
+  global $wpdb;
+
+  // Get the poll data and the list of users that did vote
+  $sql = "SELECT * FROM $wpdb->democracy_q WHERE id={$foodle_id}";
+  $get_foodle_poll = $wpdb->get_row($sql);
+  if ( ! isset($get_foodle_poll) ) return '<span style="color:Red;">'.__('Poll id error','foodle-for-democracy-poll').'</span>'; // no such poll id or other sql error
+  $sql = "SELECT userid FROM $wpdb->democracy_log WHERE qid={$foodle_id}";
+  $get_foodle_users_voted = $wpdb->get_col($sql);
+  if ( ! isset($get_foodle_users_voted) ) return '<span style="color:Red;">'.__('Poll logs error','foodle-for-democracy-poll').'</span>'; // no such poll id or other sql error
+
+  // Get the list of users to vote and determine the list of users that did not vote, yet
+  $foodle_roles_concerned = maybe_unserialize($get_foodle_poll->roles_concerned); // in case not yet filled
+  if ( ! is_array($foodle_roles_concerned) ) $foodle_roles_concerned = array(); // if not yet filled
+  if ( $foodle_roles_concerned == array() ) $foodle_roles_concerned = array_keys(wp_roles()->get_names());
+  if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['roles_show_admin'][$foodle_id]) ) )
+    $foodle_remove_admin = ( ! ( get_option('foodle_dem_categories')['roles_show_admin'][$foodle_id] ) );
+  else
+    $foodle_remove_admin = false;
+  $number_of_users_to_vote = 0;
+  $list_of_users_to_vote = array();
+  foreach( $foodle_roles_concerned as $foodle_role_concerned ) {
+    if ( ( $foodle_remove_admin ) && ( $foodle_role_concerned == 'administrator' ) ) continue;
+    $args = array( 'role' => $foodle_role_concerned );
+    $list_of_role_users_to_vote = get_users( $args );
+    $number_of_users_to_vote += count($list_of_role_users_to_vote);
+    foreach ( $list_of_role_users_to_vote as $role_user_to_vote ) {
+      if ( in_array( $role_user_to_vote->ID, $get_foodle_users_voted ) ) continue;
+      $list_of_users_to_vote[] = $role_user_to_vote->display_name;
+    }
+  }
+
+  $list_of_users_to_vote_table = '<figure class="foodle-non-voters-table-figure"><table class="foodle-non-voters-table">';
+  $list_of_users_to_vote_table .= '<thead><tr class="foodle-non-voters-table-headline"><th style="white-space:nowrap;color:DarkRed;font-weight:normal;"><strong>'.__('Poll participants who<br>did not vote, yet','foodle-for-democracy-poll').'</strong><br>('.count($list_of_users_to_vote).'/'.$number_of_users_to_vote.')</th></tr></thead><tbody>';
+  foreach ( $list_of_users_to_vote as $user_to_vote ) {
+    $list_of_users_to_vote_table .= '<tr><td style="white-space:nowrap;color:DarkRed;">'.$user_to_vote.'</td></tr>';
+  }
+  $list_of_users_to_vote_table .= '</tbody></table></figure>';
+
+  return $list_of_users_to_vote_table;
+}
 
 
 
@@ -45,10 +126,10 @@ add_shortcode('foodle-poll-bar-graph',function($attr, $content){
   $foodle_roles_concerned = maybe_unserialize($get_foodle_poll->roles_concerned); // in case not yet filled
   if ( ! is_array($foodle_roles_concerned) ) $foodle_roles_concerned = array(); // if not yet filled
   if ( $foodle_roles_concerned == array() ) $foodle_roles_concerned = array_keys(wp_roles()->get_names());
-  if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['roles_show_admin'][$poll_id]) ) && ( get_option('foodle_dem_categories')['roles_show_admin'][$poll_id] ) )
-    $foodle_remove_admin = false;
+  if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['roles_show_admin'][$poll_id]) ) )
+    $foodle_remove_admin = ( ! ( get_option('foodle_dem_categories')['roles_show_admin'][$poll_id] ) );
   else
-    $foodle_remove_admin = true;
+    $foodle_remove_admin = false;
   $number_of_users_to_vote = 0;
   foreach( $foodle_roles_concerned as $foodle_role_concerned ) {
     if ( ( $foodle_remove_admin ) && ( $foodle_role_concerned == "administrator" ) ) continue;
@@ -68,13 +149,18 @@ add_shortcode('foodle-poll-bar-graph',function($attr, $content){
   if ( ! ( ( $foodle_roles_concerned == array() ) || ( ! $roles_show_bar_graph ) || ( ( $roles_show_bar_graph ) && ( count(array_intersect((array)wp_get_current_user()->roles, $foodle_roles_concerned)) > 0 ) ) ) )
     return; // hide bar graph
 
+  // decide which tooltip is to be displayed, depending on the Foodle poll setttings; default: for admins only.
   $help_bar_graph = ( $foodle_frontend_tooltips ) ? " foodle_tooltip='".__('This bar graph provides data and a graphical<br>impression of the participation rate for this poll.','foodle-for-democracy-poll')."'" : "";
+  $show_non_voters = ' foodle_non_voters_tooltip="'.$poll_id.'"';
+  $help_bar_graph_or_show_non_voters = ( current_user_can('manage_options') ) ? $show_non_voters : $help_bar_graph;
+  if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['non_voters_to_admin_only'][$poll_id]) ) && ( ! ( get_option('foodle_dem_categories')['non_voters_to_admin_only'][$poll_id] ) ) )
+    $help_bar_graph_or_show_non_voters = $show_non_voters;
 
   $output = '
-    <div'.$help_bar_graph.' class="foodle-graph-wrapper foodle-graph-wrapper-'.$poll_id.'" id="foodle_graph_wrapper_'.$poll_id.'">
+    <div class="foodle-graph-wrapper foodle-graph-wrapper-'.$poll_id.'" id="foodle_graph_wrapper_'.$poll_id.'">
       <div class="foodle-graph-title" id="foodle_graph_title_'.$poll_id.'">'.$poll_title.'</div>
       <div class="foodle-graph-box">
-        <div class="foodle-graph">
+        <div'.$help_bar_graph_or_show_non_voters.' class="foodle-graph">
           <span class="foodle-fill foodle-fill-'.$poll_id.'" id="foodle_fill_'.$poll_id.'" style="width:0%;"></span>
           <div class="foodle-votes-txt">
             <span class="foodle-votes-txt-votes">'. __('Rate of participation','foodle-for-democracy-poll') .': </span>
