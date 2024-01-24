@@ -16,13 +16,13 @@
  *
  * Licence: GPLv2 or later
  *
- * Version: 2.5.5.1
- * Date: 23.01.2024
+ * Version: 2.5.6.0
+ * Date: 24.01.2024
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
 
-const FOODLE_VERSION = '2.5.5.1';
+const FOODLE_VERSION = '2.5.6.0';
 global $foodle_title;                    // just the administrator's choice
 global $foodle_admin_menu_color;         // color value
 global $foodle_help_tooltips;            // boolean
@@ -322,6 +322,22 @@ add_action('wp_footer', 'modify_admin_submenu_colors',2147483647); // Let it wor
 
 
 
+function foodle_get_poll_vote_participation_icon($poll_id) {
+  // determine the participation rate for the poll in order to select the correct icon color
+  $foodle_participation_data = foodle_get_the_poll_participation_data($poll_id); // returns false or an array of data
+  if ( ( $foodle_participation_data === false ) || ( $foodle_participation_data['rate'] > 100 ) ) { // no such poll id or something's wrong
+    $foodle_participation_rate = 101; // indicate an error
+    $foodle_participation_image_initial = 'img/votes_error.png';
+  } else {
+    $foodle_participation_rate = $foodle_participation_data['rate'];
+    $foodle_participation_image_initial = ( $foodle_participation_data['users_to_vote'] == 0 ) ? 'img/nobody_to_vote.png' : 'img/not_voted_yet.png';
+  }
+  $foodle_participation_image = ( $foodle_participation_rate == 100 ) ? 'img/votes_complete.png' : $foodle_participation_image_initial;
+  return $foodle_participation_image;
+} // this function is initially just called from foodle_add_category_selection_to_democracy_poll() for the Democracy Poll backend poll list and edit pages!
+
+
+
 function foodle_add_category_selection_to_democracy_poll() {
   global $wpdb;
   global $wp_roles;
@@ -606,7 +622,8 @@ function foodle_add_category_selection_to_democracy_poll() {
           $("input[name*=\'dmc_forusers\'").parent().attr("foodle_tooltip","'.$foodle_registered_only_alt_help.'");
           if ( foodle_href_check.indexOf("&subpage=") == -1 ) {
             $foodle_ID_IP_list = [];
-            $foodle_comment_list = [];';
+            $foodle_comment_list = [];
+            $foodle_icon_list = [];';
         if ( ! $foodle_no_safety_query ) echo '$(".button-primary").attr("onclick","return confirm(\"'.__('Are you sure to save the Democracy poll?','foodle-for-democracy-poll').'\");")';
         if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['delete_poll_IP_addresses']) ) ) {
           foreach(get_option('foodle_dem_categories')['delete_poll_IP_addresses'] as $foodle_poll_ID=>$foodle_poll_IP) {
@@ -620,7 +637,9 @@ function foodle_add_category_selection_to_democracy_poll() {
             $foodle_poll_comments = maybe_unserialize($get_foodle_poll->poll_comments); // if not yet filled
             if ( $foodle_poll_comments == "") $foodle_comments_exist = 0; else $foodle_comments_exist = 1;
             echo '
-            $foodle_comment_list["'.$foodle_poll_ID.'"] = '.$foodle_comments_exist.';';
+              $foodle_comment_list["'.$foodle_poll_ID.'"] = '.$foodle_comments_exist.';
+              $foodle_icon_list["'.$foodle_poll_ID.'"] = "'.foodle_get_poll_vote_participation_icon($foodle_poll_ID).'";
+            ';
           }
         }
         echo '
@@ -628,10 +647,13 @@ function foodle_add_category_selection_to_democracy_poll() {
               $foodle_poll_ID = $(this).html().substr(0,$(this).html().indexOf("<button"));
               if ( $foodle_ID_IP_list[$foodle_poll_ID] == 1 ) $(this).append("<br /><img align=\"right\"'.$foodle_ip_off_help.' src=\"'.plugin_dir_url(__FILE__).'img/same_wlan_ok.png'.'\">"); else $(this).append("<br /><img align=\"right\"'.$foodle_ip_on_help.' src=\"'.plugin_dir_url(__FILE__).'img/same_wlan_no.png'.'\">");
               if ( $foodle_comment_list[$foodle_poll_ID] == 1 ) $(this).append("<br /><img style=\"margin-top:3px;\" align=\"right\" foodle_com_tooltip=\"" + $foodle_poll_ID + "\" src=\"'.plugin_dir_url(__FILE__).'img/comments_yes.png'.'\">"); else $(this).append("<br /><img style=\"margin-top:3px;\" align=\"right\"'.$foodle_no_comments_received_help.' src=\"'.plugin_dir_url(__FILE__).'img/comments_no.png'.'\">");
-              $(this).append("<br /><img style=\"margin-top:3px;width:25px;\" align=\"right\" foodle_non_voters_tooltip=\"" + $foodle_poll_ID + "\" src=\"'.plugin_dir_url(__FILE__).'img/not_voted_yet.png'.'\">");
+              $(this).append("<br /><img style=\"margin-top:3px;width:25px;\" align=\"right\" foodle_non_voters_tooltip=\"" + $foodle_poll_ID + "\" src=\"'.plugin_dir_url(__FILE__).'" + $foodle_icon_list[$foodle_poll_ID] + "\">");
             });
           }';
 
+          // determine the correct poll participation icon
+          $foodle_participation_image = foodle_get_poll_vote_participation_icon($poll_id);
+  
           if ( $democracy_delete_poll_IP_addresses_checked == '' )
             echo '$(".dem-new-poll").before("<br /><br /><img'.$foodle_ip_on_help.' src=\''.plugin_dir_url(__FILE__).'img/same_wlan_no.png\'/>");';
           else
@@ -640,7 +662,7 @@ function foodle_add_category_selection_to_democracy_poll() {
             echo '$(".dem-new-poll").before("<br /><img foodle_com_tooltip=\"'.$poll_id.'\" style=\"margin-top:3px;\" src=\''.plugin_dir_url(__FILE__).'img/comments_yes.png\'/>");';
           else
             echo '$(".dem-new-poll").before("<br /><img'.$foodle_no_comments_received_help.' style=\"margin-top:3px;\" src=\''.plugin_dir_url(__FILE__).'img/comments_no.png\'/>");';
-          echo '$(".dem-new-poll").before("<br /><img foodle_non_voters_tooltip=\"'.$poll_id.'\" style=\"margin-top:3px;width:25px;\" src=\''.plugin_dir_url(__FILE__).'img/not_voted_yet.png\'/><br />");';
+          echo '$(".dem-new-poll").before("<br /><img foodle_non_voters_tooltip=\"'.$poll_id.'\" style=\"margin-top:3px;width:25px;\" src=\''.plugin_dir_url(__FILE__).$foodle_participation_image.'\'/><br />");';
 
                 echo '
                 if ( foodle_href_check.indexOf("&subpage=general_settings") != -1 ) {
@@ -821,25 +843,19 @@ function foodle_democracy_update( $html, $foodle_this ) {
     }
   }
 
-  // determine the vote rate for the poll and update the related bar graph(s)
-  $foodle_roles_concerned = maybe_unserialize($foodle_this->roles_concerned); // in case not yet filled
-  if ( ! is_array($foodle_roles_concerned) ) $foodle_roles_concerned = array(); // if not yet filled
-  if ( $foodle_roles_concerned == array() ) $foodle_roles_concerned = array_keys(wp_roles()->get_names());
-  if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['roles_show_admin'][$foodle_id]) ) )
-    $foodle_remove_admin = ( ! get_option('foodle_dem_categories')['roles_show_admin'][$foodle_id] );
-  else
-    $foodle_remove_admin = false;
-  $number_of_users_to_vote = 0;
-  foreach( $foodle_roles_concerned as $foodle_role_concerned ) {
-    if ( ( $foodle_remove_admin ) && ( $foodle_role_concerned == "administrator" ) ) continue;
-    $args = array( 'role' => $foodle_role_concerned );
-    $number_of_users_to_vote += count(get_users( $args ));
+  // determine the participation rate for the poll and update the related bar graph(s)
+  $foodle_participation_data = foodle_get_the_poll_participation_data($foodle_id); // returns false or an array of data
+  if ( $foodle_participation_data === false ) { // no such poll id or something's wrong
+    $foodle_participation_rate = 101; // indicate an error
+    $number_of_users_to_vote = 0;
+    $number_of_users_voted = 0;
+    $foodle_roles_concerned = array();
+  } else {
+    $foodle_participation_rate = $foodle_participation_data['rate'];
+    $number_of_users_to_vote = $foodle_participation_data['users_to_vote'];
+    $number_of_users_voted = $foodle_participation_data['users_voted'];
+    $foodle_roles_concerned = $foodle_participation_data['roles_concerned'];
   }
-  $sql = "SELECT * FROM $wpdb->democracy_q WHERE id={$foodle_id}";
-  $get_foodle_poll = $wpdb->get_row($sql); //renew the number of users_voted
-  $poll_users_voted = $get_foodle_poll->users_voted; //renew the number of users_voted
-  if ( $number_of_users_to_vote == 0 ) $number_of_users_to_vote = 0.001;
-  $foodle_vote_rate = round($poll_users_voted / $number_of_users_to_vote * 100,0); // >100 indicates to the JS function: something's wrong with the votes and the users concernd
 
   // prohibit administrators and others to vote if they are not part of the pool of voters
   $current_user_is_allowed_to_vote = ( count(array_intersect((array)wp_get_current_user()->roles, $foodle_roles_concerned)) > 0 );
@@ -852,7 +868,7 @@ function foodle_democracy_update( $html, $foodle_this ) {
 
   // animate the existing related bar graphs and delay this a little bit in order to be robust
   $foodle_animate = '
-    setTimeout(function(){ $(".foodle-fill-'.$foodle_id.'").foodle_adjust_bar_graph('.$foodle_vote_rate.',"('.$poll_users_voted.'/'.(int)$number_of_users_to_vote.')"); }, 50);
+    setTimeout(function(){ $(".foodle-fill-'.$foodle_id.'").foodle_adjust_bar_graph('.$foodle_participation_rate.',"('.$number_of_users_voted.'/'.$number_of_users_to_vote.')",'.$number_of_users_to_vote.'); }, 50);
   ';
 
   // enable to have check and radio buttons in parallel
@@ -4104,6 +4120,8 @@ function foodle_tips() {
   <p class="foodle-headline" name="latest_important_updates"><?php echo __('Latest important updates','foodle-for-democracy-poll') ?></p>
   <p class="foodle-text"><?php echo __('
     <ul class="foodle-ul">
+      <li><strong>New from version 2.5.6.0: Added a dynamic icon in the Democracy poll list and edit pages to visualize the following: a) everyone voted already, b) not everyone voted so far, c) the numer of users to vote is zero or d) the participation rate exceeds 100%.</strong></li>
+      <li><strong>New from version 2.5.5.0: A table with a list of users who did not vote so far for a poll is being displayed interactively as a tooltip when hovering with the mouse over the related bar graph (also available on touch screens: just touch the bar graph). Can be limited to administrators for each poll individually (= default). This is also available in the back end poll list an in each poll edit page (icon).</strong></li>
       <li><strong>New from version 2.5.4.0: Only voters assigned for a poll are able to vote. For each poll, entering new comments can be controlled by roles and administrators\' vote option is controllable as well (since 2.5.3.0).</strong></li>
       <li><strong>New from version 2.5.1.0: A comments table preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon, which indicates that comments are available for a poll, <span style="color:#2271b1;">or when touching the green icon on touch screens (since 2.5.2.0)</span>.</strong></li>
       <li><strong>New from version 2.5.0.0: A new shortcode to display the participation rate of individual polls by means of a bar graph.</strong></li>
