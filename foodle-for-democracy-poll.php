@@ -16,13 +16,13 @@
  *
  * Licence: GPLv2 or later
  *
- * Version: 2.5.6.0
- * Date: 24.01.2024
+ * Version: 2.5.7.1
+ * Date: 25.01.2024
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
 
-const FOODLE_VERSION = '2.5.6.0';
+const FOODLE_VERSION = '2.5.7.1';
 global $foodle_title;                    // just the administrator's choice
 global $foodle_admin_menu_color;         // color value
 global $foodle_help_tooltips;            // boolean
@@ -368,9 +368,9 @@ function foodle_add_category_selection_to_democracy_poll() {
   $foodle_select_roles_bar_graph = __('Impact &rArr; Bar graph visibility','foodle-for-democracy-poll');
 
   // Check, whether this is invoked from saving the foodle poll settings and react accordingly
-  $poll_id = "undefined";
+  $poll_id = -1;
   if ( isset($_GET["edit_poll"]) ) $poll_id = $_GET["edit_poll"];
-  if ( ( isset($_GET["foodle_dem_edit"]) ) && ( $poll_id != "undefined" )  && ( ! isset($_POST["dmc_qid"]) ) ) {
+  if ( ( isset($_GET["foodle_dem_edit"]) ) && ( $poll_id != -1 )  && ( ! isset($_POST["dmc_qid"]) ) ) {
     if ( $_GET["foodle_dem_edit"] == "foodle_changed")
       foodle_pwx_admin_notice__success('<p>'.__('The Foodle categories settings were properly stored for poll id','foodle-for-democracy-poll').' '.$poll_id.'.</p>');
     else
@@ -636,9 +636,10 @@ function foodle_add_category_selection_to_democracy_poll() {
             $get_foodle_poll = $wpdb->get_row($sql);
             $foodle_poll_comments = maybe_unserialize($get_foodle_poll->poll_comments); // if not yet filled
             if ( $foodle_poll_comments == "") $foodle_comments_exist = 0; else $foodle_comments_exist = 1;
+            $foodle_poll_vote_participation_icon = ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['non_voters_to_admin_only'][$foodle_poll_ID]) ) ) ? foodle_get_poll_vote_participation_icon($foodle_poll_ID) : 'img/foodle_parameters_not_fully_saved.png' ; // ALWAYS PUT HERE THE FOODLE POLL PARAMETER OF get_option('foodle_dem_categories') THAT WAS INTRODUCED LAST !!!
             echo '
               $foodle_comment_list["'.$foodle_poll_ID.'"] = '.$foodle_comments_exist.';
-              $foodle_icon_list["'.$foodle_poll_ID.'"] = "'.foodle_get_poll_vote_participation_icon($foodle_poll_ID).'";
+              $foodle_icon_list["'.$foodle_poll_ID.'"] = "'.$foodle_poll_vote_participation_icon.'";
             ';
           }
         }
@@ -647,12 +648,13 @@ function foodle_add_category_selection_to_democracy_poll() {
               $foodle_poll_ID = $(this).html().substr(0,$(this).html().indexOf("<button"));
               if ( $foodle_ID_IP_list[$foodle_poll_ID] == 1 ) $(this).append("<br /><img align=\"right\"'.$foodle_ip_off_help.' src=\"'.plugin_dir_url(__FILE__).'img/same_wlan_ok.png'.'\">"); else $(this).append("<br /><img align=\"right\"'.$foodle_ip_on_help.' src=\"'.plugin_dir_url(__FILE__).'img/same_wlan_no.png'.'\">");
               if ( $foodle_comment_list[$foodle_poll_ID] == 1 ) $(this).append("<br /><img style=\"margin-top:3px;\" align=\"right\" foodle_com_tooltip=\"" + $foodle_poll_ID + "\" src=\"'.plugin_dir_url(__FILE__).'img/comments_yes.png'.'\">"); else $(this).append("<br /><img style=\"margin-top:3px;\" align=\"right\"'.$foodle_no_comments_received_help.' src=\"'.plugin_dir_url(__FILE__).'img/comments_no.png'.'\">");
-              $(this).append("<br /><img style=\"margin-top:3px;width:25px;\" align=\"right\" foodle_non_voters_tooltip=\"" + $foodle_poll_ID + "\" src=\"'.plugin_dir_url(__FILE__).'" + $foodle_icon_list[$foodle_poll_ID] + "\">");
+              if ( $foodle_icon_list[$foodle_poll_ID] !== undefined ) $(this).append("<br /><img style=\"margin-top:3px;width:25px;\" align=\"right\" foodle_non_voters_tooltip=\"" + $foodle_poll_ID + "\" src=\"'.plugin_dir_url(__FILE__).'" + $foodle_icon_list[$foodle_poll_ID] + "\">");
+                else $(this).append("<br /><img style=\"margin-top:3px;width:25px;\" align=\"right\" foodle_non_voters_tooltip=\"" + $foodle_poll_ID + "\" src=\"'.plugin_dir_url(__FILE__).'img/foodle_parameters_not_fully_saved.png\">");
             });
           }';
 
           // determine the correct poll participation icon
-          $foodle_participation_image = foodle_get_poll_vote_participation_icon($poll_id);
+          $foodle_poll_vote_participation_icon = ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['non_voters_to_admin_only'][$poll_id]) ) ) ? foodle_get_poll_vote_participation_icon($poll_id) : 'img/foodle_parameters_not_fully_saved.png' ; // ALWAYS PUT HERE THE FOODLE POLL PARAMETER OF get_option('foodle_dem_categories') THAT WAS INTRODUCED LAST !!!
   
           if ( $democracy_delete_poll_IP_addresses_checked == '' )
             echo '$(".dem-new-poll").before("<br /><br /><img'.$foodle_ip_on_help.' src=\''.plugin_dir_url(__FILE__).'img/same_wlan_no.png\'/>");';
@@ -662,7 +664,7 @@ function foodle_add_category_selection_to_democracy_poll() {
             echo '$(".dem-new-poll").before("<br /><img foodle_com_tooltip=\"'.$poll_id.'\" style=\"margin-top:3px;\" src=\''.plugin_dir_url(__FILE__).'img/comments_yes.png\'/>");';
           else
             echo '$(".dem-new-poll").before("<br /><img'.$foodle_no_comments_received_help.' style=\"margin-top:3px;\" src=\''.plugin_dir_url(__FILE__).'img/comments_no.png\'/>");';
-          echo '$(".dem-new-poll").before("<br /><img foodle_non_voters_tooltip=\"'.$poll_id.'\" style=\"margin-top:3px;width:25px;\" src=\''.plugin_dir_url(__FILE__).$foodle_participation_image.'\'/><br />");';
+          echo '$(".dem-new-poll").before("<br /><img foodle_non_voters_tooltip=\"'.$poll_id.'\" style=\"margin-top:3px;width:25px;\" src=\''.plugin_dir_url(__FILE__).$foodle_poll_vote_participation_icon.'\'/><br />");';
 
                 echo '
                 if ( foodle_href_check.indexOf("&subpage=general_settings") != -1 ) {
@@ -4118,19 +4120,35 @@ function foodle_tips() {
 
   <p>&nbsp;</p>
   <p class="foodle-headline" name="latest_important_updates"><?php echo __('Latest important updates','foodle-for-democracy-poll') ?></p>
-  <p class="foodle-text"><?php echo __('
+  <p class="foodle-text"><?php
+  $span_open = '<span style="white-space:nowrap;">';
+  $span_close = '</span>';
+  $image_a1 = '<img style="margin-top:3px;width:25px;" src="'.plugin_dir_url(__FILE__).'img/votes_complete.png">';
+  $image_b1 = '<img style="margin-top:3px;width:25px;" src="'.plugin_dir_url(__FILE__).'img/not_voted_yet.png">';
+  $image_c1 = '<img style="margin-top:3px;width:25px;" src="'.plugin_dir_url(__FILE__).'img/nobody_to_vote.png">';
+  $image_d1 = '<img style="margin-top:3px;width:25px;" src="'.plugin_dir_url(__FILE__).'img/votes_error.png">';
+  $image_e1 = '<img style="margin-top:3px;width:25px;" src="'.plugin_dir_url(__FILE__).'img/foodle_parameters_not_fully_saved.png">';
+  $image_f1 = '<img style="margin-top:3px;width:25px;" src="'.plugin_dir_url(__FILE__).'img/comments_yes.png">';
+  $image_a2 = '<img style="width:25px;" src="'.plugin_dir_url(__FILE__).'img/votes_complete.png">';
+  $image_b2 = '<img style="width:25px;" src="'.plugin_dir_url(__FILE__).'img/not_voted_yet.png">';
+  $image_c2 = '<img style="width:25px;" src="'.plugin_dir_url(__FILE__).'img/nobody_to_vote.png">';
+  $image_d2 = '<img style="width:25px;" src="'.plugin_dir_url(__FILE__).'img/votes_error.png">';
+  $image_e2 = '<img style="width:25px;" src="'.plugin_dir_url(__FILE__).'img/foodle_parameters_not_fully_saved.png">';
+  $image_f2 = '<img style="width:25px;" src="'.plugin_dir_url(__FILE__).'img/comments_yes.png">';
+
+  echo sprintf(__('
     <ul class="foodle-ul">
-      <li><strong>New from version 2.5.6.0: Added a dynamic icon in the Democracy poll list and edit pages to visualize the following: a) everyone voted already, b) not everyone voted so far, c) the numer of users to vote is zero or d) the participation rate exceeds 100%.</strong></li>
-      <li><strong>New from version 2.5.5.0: A table with a list of users who did not vote so far for a poll is being displayed interactively as a tooltip when hovering with the mouse over the related bar graph (also available on touch screens: just touch the bar graph). Can be limited to administrators for each poll individually (= default). This is also available in the back end poll list an in each poll edit page (icon).</strong></li>
+      <li><strong>New from version 2.5.7.0: Added a dynamic icon (2.5.6.0) in the Democracy poll list and edit pages to visualize the following: %sa) %s everyone%s voted already, %sb) %s not%s everyone voted so far, %sc) %s the%s number of users to vote is zero or %sd) %s the%s participation rate exceeds 100%%. In version 2.5.7.0, the following visualization was added: %se) %s NOT%s all (maybe the brandnew) Foodle poll parameters have been saved so far, so they are still in their programmed default state.</strong></li>
+      <li><strong>New from version 2.5.5.0: A table with a list of users who did not vote so far for a poll is being displayed interactively as a tooltip when hovering with the mouse over the related bar graph (also available on touch screens: just touch the bar graph). Can be limited to administrators (= default) for each poll individually. This is also available in the back end Democracy poll list an in each poll edit page %s(icon %s).%s</strong></li>
       <li><strong>New from version 2.5.4.0: Only voters assigned for a poll are able to vote. For each poll, entering new comments can be controlled by roles and administrators\' vote option is controllable as well (since 2.5.3.0).</strong></li>
-      <li><strong>New from version 2.5.1.0: A comments table preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon, which indicates that comments are available for a poll, <span style="color:#2271b1;">or when touching the green icon on touch screens (since 2.5.2.0)</span>.</strong></li>
+      <li><strong>New from version 2.5.1.0: A comments table preview is being displayed interactively in the back end Democracy poll list an in each poll edit page as a tooltip when hovering with the mouse over the related %sgreen icon %s, which%s indicates that comments are available for a poll, <span style="color:#2271b1;">or when touching the green icon on touch screens (since 2.5.2.0)</span>.</strong></li>
       <li><strong>New from version 2.5.0.0: A new shortcode to display the participation rate of individual polls by means of a bar graph.</strong></li>
       <li><strong>New from version 2.4.0.0: Visibility Management: In each Democracy Poll edit page, the poll-related visibility of Democracy Poll, Foodle and the poll\'s comments can be tailored in detail depending on the users\' roles.</strong></li>
       <li><strong>New from version 2.3.0.0: A new shortcode was introduced for logged-in users to collect and display user comments related to individual polls. And from version 2.3.7.0 onward, a user template for automated use in the Democracy Poll textarea is available.</strong></li>
       <li><strong>New from version 2.2.0.0: Selection of roles is now possible for polls in order to easier control reminder emails and statistics.</strong></li>
       <li><strong>New from version 2.1.0.0: A new back end tab was introduced to display the use of the Democracy shortcode and the Foodle main shortcode.</strong></li>
       <li><strong>New from version 2.0.0.0: Major release with a number of improvements and enhancements.</strong></li>
-    </ul>','foodle-for-democracy-poll')
+    </ul>','foodle-for-democracy-poll'), $span_open, $image_a1, $span_close, $span_open, $image_b1, $span_close, $span_open, $image_c1, $span_close, $span_open, $image_d1, $span_close, $span_open, $image_e1, $span_close, $span_open, $image_b1, $span_close, $span_open, $image_f1, $span_close)
     ?>
   </p>
 
@@ -4152,13 +4170,13 @@ function foodle_tips() {
 
   <p>&nbsp;</p>
   <p class="foodle-text"name="the_list_of_foodle_features">
-    <?php echo __('<strong>The list of Foodle features comprises:</strong>
+    <?php echo sprintf(__('<strong>The list of Foodle features comprises:</strong>
       <ul class="foodle-ul">
         <li>The interactive poll results table (shortcode [foodle-democracy-poll-list-log])</li>
         <li>This shortcode only makes sense and therefore only works for registered users (else: no display) and registered voters (else: message)</li>
         <li>All other functions work regardless this necessary restriction</li>
         <li>A shortcode for logged-in users ([foodle-comments]) to collect and display user comments related to individuall polls</li>
-        <li>A shortcode for logged-in users ([foodle-poll-bar-graph]) to display the participation rate of individual polls by means of a bar graph</li>
+        <li>A shortcode for logged-in users ([foodle-poll-bar-graph]) to display the participation rate of individual polls by means of a bar graph (hint: when hovering over the bar graph or touching it on touch screens, a tooltip with a comments table preview is being displayed - the same is true in the back end Democracy poll list and each poll edit page %sby use of an icon %s)%s</li>
         <li>Several Democracy Poll shortcodes on one page/post (like before)</li>
         <li>Full shortcode flexibility: Several Foodle shortcodes - even for the same Democracy Poll id with differing parameters - on one page/post</li>
         <li>Email reminders for users who are late to vote</li>
@@ -4190,13 +4208,13 @@ function foodle_tips() {
         <li>Tracking of Foodle shortcode use in pages/posts</li>
         <li>A user template for automated use in the textarea of Democracy Poll is available</li>
         <li>Download of Foodle tables to Excel format (Beta)</li>
-      </ul>','foodle-for-democracy-poll')
+      </ul>','foodle-for-democracy-poll'),$span_open, $image_f2, $span_close)
     ?>
   </p>
 
   <p>&nbsp;</p>
   <p class="foodle-text" name="additions_to_democracy_poll">
-    <?php echo __('<strong>In addition to that, functionality is added to Democracy Poll:</strong>
+    <?php echo sprintf(__('<strong>In addition to that, functionality is added to Democracy Poll:</strong>
       <ul class="foodle-ul">
         <li>In multiple answers polls, you can combine checkboxes and radio buttons</li>
         <li>In each poll edit page, you may select from the available categories (user metafields) for display</li>
@@ -4207,14 +4225,16 @@ function foodle_tips() {
         <li>In each poll edit page, you may decide whether to prevent from storing the voters\' IP adresses for this poll in order to preserve full functionality even when voters share the same IP address.<br><strong>Reminder:</strong> Democracy Poll\'s logging and IP storing option must remain activated in order for Foodle to work!</li>
         <li>In each poll edit page, you may decide for which roles the related poll is intented. Will determine the display of shortcodes \'foodle-democracy-poll-list-log\' and \'foodle-comments\' as well as determine the user base for email reminders (besides the settings in tab \'Special Roles & Users\') and statistics</li>
         <li>In each poll edit page, you can control the Democracy Poll textarea and the use of its user template by a few buttons</li>
-        <li>In each poll edit page, the visibility of Democracy Poll, Foodle and the poll\'s comments can be tailored in detail depending on the users\' roles</li>
+        <li>In each poll edit page, the visibility of Democracy Poll, Foodle, the poll\'s comments and the bargraph can be tailored in detail depending on the users\' roles</li>
+        <li>In each poll edit page, you can determine whether the administrator role is allowed to vote anyway, regardless the Foodle visibility settings</li>
+        <li>In each poll edit page and in the poll list, a dynamic icon will visualize the following: %sa) %s everyone%s voted already, %sb) %s not%s everyone voted so far, %sc) %s the%s number of users to vote is zero, %sd) %s the%s participation rate exceeds 100%% or %se) %s NOT%s all (maybe the brandnew) Foodle poll parameters have been saved so far, so they are still in their programmed default state</li>
         <li>In the graphical poll results, a text will indicate the voter\'s choice(s)</li>
         <li>You can choose to avoid the vote expiry on polls lasting longer than 12 months</li>
         <li>The use of shortcodes is now possible inside the Democracy Poll\'s own text field located underneath the very poll</li>
         <li>A shortcode to disable the display of certain Foodle IDs in an archive listing (i.e. by enclosing the related Democracy Poll archive shortcode)</li>
         <li>A number of Democracy CSS classes to have the design control</li>
         <li>Corrected tracking of Democracy shortcode use in pages/posts</li>
-      </ul>','foodle-for-democracy-poll')
+      </ul>','foodle-for-democracy-poll'), $span_open, $image_a2, $span_close, $span_open, $image_b2, $span_close, $span_open, $image_c2, $span_close, $span_open, $image_d2, $span_close, $span_open, $image_e2, $span_close);
     ?>
   </p>
   <p class="foodle-text"><?php echo __('You will probably - at least in the beginning - want to switch-on the \'Help-Tooltips\' (Foodle Settings)<br>to see explanations for every function throughout these tabs.<br>And don\'t hesitate to <a href="mailto:plugins@finkenberger.net?subject=Foodle%20Feature-Proposal">propose additional valuable features</a> you might still be missing - for me to review.','foodle-for-democracy-poll') ?></p>

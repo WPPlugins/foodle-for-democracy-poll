@@ -5,7 +5,7 @@ Tags: democracy, poll, interactive, choir, feedback
 Requires at least: 4.3
 Tested up to: 6.4
 Requires PHP: 7.4
-Stable tag: 2.5.6.0
+Stable tag: 2.5.7.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,8 @@ Inspired by and enhancing: Tkama's Democracy Poll plugin.
 <strong>Latest important updates:</strong>
 
 <ul style="list-style-type:disc;">
+  <li><strong>New from version 2.5.7.0: Added a dynamic icon (2.5.6.0) in the Democracy poll list and edit pages to visualize the following: a) everyone voted already, b) not everyone voted so far, c) the numer of users to vote is zero or d) the participation rate exceeds 100%. In version 2.5.7.0, the following visualization was added: e) NOT all (maybe the brandnew) Foodle poll parameters have been saved so far, so they are still in their programmed default state.</strong></li>
+  <li><strong>New from version 2.5.5.0: A table with a list of users who did not vote so far for a poll is being displayed interactively as a tooltip when hovering with the mouse over the related bar graph (also available on touch screens: just touch the bar graph). Can be limited to administrators for each poll individually (= default). This is also available in the back end poll list an in each poll edit page (icon).</strong></li>
   <li><strong>New from version 2.5.4.0: Only voters asigned for a poll are able to vote. For each poll, entering new comments can be controlled by roles and administrators' vote option is controllable as well (since 2.5.3.0).</strong></li>
   <li><strong>New from version 2.5.1.0: A comments table preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon, which indicates that comments are available for a poll, <span style="color:#2271b1;">or when touching the green icon on touch screens (since 2.5.2.0)</span>.</strong></li>
   <li><strong>New from version 2.5.1.0: A comment's preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon <span style="color:#2271b1;">(or when touching it on touch screens)</span>, which indicates that comments are available for a poll.</strong></li>
@@ -60,7 +62,7 @@ Together with the WordPress comments function in pages or posts, this can be con
   <li>This shortcode only makes sense and therefore only works for registered users (else: no display) and registered voters (else: message)</li>
   <li>All other functions work regardless this necessary restriction</li>
   <li>A shortcode for logged-in users ([foodle-comments]) to collect and display user comments related to individuall polls</li>
-  <li>A shortcode for logged-in users ([foodle-poll-bar-graph]) to display the participation rate of individual polls by means of a bar graph</li>
+  <li>A shortcode for logged-in users ([foodle-poll-bar-graph]) to display the participation rate of individual polls by means of a bar graph (hint: when hovering over the bar graph or touching it on touch screens, a tooltip with a comments table preview is being displayed - the same is true in the back end Democracy poll list and each poll edit page by use of an icon)</li>
   <li>Several Democracy Poll shortcodes on one page/post (like before)</li>
   <li>Full shortcode flexibility: Several Foodle shortcodes - even for the same Democracy Poll id with differing parameters - on one page/post</li>
   <li>Email reminders for users who are late to vote</li>
@@ -105,7 +107,9 @@ Together with the WordPress comments function in pages or posts, this can be con
   <li>In each poll edit page, you may decide whether to prevent from storing the voters' IP adresses for this poll in order to preserve full functionality even when voters share the same IP address.<br><strong>Reminder:</strong> Democracy Poll's logging and IP storing option must remain activated in order for Foodle to work!</li>
   <li>In each poll edit page, you may decide for which roles the related poll is intented. Will determine the display of shortcodes 'foodle-democracy-poll-list-log' and 'foodle-comments' as well as determine the user base for email reminders (besides the settings in tab 'Special Roles & Users') and statistics</li>
   <li>In each poll edit page, you can control the Democracy Poll textarea and the use of its user template by a few buttons.</li>
-  <li>In each poll edit page, the visibility of Democracy Poll, Foodle and the poll's comments can be tailored in detail depending on the users' roles.</li>
+  <li>In each poll edit page, the visibility of Democracy Poll, Foodle, the poll's comments and the bargraph can be tailored in detail depending on the users' roles.</li>
+  <li>In each poll edit page, you can determine whether the administrator role is allowed to vote anyway, regardless the Foodle visibility settings</li>
+  <li>In each poll edit page and in the poll list, a dynamic icon will visualize the following: a) everyone voted already, b) not everyone voted so far, c) the numer of users to vote is zero, d) the participation rate exceeds 100% or e) NOT all (maybe the brandnew) Foodle poll parameters have been saved so far, so they are still in their programmed default state</li>
   <li>In the graphical poll results, a text will indicate the voter's choice(s)</li>
   <li>You can choose to avoid the vote expiry on polls lasting longer than 12 months</li>
   <li>The use of shortcodes is now possible inside the Democracy Poll's own text field located underneath the very poll</li>
@@ -148,6 +152,13 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 13. User profile extract example
 
 == Changelog ==
+
+= 2.5.7.1 =
+* (Tweak) The tips tab content was further improved with relevant information.
+
+= 2.5.7.0 =
+* (New) Added a new image for the dynamic icon to visualize the following: e) NOT all (maybe the brandnew) Foodle poll parameters have been saved so far, so they are still in their programmed default state.
+* (Fix) A few bugs were fixed.
 
 = 2.5.6.0 =
 * (New) Added additional information to the tooltip with the list of users that did not vote so far.
