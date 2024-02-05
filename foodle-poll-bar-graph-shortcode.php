@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V2.5.0.0
- * Last change in plugin version: V2.5.6.0 (Additional information was further enhanced)
- * Date: 24.01.2024
+ * Last change in plugin version: V2.5.8.0 (function foodle_get_the_poll_participation_data() provides more data and the bargraph tooltip can be controlled by roles)
+ * Date: 27.01.2024
  * Tested with the latest plugin version
 */
 
@@ -131,10 +131,11 @@ function foodle_get_the_poll_participation_data($poll_id) {
   $foodle_participation_rate = round($number_of_users_voted / $number_of_users_to_vote * 100,0); // > 100 indicates: something's wrong with the votes and the users concernd
 
   $foodle_participation_data = array(
-    'rate'            => $foodle_participation_rate,
-    'users_to_vote'   => (int)$number_of_users_to_vote,
-    'users_voted'     => $number_of_users_voted,
-    'roles_concerned' => $foodle_roles_concerned
+    'participation_rate' => $foodle_participation_rate,
+    'users_to_vote'      => (int)$number_of_users_to_vote,
+    'users_voted'        => $number_of_users_voted,
+    'roles_concerned'    => $foodle_roles_concerned,
+    'remove_admin'       => $foodle_remove_admin
   );
 
   return $foodle_participation_data; // return false or an array of data
@@ -165,9 +166,10 @@ add_shortcode('foodle-poll-bar-graph',function($attr, $content){
   // determine the participation rate for the poll
   $foodle_participation_data = foodle_get_the_poll_participation_data($poll_id); // returns false or an array of data
   if ( $foodle_participation_data === false ) return ''; // no such poll id or something's wrong
-  $foodle_participation_rate = $foodle_participation_data['rate'];
+  $foodle_participation_rate = $foodle_participation_data['participation_rate'];
   $number_of_users_to_vote = $foodle_participation_data['users_to_vote'];
   $number_of_users_voted = $foodle_participation_data['users_voted'];
+  $foodle_roles_concerned = $foodle_participation_data['roles_concerned'];
   $foodle_participation_rate_initial = ( $foodle_participation_rate > 100 ) ? 0 : $foodle_participation_rate; // for the initial bar graph
 
   // Check whether to display the shortcode for the current user
@@ -181,10 +183,14 @@ add_shortcode('foodle-poll-bar-graph',function($attr, $content){
   // decide which tooltip is to be displayed, depending on the Foodle poll setttings; default: for admins only.
   $help_bar_graph = ( $foodle_frontend_tooltips ) ? " foodle_tooltip='".__('This bar graph provides data and a graphical<br>impression of the participation rate for this poll.','foodle-for-democracy-poll')."'" : "";
   $show_non_voters = ' foodle_non_voters_tooltip="'.$poll_id.'"';
-  $help_bar_graph_or_show_non_voters = ( current_user_can('manage_options') ) ? $show_non_voters : $help_bar_graph;
-  if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['non_voters_to_admin_only'][$poll_id]) ) && ( ! ( get_option('foodle_dem_categories')['non_voters_to_admin_only'][$poll_id] ) ) )
-    $help_bar_graph_or_show_non_voters = $show_non_voters;
-
+  $help_bar_graph_or_show_non_voters = ( current_user_can('manage_options') ) ? $show_non_voters : $help_bar_graph; // for backward compatibility
+  if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['non_voters_to_admin_only'][$poll_id]) ) && ( ! ( get_option('foodle_dem_categories')['non_voters_to_admin_only'][$poll_id] ) ) ) // for backward compatibility
+    $help_bar_graph_or_show_non_voters = $show_non_voters; // for backward compatibility
+  if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['roles_for_not_voted'][$poll_id]) ) )
+    $roles_for_not_voted = get_option('foodle_dem_categories')['roles_for_not_voted'][$poll_id];
+  else
+    $roles_for_not_voted = ( $help_bar_graph_or_show_non_voters == $show_non_voters ) ? array('administrator') : array(''); // for backward compatibility
+  $help_bar_graph_or_show_non_voters = ( ( $roles_for_not_voted == array()  ) || ( count(array_intersect((array)wp_get_current_user()->roles, $roles_for_not_voted)) > 0 ) ) ? $show_non_voters : $help_bar_graph;
   $output = '
     <div class="foodle-graph-wrapper foodle-graph-wrapper-'.$poll_id.'" id="foodle_graph_wrapper_'.$poll_id.'">
       <div class="foodle-graph-title" id="foodle_graph_title_'.$poll_id.'">'.$poll_title.'</div>
