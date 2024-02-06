@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V2.5.0.0
- * Last change in plugin version: V2.5.8.0 (function foodle_get_the_poll_participation_data() provides more data and the bargraph tooltip can be controlled by roles)
- * Date: 27.01.2024
+ * Last change in plugin version: V2.5.9.0 (Introduced bar graph text definition in the Foodle settings)
+ * Date: 06.02.2024
  * Tested with the latest plugin version
 */
 
@@ -148,6 +148,7 @@ add_shortcode('foodle-poll-bar-graph',function($attr, $content){
   global $foodle_title;
   global $foodle_frontend_tooltips;
   global $foodle_scroll_up_button_visible;
+  global $foodle_bar_graph_text;
  
   // Not logged in or Foodle id is missing
   if ( ( ! is_user_logged_in() ) || ( ! isset($attr["id"]) ) ) return;
@@ -191,6 +192,7 @@ add_shortcode('foodle-poll-bar-graph',function($attr, $content){
   else
     $roles_for_not_voted = ( $help_bar_graph_or_show_non_voters == $show_non_voters ) ? array('administrator') : array(''); // for backward compatibility
   $help_bar_graph_or_show_non_voters = ( ( $roles_for_not_voted == array()  ) || ( count(array_intersect((array)wp_get_current_user()->roles, $roles_for_not_voted)) > 0 ) ) ? $show_non_voters : $help_bar_graph;
+  $foodle_bar_graph_text_html = ( $foodle_bar_graph_text !== '---' ) ? '<span class="foodle-votes-txt-votes">'. $foodle_bar_graph_text .': </span>' : '<span class="foodle-votes-txt-votes"></span>';
   $output = '
     <div class="foodle-graph-wrapper foodle-graph-wrapper-'.$poll_id.'" id="foodle_graph_wrapper_'.$poll_id.'">
       <div class="foodle-graph-title" id="foodle_graph_title_'.$poll_id.'">'.$poll_title.'</div>
@@ -198,7 +200,7 @@ add_shortcode('foodle-poll-bar-graph',function($attr, $content){
         <div'.$help_bar_graph_or_show_non_voters.' class="foodle-graph">
           <span class="foodle-fill foodle-fill-'.$poll_id.'" id="foodle_fill_'.$poll_id.'" style="width:0%;"></span>
           <div class="foodle-votes-txt">
-            <span class="foodle-votes-txt-votes">'. __('Rate of participation','foodle-for-democracy-poll') .': </span>
+            '.$foodle_bar_graph_text_html.'
             <span class="foodle-votes-txt-percent foodle-votes-txt-percent-'.$poll_id.'">'.$foodle_participation_rate_initial.'%</span>
           </div>
         </div>

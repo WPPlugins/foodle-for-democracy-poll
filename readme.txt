@@ -5,7 +5,7 @@ Tags: democracy, poll, interactive, choir, feedback
 Requires at least: 4.3
 Tested up to: 6.4
 Requires PHP: 7.4
-Stable tag: 2.5.8.7
+Stable tag: 2.5.9.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,6 +154,12 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 13. User profile extract example
 
 == Changelog ==
+
+= 2.5.9.1 =
+* (Fix) Corrected the help tooltip for the bar graph text definition in the Foodle settings.
+
+= 2.5.9.0 =
+* (New) Introduced bar graph text definition in the Foodle settings.
 
 = 2.5.8.7 =
 * (Tweak) Added a little structural improvement and a dynamic warning for the bar graph tooltip roles selection in each Democracy Poll edit page.

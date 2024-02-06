@@ -16,13 +16,13 @@
  *
  * Licence: GPLv2 or later
  *
- * Version: 2.5.8.7
- * Date: 05.02.2024
+ * Version: 2.5.9.1
+ * Date: 06.02.2024
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
 
-const FOODLE_VERSION = '2.5.8.7';
+const FOODLE_VERSION = '2.5.9.1';
 global $foodle_title;                    // just the administrator's choice
 global $foodle_admin_menu_color;         // color value
 global $foodle_help_tooltips;            // boolean
@@ -35,8 +35,10 @@ global $thanks_for_using_foodle;         // translated (WordPress action hook 'i
 global $foodle_like_me_1;                // translated (WordPress action hook 'init')
 global $foodle_like_me_2;                // translated (WordPress action hook 'init')
 global $foodle_results_text_default;     // translated (WordPress action hook 'init')
-global $foodle_unknown_user;             // translated (WordPress action hook 'init')
 global $foodle_results_text;             // just the administrator's choice or the default
+global $foodle_bar_graph_text_default;   // translated (WordPress action hook 'init')
+global $foodle_bar_graph_text;           // just the administrator's choice or the default
+global $foodle_unknown_user;             // translated (WordPress action hook 'init')
 global $foodle_roles_metafields;         // the Foodle functions for other roles
 global $foodle_roles_sorting;            // the Foodle functions for other roles
 global $foodle_roles_sproles;            // the Foodle functions for other roles
@@ -1123,15 +1125,17 @@ add_action( 'init', 'foodle_translations' );
 
 
 function foodle_translate_global_strings () {
-  global $foodle_undefined_error;      // translated
-  global $foodle_sorting;              // translated
-  global $thanks_for_using_foodle;     // translated
-  global $foodle_review;               // translated
-  global $foodle_like_me_1;            // translated
-  global $foodle_like_me_2;            // translated
-  global $foodle_results_text_default; // translated
-  global $foodle_unknown_user;         // translated
-  global $foodle_results_text;         // just the administrator's choice or the default
+  global $foodle_undefined_error;        // translated
+  global $foodle_sorting;                // translated
+  global $thanks_for_using_foodle;       // translated
+  global $foodle_review;                 // translated
+  global $foodle_like_me_1;              // translated
+  global $foodle_like_me_2;              // translated
+  global $foodle_results_text_default;   // translated
+  global $foodle_results_text;           // just the administrator's choice or the default
+  global $foodle_bar_graph_text_default; // translated
+  global $foodle_bar_graph_text;         // just the administrator's choice or the default
+  global $foodle_unknown_user;           // translated
   
   $foodle_sorting = __('Sorting','foodle-for-democracy-poll'); // default text e.g. for the foodle category column sorting
   $foodle_undefined_error = __('Undefined error','foodle-for-democracy-poll').'!'; // Generic error message used more than once
@@ -1140,12 +1144,17 @@ function foodle_translate_global_strings () {
   $foodle_like_me_1 = __('In such case, you could as well ','foodle-for-democracy-poll');
   $foodle_like_me_2 = __(' your appreciation...','foodle-for-democracy-poll');
   $foodle_results_text_default = __('Poll results so far','foodle-for-democracy-poll');
+  $foodle_bar_graph_text_default = __('Rate of participation','foodle-for-democracy-poll');
   $foodle_unknown_user = __('Unknown User','foodle-for-democracy-poll');
 
   // Set table headline from option
   if ( ( get_option('foodle_settings') ) && ( isset(get_option('foodle_settings')['foodle_results_text']) ) && ( get_option('foodle_settings')['foodle_results_text'] != '' ) ) {
     $foodle_results_text = get_option('foodle_settings')['foodle_results_text'];
   } else $foodle_results_text = $foodle_results_text_default;
+  // Set bar graph text from option
+  if ( ( get_option('foodle_settings') ) && ( isset(get_option('foodle_settings')['foodle_bar_graph_text']) ) && ( get_option('foodle_settings')['foodle_bar_graph_text'] != '' ) ) {
+    $foodle_bar_graph_text = get_option('foodle_settings')['foodle_bar_graph_text'];
+  } else $foodle_bar_graph_text = $foodle_bar_graph_text_default;
 }
 add_action('init', 'foodle_translate_global_strings');
 
@@ -1684,6 +1693,8 @@ function foodle_admin_page_callback() {
   global $foodle_no_safety_query;
   global $foodle_results_text_default;
   global $foodle_results_text;
+  global $foodle_bar_graph_text_default;
+  global $foodle_bar_graph_text;
   global $foodle_roles_metafields;
   global $foodle_roles_sorting;
   global $foodle_roles_sproles;
@@ -1858,6 +1869,10 @@ function foodle_admin_page_callback() {
       $foodle_results_text = sanitize_text_field($_POST['foodle_results_text']);
     } else $foodle_results_text = $foodle_results_text_default;
 
+    if ( ( isset($_POST['foodle_bar_graph_text']) ) && ( $_POST['foodle_bar_graph_text'] != '' ) ) {
+      $foodle_bar_graph_text = sanitize_text_field($_POST['foodle_bar_graph_text']);
+    } else $foodle_bar_graph_text = $foodle_bar_graph_text_default;
+
     if ( current_user_can('manage_options') ) { // last line of defence for an administrator privilege
       $foodle_email_link_admins = ( isset($_POST['voter-email-link-for-admins']) ) ? true : false;
       $foodle_email_link_non_admins = ( isset($_POST['voter-email-link-for-non-admins']) ) ? true : false;
@@ -1939,6 +1954,7 @@ function foodle_admin_page_callback() {
     $foodle_settings = array();
     $foodle_settings['foodle_title'] = $foodle_title;
     $foodle_settings['foodle_results_text'] = $foodle_results_text;
+    $foodle_settings['foodle_bar_graph_text'] = $foodle_bar_graph_text;
     $foodle_settings['foodle_admin_menu_color'] = $foodle_admin_menu_color;
     $foodle_settings['foodle_page_post_exclusion'] = $foodle_page_post_exclusion;
     $foodle_settings['foodle_date_format'] = $foodle_date_format;
@@ -3636,6 +3652,8 @@ function foodle_settings() {
   global $foodle_no_safety_query;
   global $foodle_results_text_default;
   global $foodle_results_text;
+  global $foodle_bar_graph_text_default;
+  global $foodle_bar_graph_text;
   global $foodle_roles_metafields;
   global $foodle_roles_sorting;
   global $foodle_roles_sproles;
@@ -3659,6 +3677,7 @@ function foodle_settings() {
 
   $help_settings_foodle_title = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('The \'Foodle Title\' will be used and displayed throughout this plugin<br>in several places including the user profile area.<br><span style=\'color:DarkGoldenrod;\'>This settings line will remain an administrator privilege!</span>','foodle-for-democracy-poll').'" ' : '';
   $help_settings_results_text = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('Define the text to be displayed above the Foodle table.<br>Three dashes (\'---\') means: no headline.','foodle-for-democracy-poll').'" ' : '';
+  $help_settings_bar_graph_text = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('Define the text to be displayed inside the bar graph.<br>Three dashes (\'---\') means: no text.','foodle-for-democracy-poll').'" ' : '';
   $help_settings_show_email_links = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('When checked, voters\' names will contain a mailto link to their email<br>address, visible for administrators and/or non-administrators.<br><span style=\'color:DarkGoldenrod;\'>This settings line will remain an administrator privilege!</span>','foodle-for-democracy-poll').'" ' : '';
   $help_settings_show_vote_date_time = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('When checked, the date and time of each vote will be diplayed for admins<br>and/or special viewers (see tab \'Special Roles & Users\'), even when the<br>poll\'s date display is switched off.<br><span style=\'color:DarkGoldenrod;\'>This settings line will remain an administrator privilege!</span>','foodle-for-democracy-poll').'" ' : '';
   $help_settings_admin_menu_color = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('In order to identify this plugin and Democracy Poll easier in the admin menu<br> and/or admin toolbar, you may chose any convenient highlighting color.<br>An invalid color name/value will retain the original color setting.<br>Default: #8CBD5A.','foodle-for-democracy-poll').'" ' : '';
@@ -3768,6 +3787,16 @@ function foodle_settings() {
             </td>
             <td colspan="3" style="padding:10px 10px;">
                 <input type="text" style="font-size:0.95em;" id="foodle-results-text" name="foodle_results_text" value="<?php echo $foodle_results_text; ?>" size="50" placeholder="<? echo $foodle_results_text_default ?>"/>
+            </td>
+          </tr>
+          <tr <?php echo $help_settings_bar_graph_text ?>class="foodle-standard-row">
+            <td style="padding:10px 10px;">
+              <span style="font-weight:bold;">
+              <?php echo __('Bar Graph Text','foodle-for-democracy-poll').':' ?>
+              </span><br><?php echo __('This text will be displayed in each bar graph, \'---\' = no text.','foodle-for-democracy-poll') ?>
+            </td>
+            <td colspan="3" style="padding:10px 10px;">
+                <input type="text" style="font-size:0.95em;" id="foodle-bar-graph-text" name="foodle_bar_graph_text" value="<?php echo $foodle_bar_graph_text; ?>" size="50" placeholder="<? echo $foodle_bar_graph_text_default ?>"/>
             </td>
           </tr>
           <tr <?php echo $foodle_row_hidden ?> <?php echo $help_settings_show_email_links ?>class="foodle-standard-row">
@@ -4519,7 +4548,7 @@ function foodle_tips() {
         <tr class="foodle-header-row"><th style="width:33.34%; min-width:260px;"><?php echo __('IDs / Classes','foodle-for-democracy-poll') ?></th><th style="width:66.66%;"><?php echo $explanations ?></th></tr>
       </thead>
       <tbody>
-        <tr><td>.democracy</td><td><?php echo __('The Democracy Poll front end in general. The main place to handle the design is the tab \'Theme Settings\' in Democracy Poll\'s administration pages. Foodle\'s (friendly) CSS allows you to also remove or adjust the design changes done by Foodle. The default Foodle CSS is based on the Democracy \'block.css\' selection in \'Theme Settings\').','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>.democracy</td><td><?php echo __('The Democracy Poll front end in general.<br><br>You may want to further inspect any elements of interest with your browser, searching for classes and ids in order allow control through CSS. Foodle\'s (friendly) CSS allows you to also remove or adjust the design changes done by Foodle. The default Foodle CSS is based on the Democracy \'block.css\' selection in \'Theme Settings\').','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>.dem-poll-note</td><td><?php echo __('The Democracy Poll\'s textarea. Listed here, as Democracy Poll sets it to \'opacity:0.8;\' - just in case this needs to be changed.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>.democracy-voting</td><td><?php echo __('The Democracy Poll front end when voting. For all other explanations: see class \'.democracy\'.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>.democracy-results</td><td><?php echo __('The Democracy Poll front end when displaying the voting results. For all other explanations: see class \'.democracy\'.','foodle-for-democracy-poll') ?></td></tr>
@@ -4596,7 +4625,7 @@ function foodle_tips() {
         <tr><td>.foodle-extra-description</td><td><?php echo __('The metafields discription under the input field. In original state: not used.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>.foodle-extra-date-delete</td><td><?php echo __('The button to delete the foodle-date entry. In original state: adapted to the back end profile page.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>.foodle-extra-button</td><td><?php echo __('The button to submit the form. In original state: not used.','foodle-for-democracy-poll') ?></td></tr>
-        <tr><td><?php echo __('Where to put my CSS','foodle-for-democracy-poll') ?>?</td><td><?php echo __('A good first choice is the \'Customizer\' (Additional CSS) typically provided by your WordPress Theme. Furthermore, in the Democracy Poll administration pages, there is a tab called \'Theme Settings\' with a chapter \'Custom/Addition CSS styles\'.<br>This is the area to insert your own CSS, which can cover both, Democracy Poll and Foodle.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td><?php echo __('Where to put my CSS','foodle-for-democracy-poll') ?>?</td><td><?php echo __('A good first choice is the \'Customizer\' (Additional CSS) typically provided by your WordPress Theme. A big advantage is the immediate and dynamic visible result - while typing - on the current screen.<br>Furthermore, in the Democracy Poll administration pages, there is a tab called \'Theme Settings\' with a chapter \'Custom/Addition CSS styles\'. This is another area to insert your own CSS, which can as well cover both, Democracy Poll and Foodle.','foodle-for-democracy-poll') ?></td></tr>
       </tbody>
     </table>
   </figure>
