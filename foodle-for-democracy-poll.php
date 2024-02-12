@@ -16,13 +16,13 @@
  *
  * Licence: GPLv2 or later
  *
- * Version: 2.5.9.1
- * Date: 06.02.2024
+ * Version: 2.5.10.1
+ * Date: 12.02.2024
 */
 
 if(!defined('ABSPATH')) die(); // no direct access
 
-const FOODLE_VERSION = '2.5.9.1';
+const FOODLE_VERSION = '2.5.10.1';
 global $foodle_title;                    // just the administrator's choice
 global $foodle_admin_menu_color;         // color value
 global $foodle_help_tooltips;            // boolean
@@ -327,12 +327,19 @@ add_action('wp_footer', 'modify_admin_submenu_colors',2147483647); // Let it wor
 function foodle_get_poll_vote_participation_icon($poll_id) {
   // determine the participation rate for the poll in order to select the correct icon color
   $foodle_participation_data = foodle_get_the_poll_participation_data($poll_id); // returns false or an array of data
-  if ( ( $foodle_participation_data === false ) || ( $foodle_participation_data['participation_rate'] > 100 ) ) { // no such poll id or something's wrong
+  if ( $foodle_participation_data !== false ) {
+    $foodle_participation_rate = $foodle_participation_data['participation_rate'];
+    $number_of_users_concerned = $foodle_participation_data['number_of_users_concerned'];
+    $number_of_users_to_vote = $foodle_participation_data['number_of_users_to_vote'];
+    $number_of_users_voted = $foodle_participation_data['number_of_users_voted'];
+    $foodle_poll_participation_error = ( ! ( $number_of_users_to_vote + $number_of_users_voted == $number_of_users_concerned ) );
+  }
+  if ( ( $foodle_participation_data === false ) || ( $foodle_participation_rate > 100 ) || ( $foodle_poll_participation_error ) ) { // no such poll id or something's wrong
     $foodle_participation_rate = 101; // indicate an error
     $foodle_participation_image_initial = 'img/votes_error.png';
   } else {
     $foodle_participation_rate = $foodle_participation_data['rate'];
-    $foodle_participation_image_initial = ( $foodle_participation_data['users_to_vote'] == 0 ) ? 'img/nobody_to_vote.png' : 'img/not_voted_yet.png';
+    $foodle_participation_image_initial = ( $foodle_participation_data['number_of_users_to_vote'] == 0 ) ? 'img/nobody_to_vote.png' : 'img/not_voted_yet.png';
   }
   $foodle_participation_image = ( $foodle_participation_rate == 100 ) ? 'img/votes_complete.png' : $foodle_participation_image_initial;
   return $foodle_participation_image;
@@ -612,7 +619,7 @@ function foodle_add_category_selection_to_democracy_poll() {
   $foodle_icon_votes_complete_help = " foodle_tooltip_touch='true' foodle_tooltip = '".__('Everyone voted already.','foodle-for-democracy-poll')."'";
   $foodle_icon_not_voted_yet_help = " foodle_tooltip_touch='true' foodle_tooltip = '".__('Not everyone voted so far.','foodle-for-democracy-poll')."'";
   $foodle_icon_nobody_to_vote_help = " foodle_tooltip_touch='true' foodle_tooltip = '".__('The number of users to vote is zero.','foodle-for-democracy-poll')."'";
-  $foodle_icon_votes_error_help = " foodle_tooltip_touch='true' foodle_tooltip = '".__('The participation rate exceeds 100%.','foodle-for-democracy-poll')."'";
+  $foodle_icon_votes_error_help = " foodle_tooltip_touch='true' foodle_tooltip = '".__('An unexpected voter did vote or the<br>participation rate exceeds 100%.','foodle-for-democracy-poll')."'";
   $foodle_icon_foodle_parameters_not_fully_saved_help = " foodle_tooltip_touch='true' foodle_tooltip = '".__('NOT all (maybe the brandnew) Foodle poll parameters have been saved so far, so they are still in their programmed default state.','foodle-for-democracy-poll')."'";
   $foodle_comments_visualize_help = "&nbsp;<span foodle_tooltip_touch='true' foodle_tooltip = '".__('Received comments will be<br>visualized as a tooltip.','foodle-for-democracy-poll')."'>(&#x1F441;)</span>";
   $foodle_not_voted_visualize_help = "&nbsp;<span foodle_tooltip_touch='true' foodle_tooltip = '".__('A list of users who did not yet vote<br>will be visualized as a tooltip.','foodle-for-democracy-poll')."'>(&#x1F441;)</span>";
@@ -912,15 +919,18 @@ function foodle_democracy_update( $html, $foodle_this ) {
     $foodle_remove_admin = false; // default state
   } else {
     $foodle_participation_rate = $foodle_participation_data['participation_rate'];
-    $number_of_users_to_vote = $foodle_participation_data['users_to_vote'];
-    $number_of_users_voted = $foodle_participation_data['users_voted'];
+    $number_of_users_concerned = $foodle_participation_data['number_of_users_concerned'];
+    $number_of_users_to_vote = $foodle_participation_data['number_of_users_to_vote'];
+    $number_of_users_voted = $foodle_participation_data['number_of_users_voted'];
+    $number_of_unexpected_voters = $foodle_participation_data['number_of_unexpected_voters'];
     $foodle_roles_concerned = $foodle_participation_data['roles_concerned'];
     $foodle_remove_admin = $foodle_participation_data['remove_admin'];
   }
 
   // prohibit administrators and others to vote if they are not part of the pool of voters
+  $current_user_is_excluded = ( ( get_option('foodle_special_functions') ) && ( isset(get_option('foodle_special_functions')[$foodle_user_id]) ) ) ? ( in_array('no-voter',get_option('foodle_special_functions')[$foodle_user_id]) ) : false;
   $current_user_is_allowed_to_vote = ( count(array_intersect((array)wp_get_current_user()->roles, $foodle_roles_concerned)) > 0 );
-  if ( ( ( $foodle_remove_admin ) && ( in_array('administrator',(array)wp_get_current_user()->roles ) ) ) || ( ! $current_user_is_allowed_to_vote ) )
+  if ( ( ( $foodle_remove_admin ) && ( in_array('administrator',(array)wp_get_current_user()->roles ) ) ) || ( ! $current_user_is_allowed_to_vote ) || ( $current_user_is_excluded ) )
     $foodle_disable_to_vote = '
       $("#democracy-'.$foodle_id.'").find("[data-dem-act=\'vote\']").attr("disabled",true);
     ';
@@ -929,7 +939,7 @@ function foodle_democracy_update( $html, $foodle_this ) {
 
   // animate the existing related bar graphs and delay this a little bit in order to be robust
   $foodle_animate = '
-    setTimeout(function(){ $(".foodle-fill-'.$foodle_id.'").foodle_adjust_bar_graph('.$foodle_participation_rate.',"('.$number_of_users_voted.'/'.$number_of_users_to_vote.')",'.$number_of_users_to_vote.'); }, 50);
+    setTimeout(function(){ $(".foodle-fill-'.$foodle_id.'").foodle_adjust_bar_graph('.$foodle_participation_rate.',"('.$number_of_users_voted.'/'.$number_of_users_concerned.')",'.$number_of_users_concerned.','.$number_of_unexpected_voters.'); }, 50);
   ';
 
   // enable to have check and radio buttons in parallel
@@ -3304,7 +3314,7 @@ function foodle_set_special_roles_users() {
 }
 
   $help_special_role_user = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('Selection of roles and users.<br> A \'No selection\' entry will delete the row upon saving.','foodle-for-democracy-poll').'" ' : '';
-  $help_special_capabilities = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('<strong><u>Definition of capabilities:</u></strong><br><strong>Mark:</strong> This role or user and his votes will be marked when found in a poll results list. It will,<br>however, not be considered in the category statistics per answer, nor for \'maxcount\'.<br><strong>Special View:</strong> This role or user can view (and execute) hidden content (like reminder activity).<br><strong>No reminders:</strong> This role or user will receive no email reminders for poll votes.<br>(The latter may be typical for the administrator and a few other registered users.<br>&nbsp;Reason: This plugin would remind all registered users that didn\'t vote so far in a poll,<br>&nbsp;except those referred to herewith!)','foodle-for-democracy-poll').'" ' : '';
+  $help_special_capabilities = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('<strong><u>Definition of capabilities:</u></strong><br><strong>Mark:</strong> This role or user and his votes will be marked when found in a poll results list. It will,<br>however, not be considered in the category statistics per answer, nor for \'maxcount\'.<br><strong>Special view:</strong> This role or user can view (and execute) hidden content (like reminder activity).<br><strong>No voter:</strong> This user will not be considered a voter, regardless his role.<br><strong>No reminders:</strong> This role or user will receive no email reminders for poll votes.<br>(The latter may be typical for the administrator and a few other registered users.<br>&nbsp;Reason: This plugin would remind all registered users that didn\'t vote so far in a poll,<br>&nbsp;except those referred to herewith!)','foodle-for-democracy-poll').'" ' : '';
   $help_special_delete_row = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('Delete this Foodle capabilities row.','foodle-for-democracy-poll').'" ' : '';
   $help_special_add_row = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('Add a new Foodle capabilities row.','foodle-for-democracy-poll').'" ' : '';
   $help_dragging_su_rows = ( $foodle_help_tooltips ) ? ' foodle_tooltip="'.__('You may drag each row to where you want in order to change the row order.<br>This will become active <strong>upon saving</strong>.<br>However, this is a rather cosmetic, not a functional option.','foodle-for-democracy-poll').'"' : '';
@@ -3367,7 +3377,7 @@ function foodle_set_special_roles_users() {
             </td>
             <td style="padding:10px 10px;">
               <label <?php echo $help_special_role_user ?>><span style="font-weight:bold;"><?php echo __('Role / User','foodle-for-democracy-poll').':' ?></span><br>
-                <select style="font-size:0.95em;" id="roles-users-sel-<?php echo $foodle_meta_count ?>"  name="roles_users_field[]" size="1">
+                <select style="font-size:0.95em;" class="roles-users-sel" id="roles-users-sel-<?php echo $foodle_meta_count ?>"  name="roles_users_field[]" size="1">
                   <optgroup label ="<?php echo __('Nothing','foodle-for-democracy-poll') ?>">
                     <option style="font-size:0.95em;" value="no_selection" <?php if ( $selected_user_role == 'no_selection' ) echo 'selected="selected"';?>><?php echo __('No selection','foodle-for-democracy-poll') ?></option>
                   </optgroup>
@@ -3395,7 +3405,10 @@ function foodle_set_special_roles_users() {
                   <input type ="checkbox" style="font-size:0.95em;" id="check-mark-<?php echo $foodle_meta_count ?>" name="capabilities<?php echo $foodle_meta_count ?>[]" value="mark" <?php if ( in_array('mark', $foodle_capabilities ) ) echo 'checked="checked"';?>/><?php echo __('Mark','foodle-for-democracy-poll') ?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                 </label>
                 <label>
-                  <input type ="checkbox" style="font-size:0.95em;" id="check-view-<?php echo $foodle_meta_count ?>" name="capabilities<?php echo $foodle_meta_count ?>[]" value="view" <?php if ( in_array('view', $foodle_capabilities ) ) echo 'checked="checked"';?>/><?php echo __('Special View','foodle-for-democracy-poll') ?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                  <input type ="checkbox" style="font-size:0.95em;" id="check-view-<?php echo $foodle_meta_count ?>" name="capabilities<?php echo $foodle_meta_count ?>[]" value="view" <?php if ( in_array('view', $foodle_capabilities ) ) echo 'checked="checked"';?>/><?php echo __('Special view','foodle-for-democracy-poll') ?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                </label>
+                <label>
+                  <input type ="checkbox" style="font-size:0.95em;" class='check-no-voter' id="check-no-voter-<?php echo $foodle_meta_count ?>" name="capabilities<?php echo $foodle_meta_count ?>[]" value="no-voter" <?php if ( ! is_numeric($selected_user_role) ) echo 'disabled="disabled"'; if ( in_array('no-voter', $foodle_capabilities ) ) echo 'checked="checked"';?>/><?php echo __('No voter','foodle-for-democracy-poll') ?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                 </label>
                 <label>
                   <input type ="checkbox" style="font-size:0.95em;" id="check-no-remind-<?php echo $foodle_meta_count ?>" name="capabilities<?php echo $foodle_meta_count ?>[]" value="no-remind" <?php if ( in_array('no-remind', $foodle_capabilities ) ) echo 'checked="checked"';?>/><?php echo __('No reminders','foodle-for-democracy-poll') ?>
@@ -3482,7 +3495,15 @@ function foodle_set_special_roles_users() {
         }
       });
 
-
+      function check_no_voter_change(){
+        $('.roles-users-sel').change(function(){
+          if ( isNaN($(this).val()) )
+            $(this).parents('.foodle-functions-row').find('.check-no-voter').prop('disabled',true);
+          else
+            $(this).parents('.foodle-functions-row').find('.check-no-voter').prop('disabled',false);
+        });
+      }
+      check_no_voter_change();
 
       function foodle_add_functions_row(foodle_this) {
         foodle_functions_last_row = foodle_this.closest('tr').prop('outerHTML');
@@ -3514,6 +3535,14 @@ function foodle_set_special_roles_users() {
         foodle_functions_last_row = foodle_functions_last_row.replace(old_val, new_val);
 
         idtitle = 'check-view-';
+        idlength = idtitle.length; // characters
+        posstart = foodle_functions_last_row.indexOf(idtitle);
+        posend = foodle_functions_last_row.indexOf('"', posstart);
+        old_val = foodle_functions_last_row.substring(posstart, posend);
+        new_val = idtitle + newcount; // newcount defined before
+        foodle_functions_last_row = foodle_functions_last_row.replace(old_val, new_val);
+
+        idtitle = 'no-voter-';
         idlength = idtitle.length; // characters
         posstart = foodle_functions_last_row.indexOf(idtitle);
         posend = foodle_functions_last_row.indexOf('"', posstart);
@@ -3562,6 +3591,7 @@ function foodle_set_special_roles_users() {
 
         $('#check-mark-' + newcount).prop('checked',false);
         $('#check-view-' + newcount).prop('checked',false);
+        $('#check-no-voter-' + newcount).prop('checked',false);
         $('#check-no-remind-' + newcount).prop('checked',false);
 
         $('#add-foodle-sel-' + oldcount).prop('disabled',true).css('cursor','not-allowed').css('opacity','0.1');
@@ -3569,6 +3599,8 @@ function foodle_set_special_roles_users() {
         foodle_activate_tooltips(); // to catch the new row as well
         foodle_activate_event_handler_to_store_special_roles_scrolltop(); // to catch the new row as well
         foodle_activate_event_handler_to_set_special_roles_column_widths(); // to catch the new row as well
+
+        check_no_voter_change();
       }
 
 
@@ -4244,8 +4276,9 @@ function foodle_tips() {
 
   echo sprintf(__('
     <ul class="foodle-ul">
+      <li><strong>New from version 2.5.10.0: Individuals can be excluded from being considered as voters - regardless their role(s) - by the tab \'Special Roles & Users\'. From version 2.5.9.0, the bar graph text can be edited in the Foodle settings.</strong></li>
       <li><strong>New from version 2.5.8.0: The visibility of the bar graph tooltip with users who did not vote yet can now be controlled by roles.</strong></li>
-      <li><strong>New from version 2.5.7.0: Added a dynamic icon (2.5.6.0) in the Democracy poll list and edit pages to visualize the following: %sa) %s everyone%s voted already, %sb) %s not%s everyone voted so far, %sc) %s the%s number of users to vote is zero or %sd) %s the%s participation rate exceeds 100%%. In version 2.5.7.0, the following visualization was added: %se) %s NOT%s all (maybe the brandnew) Foodle poll parameters have been saved so far, so they are still in their programmed default state.</strong></li>
+      <li><strong>New from version 2.5.7.0: Added a dynamic icon (2.5.6.0) in the Democracy poll list and edit pages to visualize the following: %sa) %s everyone%s voted already, %sb) %s not%s everyone voted so far, %sc) %s the%s number of users to vote is zero or %sd) %s an%s unexpected voter did vote or the participation rate exceeds 100%%. In version 2.5.7.0, the following visualization was added: %se) %s NOT%s all (maybe the brandnew) Foodle poll parameters have been saved so far, so they are still in their programmed default state.</strong></li>
       <li><strong>New from version 2.5.5.0: A table with a list of users who did not vote so far for a poll is being displayed interactively as a tooltip when hovering with the mouse over the related bar graph (also available on touch screens: just touch the bar graph). Can be limited to administrators (= default) for each poll individually. This is also available in the back end Democracy poll list an in each poll edit page %s(icon %s).%s</strong></li>
       <li><strong>New from version 2.5.4.0: Only voters assigned for a poll are able to vote. For each poll, entering new comments can be controlled by roles and administrators\' vote option is controllable as well (since 2.5.3.0).</strong></li>
       <li><strong>New from version 2.5.1.0: A comments table preview is being displayed interactively in the back end Democracy poll list an in each poll edit page as a tooltip when hovering with the mouse over the related %sgreen icon %s, which%s indicates that comments are available for a poll, <span style="color:#2271b1;">or when touching the green icon on touch screens (since 2.5.2.0)</span>.</strong></li>
@@ -4335,7 +4368,7 @@ function foodle_tips() {
         <li>In each poll edit page, the visibility of Democracy Poll, Foodle, the poll\'s comments, the bargraph and the bargraph tooltip can be tailored in detail depending on the users\' roles</li>
         <li>In each poll edit page, you can determine whether the administrator role is allowed to vote anyway, regardless the Foodle visibility settings</li>
         <li>In each poll edit page and in the poll list, an icon will visualize the following: %sa) %s this%s poll has no comments, yet or %sb) %s this%s poll has received comments (hint: when hovering with the mouse over this icon or touching it on a touch screen, a tooltip with a comments table preview is being displayed)</li>
-        <li>In each poll edit page and in the poll list, a dynamic icon will visualize the following: %sa) %s everyone%s voted already, %sb) %s not%s everyone voted so far, %sc) %s the%s number of users to vote is zero, %sd) %s the%s participation rate exceeds 100%% or %se) %s NOT%s all (maybe the brandnew) Foodle poll parameters have been saved so far, so they are still in their programmed default state (hint: when hovering with the mouse over one of these icons or touching it on a touch screen, a tooltip with a list of users that did not vote yet is being displayed)</li>
+        <li>In each poll edit page and in the poll list, a dynamic icon will visualize the following: %sa) %s everyone%s voted already, %sb) %s not%s everyone voted so far, %sc) %s the%s number of users to vote is zero, %sd) %s an%s unexpected voter did vote or the participation rate exceeds 100%% or %se) %s NOT%s all (maybe the brandnew) Foodle poll parameters have been saved so far, so they are still in their programmed default state (hint: when hovering with the mouse over one of these icons or touching it on a touch screen, a tooltip with a list of users that did not vote yet is being displayed)</li>
         <li>In the graphical poll results, a text will indicate the voter\'s choice(s)</li>
         <li>You can choose to avoid the vote expiry on polls lasting longer than 12 months</li>
         <li>The use of shortcodes is now possible inside the Democracy Poll\'s own text field located underneath the very poll</li>
@@ -4632,7 +4665,7 @@ function foodle_tips() {
 
   <p>&nbsp;</p>
   <p class="foodle-headline" name="the_democracy_poll_edit_page_updates"><?php echo __('The Democracy Poll Edit Page Updates','foodle-for-democracy-poll') ?></p>
-  <p class="foodle-text"><img style="border: 1px solid SteelBlue;" src="<?php echo plugin_dir_url(__FILE__) ?>img/democracy-edit-new-00.png"<? echo $help_tips_edit_pic ?>width="900"></p>
+  <p class="foodle-text"><img style="border: 1px solid SteelBlue;" src="<?php echo plugin_dir_url(__FILE__) ?>img/democracy-edit-new-01.png"<? echo $help_tips_edit_pic ?>width="900"></p>
   <p>&nbsp;</p>
   <p>&nbsp;</p>
   <p style="font-size:1.2em;" name="foodle_appreciation"><?php echo $foodle_review ?></p>

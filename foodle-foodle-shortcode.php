@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.0.0.0 (file separation @since V1.5.1.0)
- * Last change in plugin version: V2.5.4.1 (Improve robustness: esc_html() for strings entered by users / Minor optimization in Excel download tooltip string)
- * Date: 22.01.2024
+ * Last change in plugin version: V2.5.10.0 (HTML smiley introduced instead of ';-)')
+ * Date: 12.02.2024
  * Tested with the latest plugin version
 */
 
@@ -226,7 +226,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
         if ( ! $poll_closed ) {
           if ( ! $specialview_refresh ) $out1 .= '<div class="mf_foodle_email_response" id="mf_foodle_email_response_'.$dem_id.'"><div class="mf_foodle_email_overlay" id="mf_foodle_email_overlay_'.$dem_id.'"></div><div class="mf_foodle_email_content" id="mf_foodle_email_content_'.$dem_id.'" style="color:#540450;">';  // two opening div
           $out1 .= "<p style='margin-top:0px; margin-bottom:0px; padding:0px;'><div style='font-size:0.84em;'>(".__('This reminder area is only visible for selected viewers','foodle-for-democracy-poll').")</div>";
-          $out1 .= "<div style='margin-top:20px; margin-bottom:0px; padding:0px;'><a class='foodle-button' href='javascript:send_foodle_email(".$dem_id.", \"".$confirm_message."\")'>".__('Reminder for Lazybones ;-)','foodle-for-democracy-poll')."</a></div></p>";
+          $out1 .= "<div style='margin-top:20px; margin-bottom:0px; padding:0px;'><a class='foodle-button' href='javascript:send_foodle_email(".$dem_id.", \"".$confirm_message."\")'>".__('Reminder for Lazybones &#x1F609;','foodle-for-democracy-poll')."</a></div></p>";
           $out1 .= "<p style='margin-top:20px; margin-bottom:0px; padding:0px;'>".$foodle_title." '".$poll_name."' ".__('will end on','foodle-for-democracy-poll')." ".date_i18n('d. F Y', $poll_ende).".</p>";
         } else {
           $out1 .= "<div style='margin-top:0px; margin-bottom:0px; padding:0px;'><div style='color:#540450;'>"; // two opening div

@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.1.0.0
- * Last change in plugin version: V2.5.4.1 (Improve robustness: esc_html() for strings entered by users)
- * Date: 22.01.2024
+ * Last change in plugin version: V2.5.10.1 (the list of user ids to be reminded and other data is now drawn from function 'foodle_get_the_poll_participation_data()')
+ * Date: 12.02.2024
  * Tested with the latest plugin version
 */
 
@@ -49,7 +49,6 @@ function foodle_php_send_email() {
       $poll_url = get_permalink( explode(",",$poll->in_posts)[0], false );
       $poll_link = '<a href="'.$poll_url.'">'.$foodle_title.__(' link','foodle-for-democracy-poll').'...</a>';
       $poll_title = esc_html($poll->question);
-      $poll_voted = $poll->users_voted;
 
       if ( ($poll_start <> 0) && ($poll_start <> "") ) {
         $poll_start = date_i18n('d. F Y', $poll_start);
@@ -58,48 +57,20 @@ function foodle_php_send_email() {
       if ( ($poll_end <> 0) && ($poll_end <> "") ) { // continue only, if the poll has a valid end date
         $poll_end = date_i18n('d. F Y', $poll_end);
         
-        foreach($wpdb->get_results("SELECT * FROM $wpdb->democracy_log WHERE qid = ".$reminder_id) as $id_answered ) { // list all users that voted already
-          $id_answered_list[] = $id_answered->userid;
-        }
-      
         $users = get_users(array(
                    'orderby'  => 'meta_value',
                    'meta_key' => 'last_name', // just a habit ;-)
                    'order'    => 'ASC'
         ));
-        $empfaenger = array ();
-        $email_count = 0;
 
-        $foodle_special_functions = array();
-        if ( get_option('foodle_special_functions') ) {
-          foreach( get_option('foodle_special_functions') as $function_role_or_user => $function_data ) {
-            // add only function_roles_or_user with certain properties: $function_data contains 'mark' = is_to_be_marked, 'view' = special_views_allowed, 'no-remind' = is_not_to_be_reminded - here, we need a list of each special function containing 'no-remind'
-            if ( in_array('no-remind', (array)$function_data) ) $foodle_special_functions[] = $function_role_or_user;
-          }
-        }
+        $foodle_participation_data = foodle_get_the_poll_participation_data($reminder_id);
+        $list_of_user_ids_to_remind = $foodle_participation_data['list_of_user_ids_to_remind'];
+        $number_of_users_to_remind = $foodle_participation_data['number_of_users_to_remind'];
+        $number_of_users_voted = $foodle_participation_data['number_of_users_voted'];
 
-        // Get the array with the related roles concerned for this reminder from the democracy_q database (filled by Foodle)
-        $sql = "SELECT * FROM $wpdb->democracy_q WHERE id={$reminder_id}";
-        $foodle_roles_concerned = maybe_unserialize($wpdb->get_row($sql)->roles_concerned); // if not yet filled
-        if ( ! is_array($foodle_roles_concerned) ) $foodle_roles_concerned = array(); // if not yet filled
-
-        foreach($users as $user_id) { // determine the list of addressees and exclude individuals or roles as defined
-          $check_id = $user_id->ID;
-          $is_to_be_reminded = true;
-          $foodle_userinfo = get_userdata($check_id);
-
-          $foodle_user_roles = (array)$foodle_userinfo->roles; // these two lines eliminate users who already voted and special functions, which shall not be reminded
-          $is_to_be_reminded = ( ( ! in_array($check_id, $id_answered_list) ) && ( ! in_array($check_id, $foodle_special_functions) ) && ( count(array_intersect($foodle_special_functions, $foodle_user_roles)) == 0 ) && ( ( count(array_intersect($foodle_roles_concerned, $foodle_user_roles)) !== 0 ) || ( $foodle_roles_concerned == array() ) ) );
-
-          if ( $is_to_be_reminded ) {
-            $empfaenger[] = $check_id; // list the required addressees
-            $email_count += 1; // count the addressees
-          }
-        }
-
-        if ( $email_count > 0 ) { // continue only, if the resulting list of addressees is not empty
-//          $empfaenger = array();  // initialize the receipients array for email testing purposes only!
-//          $empfaenger[] = 1;      // just send to administrator for email testing purposes only!
+        if ( $number_of_users_to_remind > 0 ) { // continue only, if the resulting list of addressees is not empty
+//          $list_of_user_ids_to_remind = array();  // initialize the receipients array for email testing purposes only!
+//          $list_of_user_ids_to_remind[] = 1;      // just send to administrator for email testing purposes only!
 
           $betreff = sprintf(__('Your %s response is still missing','foodle-for-democracy-poll'), $foodle_title).'...';
           
@@ -119,7 +90,7 @@ function foodle_php_send_email() {
             '{poll-end}'              =>  $poll_end,
             '{poll-url}'              =>  $poll_url,
             '{poll-link}'             =>  $poll_link,
-            '{users-voted}'           =>  $poll_voted,
+            '{users-voted}'           =>  $number_of_users_voted,
             '{username}'              =>  '{user-login}',
             '{first-name}'            =>  '{first-name}',
             '{last-name}'             =>  '{last-name}',
@@ -133,7 +104,7 @@ function foodle_php_send_email() {
           );
 
           //eMail-Sendeschleife
-          foreach($empfaenger as $send_to_id) {
+          foreach($list_of_user_ids_to_remind as $send_to_id) {
             $sent_to_user = get_userdata($send_to_id);
             $send_to_email = $sent_to_user->user_email;
             
@@ -169,15 +140,15 @@ function foodle_php_send_email() {
 
           if ( $good_count > 0 ) {
             $poll_reminders = (array)get_option('foodle_reminders');
-            $poll_reminders[$reminder_id][]= date_i18n('U').'/'.$curr_user_id.'/'.$email_count.'/'.$good_count.'/'.$bad_count; // new reduced
+            $poll_reminders[$reminder_id][]= date_i18n('U').'/'.$curr_user_id.'/'.$number_of_users_to_remind.'/'.$good_count.'/'.$bad_count; // new reduced
             update_option('foodle_reminders', $poll_reminders, 'yes');
           }
         
-          $foodle_sent_message = sprintf(__("The reminder for '%s' was sent to %d&nbsp;of&nbsp;%d addressees",'foodle-for-democracy-poll'), $poll_title, $good_count, $email_count);
+          $foodle_sent_message = sprintf(__("The reminder for '%s' was sent to %d&nbsp;of&nbsp;%d addressees",'foodle-for-democracy-poll'), $poll_title, $good_count, $number_of_users_to_remind);
           if ( $bad_count == 0 ) {
             $out = "<span style='color:darkgreen;'>OK!<br>".$foodle_sent_message.".</span>";
           } else {
-            $out = "<span style='color:darkred;'>".__('Errors occurred','foodle-for-democracy-poll')."!<br />".$foodle_sent_message.".<br />".sprintf(__('An error occurred with %d&nbsp;of&nbsp;%d addressees','foodle-for-democracy-poll'), $bad_count, $email_count)."!</span>";
+            $out = "<span style='color:darkred;'>".__('Errors occurred','foodle-for-democracy-poll')."!<br />".$foodle_sent_message.".<br />".sprintf(__('An error occurred with %d&nbsp;of&nbsp;%d addressees','foodle-for-democracy-poll'), $bad_count, $number_of_users_to_remind)."!</span>";
           }
     
         } else { $out = "<span style='color:SteelBlue;'>".__('Well','foodle-for-democracy-poll')."...<br />".sprintf(__("Obviously, everyone answered on '%s'",'foodle-for-democracy-poll'), $poll_title).".<br />".$foodle_not_sent."!</span>"; }

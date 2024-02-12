@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V2.5.0.0
- * Last change in plugin version: V2.5.9.0 (Introduced bar graph text definition in the Foodle settings)
- * Date: 06.02.2024
+ * Last change in plugin version: V2.5.10.1 (function foodle_get_the_poll_participation_data() provides now all poll data incl. expected voters ids & lists, voter ids & lists, not voted ids & lists, reminder ids & lists, unexpected voters ids & lists and considers no-voter and non-remind settings from tab Special Roles & Users. Reduced to one more parameter towards 'foodle_adjust_bar_graph()' for error detection and visualization: '$number_of_unexpected_voters'.)
+ * Date: 12.02.2024
  * Tested with the latest plugin version
 */
 
@@ -61,39 +61,17 @@ add_action( 'wp_ajax_foodle_copy_non_voters_to_tooltip', 'foodle_copy_non_voters
 function foodle_get_non_voters($foodle_id) {
   global $wpdb;
 
-  // Get the poll data and the list of users that did vote
-  $sql = "SELECT * FROM $wpdb->democracy_q WHERE id={$foodle_id}";
-  $get_foodle_poll = $wpdb->get_row($sql);
+  $foodle_participation_data = foodle_get_the_poll_participation_data($foodle_id); // returns false or an array of data
+  if ( $foodle_participation_data === false ) return '<span style="color:Red;">'.__('Poll id error','foodle-for-democracy-poll').'</span>'; // no such poll id or other sql error
 
-  if ( ! isset($get_foodle_poll) ) return '<span style="color:Red;">'.__('Poll id error','foodle-for-democracy-poll').'</span>'; // no such poll id or other sql error
-
-  $sql = "SELECT userid FROM $wpdb->democracy_log WHERE qid={$foodle_id}";
-  $get_foodle_users_voted = $wpdb->get_col($sql);
-  if ( ! isset($get_foodle_users_voted) ) return '<span style="color:Red;">'.__('Poll logs error','foodle-for-democracy-poll').'</span>'; // no such poll id or other sql error
-
-  // Get the list of users to vote and determine the list of users that did not vote, yet
-  $foodle_roles_concerned = maybe_unserialize($get_foodle_poll->roles_concerned); // in case not yet filled
-  if ( ! is_array($foodle_roles_concerned) ) $foodle_roles_concerned = array(); // if not yet filled
-  if ( $foodle_roles_concerned == array() ) $foodle_roles_concerned = array_keys(wp_roles()->get_names());
-  if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['roles_show_admin'][$foodle_id]) ) )
-    $foodle_remove_admin = ( ! ( get_option('foodle_dem_categories')['roles_show_admin'][$foodle_id] ) );
-  else
-    $foodle_remove_admin = false;
-  $number_of_users_to_vote = 0;
-  $list_of_users_to_vote = array();
-  foreach( $foodle_roles_concerned as $foodle_role_concerned ) {
-    if ( ( $foodle_remove_admin ) && ( $foodle_role_concerned == 'administrator' ) ) continue;
-    $args = array( 'role' => $foodle_role_concerned );
-    $list_of_role_users_to_vote = get_users( $args );
-    $number_of_users_to_vote += count($list_of_role_users_to_vote);
-    foreach ( $list_of_role_users_to_vote as $role_user_to_vote ) {
-      if ( in_array( $role_user_to_vote->ID, $get_foodle_users_voted ) ) continue;
-      $list_of_users_to_vote[] = $role_user_to_vote->display_name;
-    }
-  }
+  $list_of_users_to_vote = $foodle_participation_data['list_of_users_to_vote'];
+  $number_of_users_concerned = $foodle_participation_data['number_of_users_concerned'];
+  $number_of_users_voted = $foodle_participation_data['number_of_users_voted'];
+  $number_of_users_to_vote = $foodle_participation_data['number_of_users_to_vote'];
+  $list_of_users_to_vote = $foodle_participation_data['list_of_users_to_vote'];
 
   $list_of_users_to_vote_table = '<figure class="foodle-non-voters-table-figure"><table class="foodle-non-voters-table">';
-  $list_of_users_to_vote_table .= '<thead><tr class="foodle-non-voters-table-headline"><th style="white-space:nowrap;color:DarkRed;font-weight:normal;"><strong>'.__('Poll participants who<br>did not vote, yet','foodle-for-democracy-poll').'</strong><br><span style="color:DarkGreen;">'.__('voted','foodle-for-democracy-poll').': '.$get_foodle_poll->users_voted.'/'.$number_of_users_to_vote.'</span>&nbsp;&nbsp;•&nbsp;&nbsp;'.__('did not vote','foodle-for-democracy-poll').': '.count($list_of_users_to_vote).'/'.$number_of_users_to_vote.'</th></tr></thead><tbody>';
+  $list_of_users_to_vote_table .= '<thead><tr class="foodle-non-voters-table-headline"><th style="white-space:nowrap;color:DarkRed;font-weight:normal;"><strong>'.__('Poll participants who<br>did not vote, yet','foodle-for-democracy-poll').'</strong><br><span style="color:DarkGreen;">'.__('voted','foodle-for-democracy-poll').': '.$number_of_users_voted.'/'.$number_of_users_concerned.'</span>&nbsp;&nbsp;•&nbsp;&nbsp;'.__('did not vote','foodle-for-democracy-poll').': '.$number_of_users_to_vote.'/'.$number_of_users_concerned.'</th></tr></thead><tbody>';
   foreach ( $list_of_users_to_vote as $user_to_vote ) {
     $list_of_users_to_vote_table .= '<tr><td style="white-space:nowrap;color:DarkRed;">'.$user_to_vote.'</td></tr>';
   }
@@ -107,12 +85,16 @@ function foodle_get_non_voters($foodle_id) {
 function foodle_get_the_poll_participation_data($poll_id) {
   global $wpdb;
 
-  // get the poll end return if there's an issue
+  // get the poll and return if there's an issue
   $sql = "SELECT * FROM $wpdb->democracy_q WHERE id={$poll_id}";
   $get_foodle_poll = $wpdb->get_row($sql);
-  if ( ! isset($get_foodle_poll) ) return false; // no such poll id
+  if ( ! isset($get_foodle_poll) ) return false; // no such poll id or other sql error
 
-  // determine the participation rate for the poll
+  $sql = "SELECT userid FROM $wpdb->democracy_log WHERE qid={$poll_id}";
+  $list_of_user_ids_voted = $wpdb->get_col($sql);
+  if ( ! isset($list_of_user_ids_voted) ) return false; // no such poll id or other sql error
+
+  // Get the list of users to vote and determine the list of users that did not vote, yet
   $foodle_roles_concerned = maybe_unserialize($get_foodle_poll->roles_concerned); // in case not yet filled
   if ( ! is_array($foodle_roles_concerned) ) $foodle_roles_concerned = array(); // if not yet filled
   if ( $foodle_roles_concerned == array() ) $foodle_roles_concerned = array_keys(wp_roles()->get_names());
@@ -120,24 +102,76 @@ function foodle_get_the_poll_participation_data($poll_id) {
     $foodle_remove_admin = ( ! ( get_option('foodle_dem_categories')['roles_show_admin'][$poll_id] ) );
   else
     $foodle_remove_admin = false;
-  $number_of_users_to_vote = 0;
+  $list_of_user_ids_concerned = array();
+  $list_of_users_concerned = array();
+  $list_of_user_ids_to_vote = array();
+  $list_of_users_to_vote = array();
+  $list_of_user_ids_to_remind = array();
+  $list_of_users_to_remind = array();
+  $list_of_users_voted = array();
+  $list_of_unexpected_voters = array();
+  if ( get_option('foodle_special_functions') )
+    $list_of_user_foodle_capabilities = get_option('foodle_special_functions');
+  else
+    $list_of_user_foodle_capabilities = array();
   foreach( $foodle_roles_concerned as $foodle_role_concerned ) {
-    if ( ( $foodle_remove_admin ) && ( $foodle_role_concerned == "administrator" ) ) continue;
+    if ( ( $foodle_remove_admin ) && ( $foodle_role_concerned == 'administrator' ) ) continue;
     $args = array( 'role' => $foodle_role_concerned );
-    $number_of_users_to_vote += count(get_users( $args ));
+    $list_of_role_users_to_vote = get_users( $args );
+    foreach ( $list_of_role_users_to_vote as $role_user_to_vote ) {
+      if ( ( isset($list_of_user_foodle_capabilities[$role_user_to_vote->ID]) ) && ( in_array('no-voter', $list_of_user_foodle_capabilities[$role_user_to_vote->ID]) ) ) continue;
+      $list_of_user_ids_concerned[] = $role_user_to_vote->ID;
+      $list_of_users_concerned[] = $role_user_to_vote->display_name;
+      if ( in_array( $role_user_to_vote->ID, $list_of_user_ids_voted ) ) continue;
+      $list_of_user_ids_to_vote[] = $role_user_to_vote->ID;
+      $list_of_users_to_vote[] = $role_user_to_vote->display_name;
+      if ( ( ! isset($list_of_user_foodle_capabilities[$foodle_role_concerned]) ) || ( ! in_array('no-remind', $list_of_user_foodle_capabilities[$foodle_role_concerned]) ) )
+        if ( ( ! isset($list_of_user_foodle_capabilities[$role_user_to_vote->ID]) ) || ( ! in_array('no-remind', $list_of_user_foodle_capabilities[$role_user_to_vote->ID]) ) ) {
+          $list_of_user_ids_to_remind[] = $role_user_to_vote->ID;
+          $list_of_users_to_remind[] = $role_user_to_vote->display_name;
+        }
+    }
   }
-  $number_of_users_voted = $get_foodle_poll->users_voted;
-  if ( $number_of_users_to_vote == 0 ) $number_of_users_to_vote = 0.001;
-  $foodle_participation_rate = round($number_of_users_voted / $number_of_users_to_vote * 100,0); // > 100 indicates: something's wrong with the votes and the users concernd
+  $number_of_users_concerned = count($list_of_user_ids_concerned);
+  $number_of_users_to_vote = count($list_of_users_to_vote);
+  $number_of_users_to_remind = count($list_of_user_ids_to_remind);
+  $number_of_users_voted = count($list_of_user_ids_voted);
+  $list_of_expected_voter_ids = array_intersect($list_of_user_ids_voted,$list_of_user_ids_concerned);
+  $list_of_unexpected_voter_ids = array_diff($list_of_user_ids_voted,$list_of_expected_voter_ids);
+  $number_of_unexpected_voters = count($list_of_unexpected_voter_ids);
+  foreach($list_of_user_ids_voted as $user_id_voted) {
+    $user_voted = get_userdata($user_id_voted);
+    $list_of_users_voted[] = $user_voted->display_name;
+  }
+  foreach($list_of_unexpected_voter_ids as $unexpected_voter_id) {
+    $unexpected_voter = get_userdata($unexpected_voter_id);
+    $list_of_unexpected_voters[] = $unexpected_voter->display_name;
+  }
+
+  // determine the participation rate for the poll
+  if ( $number_of_users_concerned == 0 ) $number_of_users_concerned = 0.001;
+  $foodle_participation_rate = round($number_of_users_voted / $number_of_users_concerned * 100,0); // > 100 indicates: something's wrong with the votes and the users concernd
 
   $foodle_participation_data = array(
-    'participation_rate' => $foodle_participation_rate,
-    'users_to_vote'      => (int)$number_of_users_to_vote,
-    'users_voted'        => $number_of_users_voted,
-    'roles_concerned'    => $foodle_roles_concerned,
-    'remove_admin'       => $foodle_remove_admin
+    'participation_rate'           => $foodle_participation_rate,
+    'number_of_users_concerned'    => (int)$number_of_users_concerned,
+    'list_of_user_ids_concerned'   => $list_of_user_ids_concerned,
+    'list_of_users_concerned'      => $list_of_users_concerned,
+    'number_of_users_to_vote'      => $number_of_users_to_vote,
+    'list_of_user_ids_to_vote'     => $list_of_user_ids_to_vote,
+    'list_of_users_to_vote'        => $list_of_users_to_vote,
+    'number_of_users_to_remind'    => $number_of_users_to_remind,
+    'list_of_user_ids_to_remind'   => $list_of_user_ids_to_remind,
+    'list_of_users_to_remind'      => $list_of_users_to_remind,
+    'number_of_users_voted'        => $number_of_users_voted,
+    'list_of_user_ids_voted'       => $list_of_user_ids_voted,
+    'list_of_users_voted'          => $list_of_users_voted,
+    'number_of_unexpected_voters'  => $number_of_unexpected_voters,
+    'list_of_unexpected_voter_ids' => $list_of_unexpected_voter_ids,
+    'list_of_unexpected_voters'    => $list_of_unexpected_voters,
+    'roles_concerned'              => $foodle_roles_concerned,
+    'remove_admin'                 => $foodle_remove_admin
   );
-
   return $foodle_participation_data; // return false or an array of data
 }
 
@@ -168,8 +202,10 @@ add_shortcode('foodle-poll-bar-graph',function($attr, $content){
   $foodle_participation_data = foodle_get_the_poll_participation_data($poll_id); // returns false or an array of data
   if ( $foodle_participation_data === false ) return ''; // no such poll id or something's wrong
   $foodle_participation_rate = $foodle_participation_data['participation_rate'];
-  $number_of_users_to_vote = $foodle_participation_data['users_to_vote'];
-  $number_of_users_voted = $foodle_participation_data['users_voted'];
+  $number_of_users_concerned = $foodle_participation_data['number_of_users_concerned'];
+  $number_of_users_to_vote = $foodle_participation_data['number_of_users_to_vote'];
+  $number_of_users_voted = $foodle_participation_data['number_of_users_voted'];
+  $number_of_unexpected_voters = $foodle_participation_data['number_of_unexpected_voters'];
   $foodle_roles_concerned = $foodle_participation_data['roles_concerned'];
   $foodle_participation_rate_initial = ( $foodle_participation_rate > 100 ) ? 0 : $foodle_participation_rate; // for the initial bar graph
 
@@ -210,7 +246,7 @@ add_shortcode('foodle-poll-bar-graph',function($attr, $content){
       var $ = jQuery;
       $(document).ready(function() {
         $(".foodle-graph-wrapper-'.$poll_id.'").parents("div#democracy-'.$poll_id.'").find("#foodle_graph_title_'.$poll_id.'").remove();
-        setTimeout(function(){ $(".foodle-fill-'.$poll_id.'").foodle_adjust_bar_graph('.$foodle_participation_rate.',"('.$number_of_users_voted.'/'.$number_of_users_to_vote.')",'.$number_of_users_to_vote.'); }, 50);
+        setTimeout(function(){ $(".foodle-fill-'.$poll_id.'").foodle_adjust_bar_graph('.$foodle_participation_rate.',"('.$number_of_users_voted.'/'.$number_of_users_concerned.')",'.$number_of_users_concerned.','.$number_of_unexpected_voters.'); }, 50);
       });
     </script>
   ';
