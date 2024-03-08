@@ -3,9 +3,9 @@ Contributors: mitfi
 Donate link: 
 Tags: democracy, poll, interactive, choir, feedback
 Requires at least: 4.3
-Tested up to: 6.4
+Tested up to: 6.5
 Requires PHP: 7.4
-Stable tag: 2.5.10.1
+Stable tag: 2.5.11.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,32 +24,30 @@ Inspired by and enhancing: Tkama's Democracy Poll plugin.
 <br>
 <strong>Latest important updates:</strong>
 
-<ul style="list-style-type:disc;">
-  <li><strong>New from version 2.5.10.0: Individuals can be excluded from being considered as voters - regardless their role(s) - by the tab 'Special Roles & Users'. From version 2.5.9.0, the bar graph text can be edited in the Foodle settings.</strong></li>
-  <li><strong>New from version 2.5.8.0: The visibility of the bar graph tooltip with users who did not vote yet can now be controlled by roles.</strong></li>
-  <li><strong>New from version 2.5.7.0: Added a dynamic icon (2.5.6.0) in the Democracy poll list and edit pages to visualize the following: a) everyone voted already, b) not everyone voted so far, c) the numer of users to vote is zero or d) an unexpected voter did vote or the participation rate exceeds 100%. In version 2.5.7.0, the following visualization was added: e) NOT all (maybe the brandnew) Foodle poll parameters have been saved so far, so they are still in their programmed default state.</strong></li>
-  <li><strong>New from version 2.5.5.0: A table with a list of users who did not vote so far for a poll is being displayed interactively as a tooltip when hovering with the mouse over the related bar graph (also available on touch screens: just touch the bar graph). Can be limited to administrators for each poll individually (= default). This is also available in the back end poll list an in each poll edit page (icon).</strong></li>
-  <li><strong>New from version 2.5.4.0: Only voters asigned for a poll are able to vote. For each poll, entering new comments can be controlled by roles and administrators' vote option is controllable as well (since 2.5.3.0).</strong></li>
-  <li><strong>New from version 2.5.1.0: A comments table preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon, which indicates that comments are available for a poll, <span style="color:#2271b1;">or when touching the green icon on touch screens (since 2.5.2.0)</span>.</strong></li>
-  <li><strong>New from version 2.5.1.0: A comment's preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon <span style="color:#2271b1;">(or when touching it on touch screens)</span>, which indicates that comments are available for a poll.</strong></li>
-  <li><strong>New from version 2.5.0.0: A new shortcode to display the participation rate of individual polls by means of a bar graph.</strong></li>
-  <li><strong>New from version 2.4.0.0: Visibility Management: In each Democracy Poll edit page, the poll-related visibility of Democracy Poll, Foodle and the poll's comments can be tailored in detail depending on the users' roles.</strong></li>
-  <li><strong>New from version 2.3.0.0: A new shortcode was introduced for logged-in users to collect and display user comments related to individual polls. And from version 2.3.7.0 onward, a user template for automated use in the Democracy Poll textarea is available.</strong></li>
-  <li><strong>New from version 2.2.0.0: Selection of roles is now possible for polls in order to easier control reminder emails and statistics.</strong></li>
-  <li><strong>New from version 2.1.0.0: A new back end tab was introduced to display the usage of the Democracy shortcode and the Foodle main shortcode.</strong></li>
-  <li><strong>New from version 2.0.0.0: Major release with a number of improvements and enhancements.</strong></li>
-</ul>
+* <strong>New from version 2.5.10.0: Individuals can be excluded from being considered as voters - regardless their role(s) - by the tab 'Special Roles & Users'. From version 2.5.9.0, the bar graph text can be edited in the Foodle settings.</strong>
+* <strong>New from version 2.5.8.0: The visibility of the bar graph tooltip with users who did not vote yet can now be controlled by roles.</strong>
+* <strong>New from version 2.5.7.0: Added a dynamic icon (2.5.6.0) in the Democracy poll list and edit pages to visualize the following: a) everyone voted already, b) not everyone voted so far, c) the numer of users to vote is zero or d) an unexpected voter did vote or the participation rate exceeds 100%. In version 2.5.7.0, the following visualization was added: e) NOT all (maybe the brandnew) Foodle poll parameters have been saved so far, so they are still in their programmed default state.</strong>
+* <strong>New from version 2.5.5.0: A table with a list of users who did not vote so far for a poll is being displayed interactively as a tooltip when hovering with the mouse over the related bar graph (also available on touch screens: just touch the bar graph). Can be limited to administrators for each poll individually (= default). This is also available in the back end poll list an in each poll edit page (icon).</strong>
+* <strong>New from version 2.5.4.0: Only voters asigned for a poll are able to vote. For each poll, entering new comments can be controlled by roles and administrators' vote option is controllable as well (since 2.5.3.0).</strong>
+* <strong>New from version 2.5.1.0: A comments table preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon, which indicates that comments are available for a poll, <span style="color:#2271b1;">or when touching the green icon on touch screens (since 2.5.2.0)</span>.</strong>
+* <strong>New from version 2.5.1.0: A comment's preview is being displayed interactively as a tooltip when hovering with the mouse over the related green icon <span style="color:#2271b1;">(or when touching it on touch screens)</span>, which indicates that comments are available for a poll.</strong>
+* <strong>New from version 2.5.0.0: A new shortcode to display the participation rate of individual polls by means of a bar graph.</strong>
+* <strong>New from version 2.4.0.0: Visibility Management: In each Democracy Poll edit page, the poll-related visibility of Democracy Poll, Foodle and the poll's comments can be tailored in detail depending on the users' roles.</strong>
+* <strong>New from version 2.3.0.0: A new shortcode was introduced for logged-in users to collect and display user comments related to individual polls. And from version 2.3.7.0 onward, a user template for automated use in the Democracy Poll textarea is available.</strong>
+* <strong>New from version 2.2.0.0: Selection of roles is now possible for polls in order to easier control reminder emails and statistics.</strong>
+* <strong>New from version 2.1.0.0: A new back end tab was introduced to display the usage of the Democracy shortcode and the Foodle main shortcode.</strong>
+* <strong>New from version 2.0.0.0: Major release with a number of improvements and enhancements.</strong>
 
 <br>
 <strong>Some General Considerations and more details:</strong>
 
 The basic idea for this plugin was developed when the need for polls arrived for the choir I have the pleasure to be part of: <a target="_blank" href="https://voicesunlimited.de">Voices Unlimited</a>.
 This plugin can be used by any organization, association, union, society, club or group of people when polls shall be executed and results be displayed in a structured way, e.g.:
-<ul style="list-style-type:disc;">
-  <li>For this or that choir rehearsal or planned public event to be scheduled, would sufficient Sopranos 1 or Tenors 2 be available?</li>
-  <li>Or do the choir members support this or that idea and from which sub-group do they come from?</li>
-  <li>Or what could be winning ideas for the next concert stage dress (Democracy Poll with answers to be brought by the voters and be displayed for everyone easy to understand) and would this spread nicely in color on stage, considering the choir's stage order?</li>
-</ul>
+
+* For this or that choir rehearsal or planned public event to be scheduled, would sufficient Sopranos 1 or Tenors 2 be available?
+* Or do the choir members support this or that idea and from which sub-group do they come from?
+* Or what could be winning ideas for the next concert stage dress (Democracy Poll with answers to be brought by the voters and be displayed for everyone easy to understand) and would this spread nicely in color on stage, considering the choir's stage order?
+
 You will surely translate all this into your own environment and your own needs...
 
 <strong>Main feature</strong> is the Foodle shortcode, which allows to display poll results in a configurable table format. Alongside the Democracy Poll shortcode, it will display the results interactively by use of AJAX communication.
@@ -59,67 +57,65 @@ Together with the WordPress comments function in pages or posts, this can be con
 <strong>Warning! Democracy Poll's logging and IP storing option must be activated in order for Foodle to work.</strong> By this, all votes are stored in the database for Foodle to work with. You may select to avoid IP storage in each individual poll in order to avoid failures when voters share the same IP address, e.g. when voting in the same WLAN environment.
 
 <strong>The list of Foodle features comprises:</strong>
-<ul style="list-style-type:disc;">
-  <li>The interactive poll results table (shortcode [foodle-democracy-poll-list-log])</li>
-  <li>This shortcode only makes sense and therefore only works for registered users (else: no display) and registered voters (else: message)</li>
-  <li>All other functions work regardless this necessary restriction</li>
-  <li>A shortcode for logged-in users ([foodle-comments]) to collect and display user comments related to individuall polls (hint: in the back end Democracy poll list and each poll edit page, when hovering with the mouse over the related icon or touching it on a touch screen, a tooltip with a comments table preview is being displayed)</li>
-  <li>A shortcode for logged-in users ([foodle-poll-bar-graph]) to display the participation rate of individual polls by means of a bar graph (hint: when hovering with the mouse over the bar graph or touching it on touch screens, a tooltip with a list of users that did not vote yet is being displayed - the same is true in the back end Democracy poll list and each poll edit page by use of the related icon)</li>
-  <li>Several Democracy Poll shortcodes on one page/post (like before)</li>
-  <li>Full shortcode flexibility: Several Foodle shortcodes - even for the same Democracy Poll id with differing parameters - on one page/post</li>
-  <li>Email reminders for users who are late to vote</li>
-  <li>An unlimited number of user metafields to be defined and used (in user profile - can be switched off in Foodle settings)</li>
-  <li>In the user profile, for already existing metafields as well used by Foodle, these can be deactiviated elsewhere in the user profile in order to just be filled in the user profile's Foodle area</li>
-  <li>A shortcode for a front end interface to these extra user metafields</li>
-  <li>Recovery of orphaned metafield field names, which still have data in the database (user meta)</li>
-  <li>Deletion of data in the database (user meta) for metafield field names, which are orphaned</li>
-  <li>Manual drag-n-drop fields sorting</li>
-  <li>Careful (!) selection and use of existing user metafields</li>
-  <li>Manual entry or drop-down entry in the user profile</li>
-  <li>Automated filling of user metafields by use of Regular Expressions</li>
-  <li>Easy overview and control over past user entries (normalization)</li>
-  <li>Flexible sorting definitions</li>
-  <li>Definition of role & user plugin-internal capabilities</li>
-  <li>Dashboard widget (and shortcode) to provide statistics and check for logical errors in democracy_q, democracy_a and democracy_log databases</li>
-  <li>A shortcode to link to the Foodle page/post</li>
-  <li>A shortcode to display content based on roles</li>
-  <li>A free name/title definition for Foodle, e.g. for the user profile and the email</li>
-  <li>Changeable highlighting of Foodle & Democracy Poll in the admin menu and admin toolbar</li>
-  <li>You can define a list of page/post IDs where the AJAX interactivitiy is switched off.</li>
-  <li>Switchable interactive explanations for all functions ('Help-Tooltips')</li>
-  <li>Warning-Tooltips can be disabled</li>
-  <li>Help-Tooltips and Warning-Tooltips are available anywhere for the administrator (front end and back end)</li>
-  <li>A smooth scrolling function is available anywhere for the administrator (front end and back end)</li>
-  <li>A scroll up button with Foodle settings to have control over its visibility throughout front end and back end</li>
-  <li>A number of Foodle CSS classes to have the design control</li>
-  <li>In parallel to the 'administrator' role, managing Foodle can be delegated to other roles and their allowances can be tailored to your needs - some settings, however, will remain an administrator privilege (Foodle title, post exclusion, roles/allowances and vote expiry)</li>
-  <li>Tracking of Foodle shortcode usage in pages/posts</li>
-  <li>A user template for automated use in the textarea of Democracy Poll is available</li>
-  <li>Download of Foodle tables to Excel format (Beta)</li>
-</ul>
+
+* The interactive poll results table (shortcode [foodle-democracy-poll-list-log])
+* This shortcode only makes sense and therefore only works for registered users (else: no display) and registered voters (else: message)
+* All other functions work regardless this necessary restriction
+* A shortcode for logged-in users ([foodle-comments]) to collect and display user comments related to individuall polls (hint: in the back end Democracy poll list and each poll edit page, when hovering with the mouse over the related icon or touching it on a touch screen, a tooltip with a comments table preview is being displayed)
+* A shortcode for logged-in users ([foodle-poll-bar-graph]) to display the participation rate of individual polls by means of a bar graph (hint: when hovering with the mouse over the bar graph or touching it on touch screens, a tooltip with a list of users that did not vote yet is being displayed - the same is true in the back end Democracy poll list and each poll edit page by use of the related icon)
+* Several Democracy Poll shortcodes on one page/post (like before)
+* Full shortcode flexibility: Several Foodle shortcodes - even for the same Democracy Poll id with differing parameters - on one page/post
+* Email reminders for users who are late to vote
+* An unlimited number of user metafields to be defined and used (in user profile - can be switched off in Foodle settings)
+* In the user profile, for already existing metafields as well used by Foodle, these can be deactiviated elsewhere in the user profile in order to just be filled in the user profile's Foodle area
+* A shortcode for a front end interface to these extra user metafields
+* Recovery of orphaned metafield field names, which still have data in the database (user meta)
+* Deletion of data in the database (user meta) for metafield field names, which are orphaned
+* Manual drag-n-drop fields sorting
+* Careful (!) selection and use of existing user metafields
+* Manual entry or drop-down entry in the user profile
+* Automated filling of user metafields by use of Regular Expressions
+* Easy overview and control over past user entries (normalization)
+* Flexible sorting definitions
+* Definition of role & user plugin-internal capabilities
+* Dashboard widget (and shortcode) to provide statistics and check for logical errors in democracy_q, democracy_a and democracy_log databases
+* A shortcode to link to the Foodle page/post
+* A shortcode to display content based on roles
+* A free name/title definition for Foodle, e.g. for the user profile and the email
+* Changeable highlighting of Foodle & Democracy Poll in the admin menu and admin toolbar
+* You can define a list of page/post IDs where the AJAX interactivitiy is switched off.
+* Switchable interactive explanations for all functions ('Help-Tooltips')
+* Warning-Tooltips can be disabled
+* Help-Tooltips and Warning-Tooltips are available anywhere for the administrator (front end and back end)
+* A smooth scrolling function is available anywhere for the administrator (front end and back end)
+* A scroll up button with Foodle settings to have control over its visibility throughout front end and back end
+* A number of Foodle CSS classes to have the design control
+* In parallel to the 'administrator' role, managing Foodle can be delegated to other roles and their allowances can be tailored to your needs - some settings, however, will remain an administrator privilege (Foodle title, post exclusion, roles/allowances and vote expiry)
+* Tracking of Foodle shortcode usage in pages/posts
+* A user template for automated use in the textarea of Democracy Poll is available
+* Download of Foodle tables to Excel format (Beta)
 
 <strong>In addition to that, functionality is added to Democracy Poll:</strong>
-<ul style="list-style-type:disc;">
-  <li>In multiple answers polls, you can combine checkboxes and radio buttons</li>
-  <li>In each poll edit page, you may select from the available categories (user metafields) for display</li>
-  <li>In each poll edit page, you may define the (main) category to be used for the category column</li>
-  <li>In each poll edit page, you may define the related text of its sorting button</li>
-  <li>In each poll edit page, you may decide whether to display an AJAX refresh button in the results displays (voted and/or not voted)</li>
-  <li>In each poll edit page, you may decide whether to have marked users to be counted (columns sums and first-come-first-serve answers)</li>
-  <li>In each poll edit page, you may decide whether to prevent from storing the voters' IP adresses for this poll in order to preserve full functionality even when voters share the same IP address.<br><strong>Reminder:</strong> Democracy Poll's logging and IP storing option must remain activated in order for Foodle to work!</li>
-  <li>In each poll edit page, you may decide for which roles the related poll is intented. Will determine the display of shortcodes 'foodle-democracy-poll-list-log' and 'foodle-comments' as well as determine the user base for email reminders (besides the settings in tab 'Special Roles & Users') and statistics</li>
-  <li>In each poll edit page, you can control the Democracy Poll textarea and the use of its user template by a few buttons.</li>
-  <li>In each poll edit page, the visibility of Democracy Poll, Foodle, the poll's comments, the bargraph and the bargraph tooltip can be tailored in detail depending on the users' roles.</li>
-  <li>In each poll edit page, you can determine whether the administrator role is allowed to vote anyway, regardless the Foodle visibility settings</li>
-  <li>In each poll edit page and in the poll list, an icon will visualize the following: a) this poll has no comments, yet or b) this poll has received comments (hint: when hovering with the mouse over the related icon or touching it on a touch screen, a tooltip with a comments table preview is being displayed)</li>
-  <li>In each poll edit page and in the poll list, a dynamic icon will visualize the following: a) everyone voted already, b) not everyone voted so far, c) the numer of users to vote is zero, d) an unexpected voter did vote or the participation rate exceeds 100% or e) NOT all (maybe the brandnew) Foodle poll parameters have been saved so far, so they are still in their programmed default state (hint: when hovering with the mouse over the related icon or touching it on a touch screen, a tooltip with a list of users that did not vote yet is being displayed)</li>
-  <li>In the graphical poll results, a text will indicate the voter's choice(s)</li>
-  <li>You can choose to avoid the vote expiry on polls lasting longer than 12 months</li>
-  <li>The use of shortcodes is now possible inside the Democracy Poll's own text field located underneath the very poll</li>
-  <li>A shortcode to disable the display of certain Foodle IDs in an archive listing (i.e. by enclosing the related Democracy Poll archive shortcode)</li>
-  <li>A number of Democracy CSS classes to have the design control</li>
-  <li>Corrected tracking of Democracy shortcode usage in pages/posts</li>
-</ul>
+
+* In multiple answers polls, you can combine checkboxes and radio buttons
+* In each poll edit page, you may select from the available categories (user metafields) for display
+* In each poll edit page, you may define the (main) category to be used for the category column
+* In each poll edit page, you may define the related text of its sorting button
+* In each poll edit page, you may decide whether to display an AJAX refresh button in the results displays (voted and/or not voted)
+* In each poll edit page, you may decide whether to have marked users to be counted (columns sums and first-come-first-serve answers)
+* In each poll edit page, you may decide whether to prevent from storing the voters' IP adresses for this poll in order to preserve full functionality even when voters share the same IP address.<br><strong>Reminder:</strong> Democracy Poll's logging and IP storing option must remain activated in order for Foodle to work!
+* In each poll edit page, you may decide for which roles the related poll is intented. Will determine the display of shortcodes 'foodle-democracy-poll-list-log' and 'foodle-comments' as well as determine the user base for email reminders (besides the settings in tab 'Special Roles & Users') and statistics
+* In each poll edit page, you can control the Democracy Poll textarea and the use of its user template by a few buttons.
+* In each poll edit page, the visibility of Democracy Poll, Foodle, the poll's comments, the bargraph and the bargraph tooltip can be tailored in detail depending on the users' roles.
+* In each poll edit page, you can determine whether the administrator role is allowed to vote anyway, regardless the Foodle visibility settings
+* In each poll edit page and in the poll list, an icon will visualize the following: a) this poll has no comments, yet or b) this poll has received comments (hint: when hovering with the mouse over the related icon or touching it on a touch screen, a tooltip with a comments table preview is being displayed)
+* In each poll edit page and in the poll list, a dynamic icon will visualize the following: a) everyone voted already, b) not everyone voted so far, c) the numer of users to vote is zero, d) an unexpected voter did vote or the participation rate exceeds 100% or e) NOT all (maybe the brandnew) Foodle poll parameters have been saved so far, so they are still in their programmed default state (hint: when hovering with the mouse over the related icon or touching it on a touch screen, a tooltip with a list of users that did not vote yet is being displayed)
+* In the graphical poll results, a text will indicate the voter's choice(s)
+* You can choose to avoid the vote expiry on polls lasting longer than 12 months
+* The use of shortcodes is now possible inside the Democracy Poll's own text field located underneath the very poll
+* A shortcode to disable the display of certain Foodle IDs in an archive listing (i.e. by enclosing the related Democracy Poll archive shortcode)
+* A number of Democracy CSS classes to have the design control
+* Corrected tracking of Democracy shortcode usage in pages/posts
 
 You will probably - at least in the beginning - want to switch-on the 'Help-Tooltips' (Foodle Settings) to see explanations for every function throughout the admin page tabs.
 And don't hesitate to <a href="mailto:plugins@finkenberger.net?subject=Foodle%20Feature%20Proposal&">propose additional valuable features</a> you might still be missing - for me to review openly.
@@ -156,6 +152,22 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 14. User profile extract example
 
 == Changelog ==
+
+= 2.5.11.4 =
+* (Fix) Update of a few German translations.
+
+= 2.5.11.3 =
+* (Fix) Users with more than one role are not counted more than once.
+
+= 2.5.11.2 =
+* (Fix) Removed a bug which prevented from adding additional Foodle metafields if only the first one existed (before the bug was introduced).
+
+= 2.5.11.1 =
+* (Fix) Triggers to show the warning message for roles selection of the bar graph tooltip visibility were optimized.
+* Thorough test with WordPress 6.5 version.
+
+= 2.5.11.0 =
+* (New) If those exist: Added a table with "unexpected voters" in front of the AJAX tooltip table with voters that did not vote, yet. Unexpected voters can occur when playing around with the voter settings after votes have been done.
 
 = 2.5.10.1 =
 * (Tweak) Improved poll data gathering and related error handling.

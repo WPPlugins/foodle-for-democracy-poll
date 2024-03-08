@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V2.5.0.0
- * Last change in plugin version: V2.5.10.1 (function foodle_get_the_poll_participation_data() provides now all poll data incl. expected voters ids & lists, voter ids & lists, not voted ids & lists, reminder ids & lists, unexpected voters ids & lists and considers no-voter and non-remind settings from tab Special Roles & Users. Reduced to one more parameter towards 'foodle_adjust_bar_graph()' for error detection and visualization: '$number_of_unexpected_voters'.)
- * Date: 12.02.2024
+ * Last change in plugin version: V2.5.11.3 (Users with more than one role are not counted more than once.)
+ * Date: 06.03.2024
  * Tested with the latest plugin version
 */
 
@@ -69,11 +69,25 @@ function foodle_get_non_voters($foodle_id) {
   $number_of_users_voted = $foodle_participation_data['number_of_users_voted'];
   $number_of_users_to_vote = $foodle_participation_data['number_of_users_to_vote'];
   $list_of_users_to_vote = $foodle_participation_data['list_of_users_to_vote'];
+  $number_of_unexpected_voters = $foodle_participation_data['number_of_unexpected_voters'];
+  $list_of_unexpected_voters = $foodle_participation_data['list_of_unexpected_voters'];
 
-  $list_of_users_to_vote_table = '<figure class="foodle-non-voters-table-figure"><table class="foodle-non-voters-table">';
-  $list_of_users_to_vote_table .= '<thead><tr class="foodle-non-voters-table-headline"><th style="white-space:nowrap;color:DarkRed;font-weight:normal;"><strong>'.__('Poll participants who<br>did not vote, yet','foodle-for-democracy-poll').'</strong><br><span style="color:DarkGreen;">'.__('voted','foodle-for-democracy-poll').': '.$number_of_users_voted.'/'.$number_of_users_concerned.'</span>&nbsp;&nbsp;•&nbsp;&nbsp;'.__('did not vote','foodle-for-democracy-poll').': '.$number_of_users_to_vote.'/'.$number_of_users_concerned.'</th></tr></thead><tbody>';
+  $list_of_users_to_vote_table = '';
+
+  if ( ( $number_of_unexpected_voters > 0 ) && ( current_user_can('manage_options') ) ) {
+    $list_of_users_to_vote_table .= '<figure class="foodle-unexpected-voters-table-figure"><table class="foodle-unexpected-voters-table">';
+    $list_of_users_to_vote_table .= '<thead><tr class="foodle-unexpected-voters-table-headline"><th><strong>'.__('Unexpected poll participants','foodle-for-democracy-poll').'</strong><br>'.__('unexpected','foodle-for-democracy-poll').': '.$number_of_unexpected_voters.'</th></tr></thead><tbody>';
+    foreach ( $list_of_unexpected_voters as $unexpected_voter ) {
+      $list_of_users_to_vote_table .= '<tr><td>'.$unexpected_voter.'</td></tr>';
+    }
+    $list_of_users_to_vote_table .= '</tbody></table></figure>';
+  $list_of_users_to_vote_table .= '<div style="width:100%;text-align:center;color:red;margin:0px auto 0px auto;">&#x26A0;</div>';
+  }
+
+  $list_of_users_to_vote_table .= '<figure class="foodle-non-voters-table-figure"><table class="foodle-non-voters-table">';
+  $list_of_users_to_vote_table .= '<thead><tr class="foodle-non-voters-table-headline"><th><strong>'.__('Poll participants who<br>did not vote, yet','foodle-for-democracy-poll').'</strong><br><span style="color:DarkGreen;">'.__('voted','foodle-for-democracy-poll').': '.$number_of_users_voted.'/'.$number_of_users_concerned.'</span>&nbsp;&nbsp;•&nbsp;&nbsp;'.__('did not vote','foodle-for-democracy-poll').': '.$number_of_users_to_vote.'/'.$number_of_users_concerned.'</th></tr></thead><tbody>';
   foreach ( $list_of_users_to_vote as $user_to_vote ) {
-    $list_of_users_to_vote_table .= '<tr><td style="white-space:nowrap;color:DarkRed;">'.$user_to_vote.'</td></tr>';
+    $list_of_users_to_vote_table .= '<tr><td>'.$user_to_vote.'</td></tr>';
   }
   $list_of_users_to_vote_table .= '</tbody></table></figure>';
 
@@ -120,6 +134,7 @@ function foodle_get_the_poll_participation_data($poll_id) {
     $list_of_role_users_to_vote = get_users( $args );
     foreach ( $list_of_role_users_to_vote as $role_user_to_vote ) {
       if ( ( isset($list_of_user_foodle_capabilities[$role_user_to_vote->ID]) ) && ( in_array('no-voter', $list_of_user_foodle_capabilities[$role_user_to_vote->ID]) ) ) continue;
+      if ( in_array($role_user_to_vote->ID,$list_of_user_ids_concerned) ) continue;
       $list_of_user_ids_concerned[] = $role_user_to_vote->ID;
       $list_of_users_concerned[] = $role_user_to_vote->display_name;
       if ( in_array( $role_user_to_vote->ID, $list_of_user_ids_voted ) ) continue;
@@ -154,6 +169,8 @@ function foodle_get_the_poll_participation_data($poll_id) {
 
   $foodle_participation_data = array(
     'participation_rate'           => $foodle_participation_rate,
+    'roles_concerned'              => $foodle_roles_concerned,
+    'remove_admin'                 => $foodle_remove_admin,
     'number_of_users_concerned'    => (int)$number_of_users_concerned,
     'list_of_user_ids_concerned'   => $list_of_user_ids_concerned,
     'list_of_users_concerned'      => $list_of_users_concerned,
@@ -168,9 +185,7 @@ function foodle_get_the_poll_participation_data($poll_id) {
     'list_of_users_voted'          => $list_of_users_voted,
     'number_of_unexpected_voters'  => $number_of_unexpected_voters,
     'list_of_unexpected_voter_ids' => $list_of_unexpected_voter_ids,
-    'list_of_unexpected_voters'    => $list_of_unexpected_voters,
-    'roles_concerned'              => $foodle_roles_concerned,
-    'remove_admin'                 => $foodle_remove_admin
+    'list_of_unexpected_voters'    => $list_of_unexpected_voters
   );
   return $foodle_participation_data; // return false or an array of data
 }

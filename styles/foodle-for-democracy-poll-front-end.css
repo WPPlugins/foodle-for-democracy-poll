@@ -1,8 +1,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.4.0.0 (split version)
- * Last change in plugin version: V2.5.5.0 (Introduce styles for non-voters AJAX: A table with a list of users that did not vote so far for a poll is being displayed interactively as a tooltip when hovering with the mouse over the related bar graph)
- * Date: 23.01.2024
+ * Last change in plugin version: V2.5.11.0 (Introduce styles for unexpected-voters AJAX: A table with a list of unexpected voters. Plus a few optimizations)
+ * Date: 13.02.2024
  * Tested with the latest plugin version
 */
 
@@ -455,10 +455,12 @@
 }
 .foodle-table,
 .foodle-comments-table,
-.foodle-non-voters-table {
+.foodle-non-voters-table,
+.foodle-unexpected-voters-table {
   width: 100% !important;
   margin: 0px !important;
-  font-size: 0.72em; /* consolidated here */
+  border-collapse:collapse!important;
+  font-size: 0.72em!important; /* consolidated here */
   word-break: normal !important; /* To work with themes like "McLuhan" */
 }
 .dem-poll-shortcode .foodle-comments-table th,
@@ -477,25 +479,38 @@
 .foodle-non-voters-table th,
 .foodle-non-voters-table td,
 .foodle-non-voters-table th:first-child,
-.foodle-non-voters-table td:first-child {
-  padding: 4px !important;
+.foodle-non-voters-table td:first-child,
+.foodle-unexpected-voters-table th,
+.foodle-unexpected-voters-table td,
+.foodle-unexpected-voters-table th:first-child,
+.foodle-unexpected-voters-table td:first-child {
+  padding: 4px;
 }
 .foodle-table th,
-.foodle-comments-table th,
-.foodle-non-voters-table th {
+.foodle-comments-table th {
 	color: #500404;
 }
 .foodle-table td,
-.foodle-comments-table td,
-.foodle-non-voters-table td {
+.foodle-comments-table td {
 	color: #333333;
+}
+.foodle-non-voters-table th,
+.foodle-unexpected-voters-table th,
+.foodle-non-voters-table td,
+.foodle-unexpected-voters-table td {
+	color: #500404;
+  white-space:nowrap;
+  color:DarkRed;
+  font-weight:normal;
 }
 .foodle-table th,
 .foodle-table td,
 .foodle-comments-table th,
 .foodle-comments-table td,
 .foodle-non-voters-table th,
-.foodle-non-voters-table td {
+.foodle-non-voters-table td,
+.foodle-unexpected-voters-table th,
+.foodle-unexpected-voters-table td {
 	text-align:center;
 }
 .foodle-table th,
@@ -504,14 +519,20 @@
 .foodle-comments-table td,
 .foodle-non-voters-table th,
 .foodle-non-voters-table td {
-	border: 1px solid #cccccc !important;
+	border: 1px solid #cccccc;
+}
+.foodle-unexpected-voters-table th,
+.foodle-unexpected-voters-table td {
+	border: 1px dotted Red;
 }
 .foodle-comments-table th,
-.foodle-non-voters-table th {
+.foodle-non-voters-table th,
+.foodle-unexpected-voters-table th {
   background-color:#f7f7f7;
 }
 .foodle-comments-table td,
-.foodle-non-voters-table td {
+.foodle-non-voters-table td,
+.foodle-unexpected-voters-table td {
   background-color:#fdfdfd;
 }
 .foodle-comment-edited td {
@@ -585,7 +606,8 @@
 
 figure.foodle-block-table,
 figure.foodle-comments-table-figure,
-figure.foodle-non-voters-table-figure{
+figure.foodle-non-voters-table-figure,
+figure.foodle-unexpected-voters-table-figure {
   overflow-x:auto !important;
   overflow-y:hidden !important;
   margin: 0px 0px 0px 0px !important; /* 1.5em */

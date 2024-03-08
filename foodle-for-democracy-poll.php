@@ -11,18 +11,20 @@
  * Domain Path: /languages
  *
  * Requires at least: 4.3
- * Tested up to: 6.4
+ * Tested up to: 6.5
  * Requires PHP: 7.4
  *
  * Licence: GPLv2 or later
  *
- * Version: 2.5.10.1
- * Date: 12.02.2024
+ * Version: 2.5.11.4
+ * Date: 06.03.2024
 */
+
+
 
 if(!defined('ABSPATH')) die(); // no direct access
 
-const FOODLE_VERSION = '2.5.10.1';
+const FOODLE_VERSION = '2.5.11.4';
 global $foodle_title;                    // just the administrator's choice
 global $foodle_admin_menu_color;         // color value
 global $foodle_help_tooltips;            // boolean
@@ -330,18 +332,16 @@ function foodle_get_poll_vote_participation_icon($poll_id) {
   if ( $foodle_participation_data !== false ) {
     $foodle_participation_rate = $foodle_participation_data['participation_rate'];
     $number_of_users_concerned = $foodle_participation_data['number_of_users_concerned'];
-    $number_of_users_to_vote = $foodle_participation_data['number_of_users_to_vote'];
-    $number_of_users_voted = $foodle_participation_data['number_of_users_voted'];
-    $foodle_poll_participation_error = ( ! ( $number_of_users_to_vote + $number_of_users_voted == $number_of_users_concerned ) );
+    $number_of_unexpected_voters = $foodle_participation_data['number_of_unexpected_voters'];
+    $foodle_poll_participation_error = ( $number_of_unexpected_voters > 0 );
   }
   if ( ( $foodle_participation_data === false ) || ( $foodle_participation_rate > 100 ) || ( $foodle_poll_participation_error ) ) { // no such poll id or something's wrong
     $foodle_participation_rate = 101; // indicate an error
-    $foodle_participation_image_initial = 'img/votes_error.png';
+    $foodle_participation_image = 'img/votes_error.png';
   } else {
-    $foodle_participation_rate = $foodle_participation_data['rate'];
-    $foodle_participation_image_initial = ( $foodle_participation_data['number_of_users_to_vote'] == 0 ) ? 'img/nobody_to_vote.png' : 'img/not_voted_yet.png';
+    $foodle_participation_image_initial = ( $number_of_users_concerned == 0 ) ? 'img/nobody_to_vote.png' : 'img/not_voted_yet.png';
+    $foodle_participation_image = ( $foodle_participation_rate == 100 ) ? 'img/votes_complete.png' : $foodle_participation_image_initial;
   }
-  $foodle_participation_image = ( $foodle_participation_rate == 100 ) ? 'img/votes_complete.png' : $foodle_participation_image_initial;
   return $foodle_participation_image;
 } // this function is initially just called from foodle_add_category_selection_to_democracy_poll() for the Democracy Poll backend poll list and edit pages!
 
@@ -776,6 +776,7 @@ function foodle_add_category_selection_to_democracy_poll() {
             ';
   // Determine whether the roles to see the bargraph tooltip are equal to or a subset of the roles who really see the bargraph
   if ( $current_roles_concerned == array() ) $current_roles_concerned = array_keys(wp_roles()->get_names());
+  if ( $foodle_roles_for_not_voted == array() ) $foodle_roles_for_not_voted = array_keys(wp_roles()->get_names());
   $foodle_roles_for_not_voted_is_ok = ( count(array_intersect($foodle_roles_for_not_voted,$current_roles_concerned)) == count($foodle_roles_for_not_voted) ) ? 'true' : 'false';
   echo '
         // Enter comments visibility
@@ -2635,11 +2636,11 @@ function foodle_define_metafields() {
     $foodle_field_types = array('foodle-date','date','time','datetime-local','number','tel','email','url','range');
 
     if ($foodle_meta_count == 0 ): ?>
-          <tr class="foodle-meta-row-above" id="foodle-meta-row-<?php echo $foodle_meta_count ?>">
+          <tr id="foodle-meta-row-<?php echo $foodle_meta_count ?>" class="foodle-meta-row-above">
     <?php
     else:
     ?>
-          <tr class="foodle-meta-row" id="foodle-meta-row-<?php echo $foodle_meta_count ?>">
+          <tr id="foodle-meta-row-<?php echo $foodle_meta_count ?>" class="foodle-meta-row">
     <?php
     endif
     ?>
@@ -2805,7 +2806,7 @@ function foodle_define_metafields() {
         posstart = foodle_meta_last_row.indexOf(idtitle);
         posend = foodle_meta_last_row.indexOf('"', posstart);
         old_val = foodle_meta_last_row.substring(posstart, posend);
-        newcount = (foodle_meta_last_row.substring( posstart + idlength, posend)) * 1 + 1; // this value is valid for all further fields
+        newcount = parseInt(foodle_meta_last_row.substring( posstart + idlength, posend)) + 1; // this value is valid for all further fields
         new_val = idtitle + newcount;
         foodle_meta_last_row = foodle_meta_last_row.replace(old_val, new_val);
 
@@ -2913,10 +2914,12 @@ function foodle_define_metafields() {
         new_val = idtitle + newcount; // newcount defined before
         foodle_meta_last_row = foodle_meta_last_row.replace(old_val, new_val);
 
+        $('.foodle-meta-row-above').addClass('foodle-meta-row');
         $('.foodle-meta-row').last().after(foodle_meta_last_row);
+        $('.foodle-meta-row-above').removeClass('foodle-meta-row');
 
         oldcount = newcount - 1;
-        $('#foodle-meta-row-' + newcount).css('background-color','#dddddd').css('border-top-width','1px');
+        $('#foodle-meta-row-' + newcount + ' td').css('background-color','#dddddd').css('border-top','1px solid grey');
 
         $('#own-foodle-sel-' + newcount).prop('readonly',false).css('cursor','').css('opacity','1.0').val('');
         $('#foodle-field-type-' + newcount).val('text');
@@ -2936,7 +2939,9 @@ function foodle_define_metafields() {
 
       function foodle_remove_meta_row(foodle_this) {
         foodle_this.closest('tr').remove();
+        $('.foodle-meta-row-above').addClass('foodle-meta-row');
         $('.foodle-meta-row').last().children().last().children().first().children().last().prop('disabled',false).css('opacity','1.0').css('cursor','pointer');
+        $('.foodle-meta-row-above').removeClass('foodle-meta-row');
       }
 
 
