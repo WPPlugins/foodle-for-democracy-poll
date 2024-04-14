@@ -16,15 +16,15 @@
  *
  * Licence: GPLv2 or later
  *
- * Version: 2.5.11.4
- * Date: 06.03.2024
+ * Version: 2.5.12.1
+ * Date: 14.04.2024
 */
 
 
 
 if(!defined('ABSPATH')) die(); // no direct access
 
-const FOODLE_VERSION = '2.5.11.4';
+const FOODLE_VERSION = '2.5.12.1';
 global $foodle_title;                    // just the administrator's choice
 global $foodle_admin_menu_color;         // color value
 global $foodle_help_tooltips;            // boolean
@@ -890,6 +890,7 @@ function foodle_democracy_update( $html, $foodle_this ) {
     $gl_ajblocksort = $foodle_variables[$foodle_id][$foodle_private_token]["gl_ajblocksort"];
     $gl_ajsolo = $foodle_variables[$foodle_id][$foodle_private_token]["gl_ajsolo"];
     $gl_maxcount = $foodle_variables[$foodle_id][$foodle_private_token]["gl_maxcount"];
+    $gl_ajcomments = $foodle_variables[$foodle_id][$foodle_private_token]["gl_ajcomments"];
     if ( ! get_the_ID() === false ) {
       $foodle_the_post_id = get_the_ID();
       $foodle_variables[$foodle_id][$foodle_private_token]["foodle_the_post_id"] = $foodle_the_post_id;
@@ -906,7 +907,7 @@ function foodle_democracy_update( $html, $foodle_this ) {
     if ( ( get_option('foodle_settings') ) && ( isset(get_option('foodle_settings')['foodle_page_post_exclusion']) ) && ( get_option('foodle_settings')['foodle_page_post_exclusion'] != '' ) ) $not_post = (array)get_option('foodle_settings')['foodle_page_post_exclusion'];
     if ( !in_array( $foodle_the_post_id, $not_post ) ) {
       $foodle_update = '
-        if ( $("#mf_sw_foodle_sort_content_'.$foodle_private_token.'").length > 0 ) mf_sw_foodle_sort_js('.$foodle_private_token.','.$gl_ajshow_date.','.$gl_ajshow_category.','.$gl_ajdem_categories.','.$gl_maxlines_single_summary.','.$gl_ajanswerlist.','.$gl_ajcategorysort.','.$gl_ajblocksort.','.$gl_ajsolo.','.$gl_maxcount.');';
+        if ( $("#mf_sw_foodle_sort_content_'.$foodle_private_token.'").length > 0 ) mf_sw_foodle_sort_js('.$foodle_private_token.','.$gl_ajshow_date.','.$gl_ajshow_category.','.$gl_ajdem_categories.','.$gl_maxlines_single_summary.','.$gl_ajanswerlist.','.$gl_ajcategorysort.','.$gl_ajblocksort.','.$gl_ajsolo.','.$gl_maxcount.','.$gl_ajcomments.');';
     }
   }
 
@@ -4281,6 +4282,7 @@ function foodle_tips() {
 
   echo sprintf(__('
     <ul class="foodle-ul">
+      <li><strong>New from version 2.5.12.0: Comments are now part of the Excel download. And from version 2.5.12.1 onward, the Foodle shortcode can display the comments in the Foodle table (comments="true").</strong></li>
       <li><strong>New from version 2.5.10.0: Individuals can be excluded from being considered as voters - regardless their role(s) - by the tab \'Special Roles & Users\'. From version 2.5.9.0, the bar graph text can be edited in the Foodle settings.</strong></li>
       <li><strong>New from version 2.5.8.0: The visibility of the bar graph tooltip with users who did not vote yet can now be controlled by roles.</strong></li>
       <li><strong>New from version 2.5.7.0: Added a dynamic icon (2.5.6.0) in the Democracy poll list and edit pages to visualize the following: %sa) %s everyone%s voted already, %sb) %s not%s everyone voted so far, %sc) %s the%s number of users to vote is zero or %sd) %s an%s unexpected voter did vote or the participation rate exceeds 100%%. In version 2.5.7.0, the following visualization was added: %se) %s NOT%s all (maybe the brandnew) Foodle poll parameters have been saved so far, so they are still in their programmed default state.</strong></li>
@@ -4352,7 +4354,7 @@ function foodle_tips() {
         <li>In parallel to the \'administrator\' role, managing Foodle can be delegated to other roles and their allowances can be tailored to your needs - some settings, however, will remain an administrator privilege (Foodle title, post exclusion, roles/allowances and vote expiry)</li>
         <li>Tracking of Foodle shortcode use in pages/posts</li>
         <li>A user template for automated use in the textarea of Democracy Poll is available</li>
-        <li>Download of Foodle tables to Excel format (Beta)</li>
+        <li>Download of Foodle tables to Excel format, incl. comments (Beta2)</li>
       </ul>','foodle-for-democracy-poll'),$span_open, $image_f2, $span_close,$span_open, $image_b2, $image_c2, $image_d2, $image_e2, $span_close)
     ?>
   </p>
@@ -4394,7 +4396,7 @@ function foodle_tips() {
       </thead>
       <tbody>
         <tr><td>[democracy id="12"]</td><td><?php echo __('Democracy Poll shortcode use example.','foodle-for-democracy-poll') ?></td></tr>
-        <tr><td>[foodle-democracy-poll-list-log id="12" show_date="false" show_category="true" categories="true" ml_single_sum="10" answerlist="false" categorysort="false" blocksort="false" solo="false" maxcount="0.1"]</td><td><?php echo __('Foodle shortcode use example.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>[foodle-democracy-poll-list-log id="12" show_date="false" show_category="true" categories="true" ml_single_sum="10" answerlist="false" categorysort="false" blocksort="false" solo="false" maxcount="0.1" comments="true"]</td><td><?php echo __('Foodle shortcode use example.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>foodle-democracy-poll-list-log</td><td><?php echo $the_shortcode_slug ?></td></tr>
         <tr><td>id="12"</td><td><?php echo __('Links to the Democracy Poll id.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>show_date="true/false"</td><td><?php echo $switch_on_off.': '.__('Display the column with the vote date (will be visible for administrators and special viewers if so selected in the Foodle settings).','foodle-for-democracy-poll') ?></td></tr>
@@ -4406,6 +4408,7 @@ function foodle_tips() {
         <tr><td>blocksort="true/false"</td><td><?php echo $switch_on_off.': '.__('Blocks (true) or allows (false) to display the button for changing the initial sorting.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>solo="true/false"</td><td><?php echo $switch_on_off.': '.__('Display everything as selected but without the special viewers areas (reminders area & hidden date column), without the title line and without the \'foodle_table_top_spacing\' - \'foodle_table_bottom_spacing\' stays active.','foodle-for-democracy-poll') ?></td></tr>
         <tr><td>maxcount="x.y"</td><td><?php echo __('Highlight in green color the first x voters that voted for column y (if only one parameter is given, x.1 is assumed, i.e. x at first column, special roles/users will not be counted & highlighted if in the "marked" category) - one potential use could be to determine certain applications on a first-come/first-serve basis.','foodle-for-democracy-poll') ?></td></tr>
+        <tr><td>comments="false/true"</td><td><?php echo $switch_on_off.': '.__('Display the poll related comments (true) or not (false) (default = false).','foodle-for-democracy-poll') ?></td></tr>
       </tbody>
     </table>
   </figure>

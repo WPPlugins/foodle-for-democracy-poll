@@ -1,14 +1,14 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.0.0.0
- * Last change in plugin version: V1.2.0.1
- * Date: 28.04.2021
+ * Last change in plugin version: V2.5.12.1 (added parameter 'comments')
+ * Date: 14.04.2024
  * Tested with the latest plugin version
 */
 
 
 
-function mf_sw_foodle_sort_js(jsid,jsshowdate,jsshowcategory,jscategories,jsmlss,jsanswerlist,jscategorysort,jsblocksort,jssolo,jsmaxcount) {
+function mf_sw_foodle_sort_js(jsid,jsshowdate,jsshowcategory,jscategories,jsmlss,jsanswerlist,jscategorysort,jsblocksort,jssolo,jsmaxcount,jscomments) {
   var $ = jQuery;
 
   //  if ( confirm("Last Break-Out") ) {
@@ -40,7 +40,8 @@ function mf_sw_foodle_sort_js(jsid,jsshowdate,jsshowcategory,jscategories,jsmlss
         categorysort : jscategorysort,
         blocksort    : jsblocksort,
         solo         : jssolo,
-        maxcount     : jsmaxcount
+        maxcount     : jsmaxcount,
+        comments     : jscomments
       },
       success: function (data, textStatus, XMLHttpRequest) {
         foodle_email_response.id = "mf_foodle_email_response_" + jsid;
@@ -81,7 +82,8 @@ function mf_sw_foodle_sort_js(jsid,jsshowdate,jsshowcategory,jscategories,jsmlss
         categorysort : jscategorysort,
         blocksort    : jsblocksort,
         solo         : jssolo,
-        maxcount     : jsmaxcount
+        maxcount     : jsmaxcount,
+        comments     : jscomments
       },
       success: function (data, textStatus, XMLHttpRequest) {
         sw_foodle_sort_response.id = "mf_sw_foodle_sort_response_" + jsid;

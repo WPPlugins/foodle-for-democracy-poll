@@ -5,7 +5,7 @@ Tags: democracy, poll, interactive, choir, feedback
 Requires at least: 4.3
 Tested up to: 6.5
 Requires PHP: 7.4
-Stable tag: 2.5.11.4
+Stable tag: 2.5.12.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,7 @@ Inspired by and enhancing: Tkama's Democracy Poll plugin.
 <br>
 <strong>Latest important updates:</strong>
 
+* <strong>New from version 2.5.12.0: Comments are now part of the Excel download.</strong>
 * <strong>New from version 2.5.10.0: Individuals can be excluded from being considered as voters - regardless their role(s) - by the tab 'Special Roles & Users'. From version 2.5.9.0, the bar graph text can be edited in the Foodle settings.</strong>
 * <strong>New from version 2.5.8.0: The visibility of the bar graph tooltip with users who did not vote yet can now be controlled by roles.</strong>
 * <strong>New from version 2.5.7.0: Added a dynamic icon (2.5.6.0) in the Democracy poll list and edit pages to visualize the following: a) everyone voted already, b) not everyone voted so far, c) the numer of users to vote is zero or d) an unexpected voter did vote or the participation rate exceeds 100%. In version 2.5.7.0, the following visualization was added: e) NOT all (maybe the brandnew) Foodle poll parameters have been saved so far, so they are still in their programmed default state.</strong>
@@ -152,6 +153,13 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 14. User profile extract example
 
 == Changelog ==
+
+= 2.5.12.1 =
+* (New) Comments can now be switched on/off in the Foodle shortcode [foodle-democracy-poll-list-log] by 'comments="false/true"' (default = false).
+
+= 2.5.12.0 =
+* (New) Comments are now part of the Excel download.
+* (New) Foodle table formats were optimized for Excel download.
 
 = 2.5.11.4 =
 * (Fix) Update of a few German translations.
