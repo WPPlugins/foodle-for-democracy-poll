@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V2.3.0.0
- * Last change in plugin version: V2.5.4.1 (Improve robustness: esc_html() for strings entered by users)
- * Date: 22.01.2024
+ * Last change in plugin version: V2.5.13.2 (New parameter show_just_mine="false/true" to display only the user's own & admin comments - corrected!!)
+ * Date: 18.04.2024
  * Tested with the latest plugin version
 */
 
@@ -46,10 +46,11 @@ function foodle_copy_comments_to_tooltip() {
     $show_comments   = sanitize_text_field($_POST["show_comments"]);   // The boolean value string whether comments shall be visible (true) or not (false)
     $show_date       = sanitize_text_field($_POST["show_date"]);       // The boolean value string whether to show the comments' date (true) or not (false)
     $show_time       = sanitize_text_field($_POST["show_time"]);       // The boolean value string whether to show the comments' time (true) or not (false)
+    $show_just_mine  = sanitize_text_field($_POST["show_just_mine"]);  // The boolean value string whether to show only the user's own comments (true) or not (false)
     $edit_comments   = sanitize_text_field($_POST["edit_comments"]);   // The boolean value string whether comments can be edited (true) or not (false)
     $delete_comments = sanitize_text_field($_POST["delete_comments"]); // The boolean value string whether comments can be deleted (true) or not (false)
     
-    $out = do_shortcode("[foodle-comments id='".$id."' comments_active='".$comments_active."' show_comments='".$show_comments."' show_date='".$show_date."' show_time='".$show_time."' edit_comments='".$edit_comments."' delete_comments='".$delete_comments."' ajax='true']");
+    $out = do_shortcode("[foodle-comments id='".$id."' comments_active='".$comments_active."' show_comments='".$show_comments."' show_date='".$show_date."' show_time='".$show_time."' show_just_mine='".$show_just_mine."' edit_comments='".$edit_comments."' delete_comments='".$delete_comments."' ajax='true']");
     
   } else { $out = "<div style='color:red;'>".__('Error!<br />Essential parameters for shortcode execution are missing!','foodle-for-democracy-poll')."</div>"; }
 
@@ -111,10 +112,22 @@ add_shortcode('foodle-comments',function($attr, $content){
   if ( isset($attr["show_date"]) ) $show_date = ( $attr["show_date"] === "true" ) ? true : false;
   $show_time = false; // default = false
   if ( isset($attr["show_time"]) ) $show_time = ( ( $show_date ) && ( $attr["show_time"] === "true" ) ) ? true : false;
+  $show_just_mine = false; // default = false
+  if ( isset($attr["show_just_mine"]) ) $show_just_mine = ( $attr["show_just_mine"] === "true" ) ? true : false; //ERROR!!!
   $edit_comments = false; // default = false
   if ( isset($attr["edit_comments"]) ) $edit_comments = ( $attr["edit_comments"] === "true" ) ? true : false;
   $delete_comments = false; // default = false
   if ( isset($attr["delete_comments"]) ) $delete_comments = ( $attr["delete_comments"] === "true" ) ? true : false;
+
+  // Reduce the display of comments to own & admin comments if the related parameter is set
+  $foodle_poll_comments_own = $foodle_poll_comments;
+  if ( $show_just_mine ) {
+    $foodle_poll_comments_own = array();
+    $current_user_id = get_current_user_id();
+    foreach ( $foodle_poll_comments as $foodle_poll_comment ) {
+      if ( ( $foodle_poll_comment[0] == $current_user_id ) || ( user_can($foodle_poll_comment[0],'manage_options') ) ) $foodle_poll_comments_own[] = $foodle_poll_comment[0];
+    }
+  }
 
   /* Get the input if a new comment was submitted */
   if ( ( isset($_POST['save_poll_comment_'.$poll_id]) ) && ( isset($_POST['foodle_poll_new_comment_text_'.$poll_id]) ) ) {
@@ -158,8 +171,9 @@ add_shortcode('foodle-comments',function($attr, $content){
   if ( ( $show_comments ) && ( $comments_active ) ) $output .= '<div class="foodle-comments-complete">';
 
   if ( $show_comments ) {
-    if ( count($foodle_poll_comments) == 0 ) {
-      $output .= __('So far no comments','foodle-for-democracy-poll').'<span class="foodle-no-comments-detailed-message-'.$poll_id.'" id="foodle_no_comments_detailed_message_'.$poll_id.'"> '.__('for','foodle-for-democracy-poll').' \''.$poll_title.'\'</span>!';
+    if ( count($foodle_poll_comments_own) == 0 ) {
+      $output .= ( $show_just_mine ) ? __('So far no own and/or admin comments','foodle-for-democracy-poll') : __('So far no comments','foodle-for-democracy-poll');
+      $output .= '<span class="foodle-no-comments-detailed-message-'.$poll_id.'" id="foodle_no_comments_detailed_message_'.$poll_id.'"> '.__('for','foodle-for-democracy-poll').' \''.$poll_title.'\'</span>!';
     } else {
       $help_edit_comment = ( $foodle_frontend_tooltips ) ? " foodle_tooltip='".__('Edit this comment.<br>The comment background color and<br>date will change to indicate this.','foodle-for-democracy-poll')."'" : "";
       $help_delete_comment = ( $foodle_frontend_tooltips ) ? " foodle_tooltip='".__('Delete this comment.<br>However, a related note will remain visible.','foodle-for-democracy-poll')."'" : "";
@@ -173,7 +187,9 @@ add_shortcode('foodle-comments',function($attr, $content){
       if ( $show_time ) $output .= "<br>".__('Time','foodle-for-democracy-poll');
       if ( $show_date ) $output .= "</th>";
       $delete_all_visible = ( ( current_user_can('manage_options') ) && ( ! isset($attr["ajax"]) ) ) ? "" : "display:none!important;" ;
-      $output .= '<th class="foodle-comments-comment" style="padding:auto;text-align:center;width:66%;">'.__('Comment','foodle-for-democracy-poll').'<form style="float:right;padding:auto;margin:0px;" action="" method="post"><input type="hidden" name="foodle_delete_all_comments_'.$poll_id.'" value=""><input '.$help_delete_all_comments.' type="image" style="float:right;'.$delete_all_visible.'padding:auto;margin:0px;opacity:0.9;" width="22px" height="22px" src="'.plugin_dir_url(__FILE__).'img/delete_all.png" onclick="return ( confirm(\''.sprintf(__('Administrator function:\nDo you really want to delete all comments for\npoll \`%s\`?\nThis will be irreversible!','foodle-for-democracy-poll'),$poll_title).'\') && confirm(\''.__('Are you really sure?','foodle-for-democracy-poll').'\') )"></form></th>';
+      $output .= '<th class="foodle-comments-comment" style="padding:auto;text-align:center;width:66%;">';
+      $output .= ( $show_just_mine ) ? __('Just Own & Admin Comments','foodle-for-democracy-poll') : __('Comment','foodle-for-democracy-poll');
+      $output .= '<form style="float:right;padding:auto;margin:0px;" action="" method="post"><input type="hidden" name="foodle_delete_all_comments_'.$poll_id.'" value=""><input '.$help_delete_all_comments.' type="image" style="float:right;'.$delete_all_visible.'padding:auto;margin:0px;opacity:0.9;" width="22px" height="22px" src="'.plugin_dir_url(__FILE__).'img/delete_all.png" onclick="return ( confirm(\''.sprintf(__('Administrator function:\nDo you really want to delete all comments for\npoll \`%s\`?\nThis will be irreversible!','foodle-for-democracy-poll'),$poll_title).'\') && confirm(\''.__('Are you really sure?','foodle-for-democracy-poll').'\') )"></form></th>';
       if ( ( $edit_comments ) || ( $delete_comments ) ) {
         $output .= "<th class='foodle-comments-edit-delete' style='text-align:center;'>";
         $output .= "<table class='comment-execute-table' style='border-collapse:collapse;margin:0px;padding:0px;'><tbody><tr>";
@@ -186,6 +202,7 @@ add_shortcode('foodle-comments',function($attr, $content){
       $comments_row = -1;
       foreach($foodle_poll_comments as $poll_comment_data) {
         $comments_row += 1;
+        if ( ( $show_just_mine ) && ( ! in_array($poll_comment_data[0],$foodle_poll_comments_own) ) ) continue;
         $poll_commenter = get_userdata($poll_comment_data[0]);
         if ( ( $poll_comment_data[0] == get_current_user_id() ) && ( $poll_comment_data[3] !== '- - -' ) ) {
           $foodle_del_comment_attr = "";
