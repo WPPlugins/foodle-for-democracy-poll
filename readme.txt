@@ -5,7 +5,7 @@ Tags: democracy, poll, interactive, choir, feedback
 Requires at least: 4.3
 Tested up to: 6.5
 Requires PHP: 7.4
-Stable tag: 2.5.13.2
+Stable tag: 2.5.14.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,7 +24,7 @@ Inspired by and enhancing: Tkama's Democracy Poll plugin.
 <br>
 <strong>Latest important updates:</strong>
 
-* <strong>New from version 2.5.13.1: The comments display can now be limited to the user's own & admin comments (show_just_mine="true"). This can be useful in combination with the complete comments display e.g. in the Foodle table.</strong>
+* <strong>New from version 2.5.13.1: The comments display can now be limited to the user's own & admin comments (show_just_mine="true"). This can be useful in combination with the complete comments display e.g. in the Foodle table. And from version 2.5.14.0, comment email notifications can be set for each poll individually.</strong>
 * <strong>New from version 2.5.12.0: Comments are now part of the Excel download.</strong>
 * <strong>New from version 2.5.10.0: Individuals can be excluded from being considered as voters - regardless their role(s) - by the tab 'Special Roles & Users'. From version 2.5.9.0, the bar graph text can be edited in the Foodle settings.</strong>
 * <strong>New from version 2.5.8.0: The visibility of the bar graph tooltip with users who did not vote yet can now be controlled by roles.</strong>
@@ -154,6 +154,19 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 14. User profile extract example
 
 == Changelog ==
+
+= 2.5.14.3 =
+* (Fix) Small code correction/improvement with comments detection in database.
+
+= 2.5.14.2 =
+* (Tweak) New icons and tooltips for polls with comment emails.
+
+= 2.5.14.1 =
+* (Fix) A small bug fix.
+* (Fix) Precised some German translations.
+
+= 2.5.14.0 =
+* (New) Upon new, updated or deleted comments, email notifications to the admin can be initiated for each poll individually in the Foodle poll settings.
 
 = 2.5.13.2 =
 * (Fix) Removed a bug where comments could be deleted under certain conditions when using show_just_mine="true".

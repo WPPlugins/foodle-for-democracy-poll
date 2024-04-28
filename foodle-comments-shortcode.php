@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V2.3.0.0
- * Last change in plugin version: V2.5.13.2 (New parameter show_just_mine="false/true" to display only the user's own & admin comments - corrected!!)
- * Date: 18.04.2024
+ * Last change in plugin version: V2.5.14.3 (Small code correction/improvement with comments detection in database.)
+ * Date: 28.04.2024
  * Tested with the latest plugin version
 */
 
@@ -62,6 +62,31 @@ add_action( 'wp_ajax_foodle_copy_comments_to_tooltip', 'foodle_copy_comments_to_
 
 
 
+function foodle_send_comment_email($poll_id, $poll_title, $foodle_poll_comment_text = '', $new_or_updated = true) {
+  if ( ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['send_comment_email'][$poll_id]) ) )
+    $foodle_send_comment_email = ( get_option('foodle_dem_categories')['send_comment_email'][$poll_id] );
+  else
+    $foodle_send_comment_email = false;
+  if ( ! $foodle_send_comment_email ) return;
+
+  if ( $new_or_updated )
+    $message = sprintf(__('Dear administrator,<br><br>on your site %s, the following new or updated comment for \'%s\' was submitted by %s','foodle-for-democracy-poll'), '<a href="'.get_option('siteurl').'">'.get_option('blogname').'</a>', '<a href="'.get_option('siteurl').'/wp-admin/options-general.php?page=democracy-poll&edit_poll='.$poll_id.'">'.$poll_title.'</a>', '<a href=mailto:"'.wp_get_current_user()->user_email.'">'.wp_get_current_user()->user_login.'</a>').':<br><br>'.$foodle_poll_comment_text.'<br><br>'.__('Kind regards','foodle-for-democracy-poll').'<br>'.get_option('admin_email');
+  else
+    $message = sprintf(__('Dear administrator,<br><br>on your site %s, a comment for \'%s\' was deleted by %s','foodle-for-democracy-poll'), '<a href="'.get_option('siteurl').'">'.get_option('blogname').'</a>', '<a href="'.get_option('siteurl').'/wp-admin/options-general.php?page=democracy-poll&edit_poll='.$poll_id.'">'.$poll_title.'</a>', '<a href=mailto:"'.wp_get_current_user()->user_email.'">'.wp_get_current_user()->user_login.'</a>').'.<br><br>'.__('Kind regards','foodle-for-democracy-poll').'<br>'.get_option('admin_email');
+
+  add_filter( 'wp_mail_from_name', function( $adminname ) { return explode('@', get_option('admin_email'))[0]; }, 10 );
+  add_filter( 'wp_mail_from', function( $email ) {return get_option('admin_email');}, 10 );
+  add_filter( 'wp_mail_content_type','foodle_set_html_mail_content_type', 10 );
+  $mail_sent = wp_mail( get_option('admin_email'), $poll_title.' - '.__('Comment','foodle-for-democracy-poll').' ('.get_option('blogname').') ', $message );
+
+  // Remove all those filters while not needed to avoid any conflict with other plugins or themes...
+  remove_filter( 'wp_mail_from_name', function( $adminname ) {return explode('@', get_option('admin_email'))[0];}, 10 );
+  remove_filter( 'wp_mail_from', function( $email ) {return get_option('admin_email');}, 10 );
+  remove_filter( 'wp_mail_content_type','foodle_set_html_mail_content_type', 10 );
+}
+
+
+
 add_shortcode('foodle-comments',function($attr, $content){
   global $wpdb;
   global $foodle_title;
@@ -81,7 +106,7 @@ add_shortcode('foodle-comments',function($attr, $content){
   if ( ! isset($get_foodle_poll) ) return; // no such poll id
   $poll_title = esc_html($get_foodle_poll->question);
   $foodle_poll_comments = maybe_unserialize($get_foodle_poll->poll_comments); // if not yet filled
-  if ( $foodle_poll_comments == "") $foodle_poll_comments = array(); // if not yet filled
+  if ( ! is_array($foodle_poll_comments) ) $foodle_poll_comments = array(); // if not yet filled
   $foodle_roles_concerned = maybe_unserialize($get_foodle_poll->roles_concerned); // if not yet filled
   if ( ! is_array($foodle_roles_concerned) ) $foodle_roles_concerned = array(); // if not yet filled
 
@@ -119,17 +144,8 @@ add_shortcode('foodle-comments',function($attr, $content){
   $delete_comments = false; // default = false
   if ( isset($attr["delete_comments"]) ) $delete_comments = ( $attr["delete_comments"] === "true" ) ? true : false;
 
-  // Reduce the display of comments to own & admin comments if the related parameter is set
-  $foodle_poll_comments_own = $foodle_poll_comments;
-  if ( $show_just_mine ) {
-    $foodle_poll_comments_own = array();
-    $current_user_id = get_current_user_id();
-    foreach ( $foodle_poll_comments as $foodle_poll_comment ) {
-      if ( ( $foodle_poll_comment[0] == $current_user_id ) || ( user_can($foodle_poll_comment[0],'manage_options') ) ) $foodle_poll_comments_own[] = $foodle_poll_comment[0];
-    }
-  }
-
   /* Get the input if a new comment was submitted */
+  $foodle_comment_new_or_changed = false;
   if ( ( isset($_POST['save_poll_comment_'.$poll_id]) ) && ( isset($_POST['foodle_poll_new_comment_text_'.$poll_id]) ) ) {
     $foodle_poll_comment_text = nl2br($_POST['foodle_poll_new_comment_text_'.$poll_id],false);
     $foodle_poll_comment_text = foodle_esc_attr(html_entity_decode(sanitize_text_field(htmlentities(stripslashes(str_replace('<br><br>','<br>',preg_replace('#\r|\n#','',$foodle_poll_comment_text)))))));
@@ -137,14 +153,18 @@ add_shortcode('foodle-comments',function($attr, $content){
       if ( ( isset($_POST['comment_edit_no_'.$poll_id]) ) && ( $_POST['comment_edit_no_'.$poll_id] !== "" ) ) {
         if ( foodle_esc_attr($foodle_poll_comments[$_POST['comment_edit_no_'.$poll_id]][3]) !== $foodle_poll_comment_text ) {
           $foodle_poll_comments[$_POST['comment_edit_no_'.$poll_id]] = array(get_current_user_id(),wp_date('j.n.y'),wp_date('G:i'),$foodle_poll_comment_text,true);
+          $foodle_comment_new_or_changed = true;
         }
       }
-      else
+      else {
         $foodle_poll_comments[] = array(get_current_user_id(),wp_date('j.n.y'),wp_date('G:i'),$foodle_poll_comment_text,false);
+        $foodle_comment_new_or_changed = true;
+      }
     $foodle_poll_comments_serialized = serialize($foodle_poll_comments);
     $sql = "UPDATE $wpdb->democracy_q SET poll_comments='{$foodle_poll_comments_serialized}' WHERE id={$poll_id}";
     $wpdb->query($sql);
     unset($_POST['save_poll_comment_'.$poll_id]); // prohibit a second reaction
+    if ( $foodle_comment_new_or_changed ) foodle_send_comment_email($poll_id, $poll_title, $foodle_poll_comment_text, true); // notify the admin if applicable for this poll, new/changed = true
   } /* */
 
   /* Get the input if a comment was deleted */
@@ -156,6 +176,7 @@ add_shortcode('foodle-comments',function($attr, $content){
     $sql = "UPDATE $wpdb->democracy_q SET poll_comments='{$foodle_poll_comments_serialized}' WHERE id={$poll_id}";
     $wpdb->query($sql);
     unset($_POST['foodle_delete_comment_'.$poll_id]); // prohibit a second reaction
+    foodle_send_comment_email($poll_id, $poll_title, $foodle_poll_comment_text, false); // notify the admin if applicable for this poll, new/changed = false
   } /* */
 
   /* Get the input if all comments were deleted */
@@ -164,6 +185,16 @@ add_shortcode('foodle-comments',function($attr, $content){
     $sql = "UPDATE $wpdb->democracy_q SET poll_comments='' WHERE id={$poll_id}";
     $wpdb->query($sql);
     unset($_POST['foodle_delete_all_comments_'.$poll_id]); // prohibit a second reaction
+  }
+
+  // Reduce the display of comments to own & admin comments if the related parameter is set
+  $foodle_poll_comments_own = $foodle_poll_comments;
+  if ( $show_just_mine ) {
+    $foodle_poll_comments_own = array();
+    $current_user_id = get_current_user_id();
+    foreach ( $foodle_poll_comments as $foodle_poll_comment ) {
+      if ( ( $foodle_poll_comment[0] == $current_user_id ) || ( user_can($foodle_poll_comment[0],'manage_options') ) ) $foodle_poll_comments_own[] = $foodle_poll_comment[0];
+    }
   }
 
   $output = "";
@@ -188,7 +219,9 @@ add_shortcode('foodle-comments',function($attr, $content){
       if ( $show_date ) $output .= "</th>";
       $delete_all_visible = ( ( current_user_can('manage_options') ) && ( ! isset($attr["ajax"]) ) ) ? "" : "display:none!important;" ;
       $output .= '<th class="foodle-comments-comment" style="padding:auto;text-align:center;width:66%;">';
-      $output .= ( $show_just_mine ) ? __('Just Own & Admin Comments','foodle-for-democracy-poll') : __('Comment','foodle-for-democracy-poll');
+      $comment_email_image = ( ( isset($attr["ajax"]) ) && ( $attr["ajax"] == 'true' ) && ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['send_comment_email'][$poll_id]) ) && ( get_option('foodle_dem_categories')['send_comment_email'][$poll_id]) ) ? '<img style=\'width:17px;margin:4px 0px 0px 4px;float:left;\' src=\''.plugin_dir_url(__FILE__).'img/comments__yes_wemail.png\'>' : '' ;
+      $output .= $comment_email_image.'';
+      $output .= ( $show_just_mine ) ? __('Just Own & Admin Comments here','foodle-for-democracy-poll') : __('Comment','foodle-for-democracy-poll');
       $output .= '<form style="float:right;padding:auto;margin:0px;" action="" method="post"><input type="hidden" name="foodle_delete_all_comments_'.$poll_id.'" value=""><input '.$help_delete_all_comments.' type="image" style="float:right;'.$delete_all_visible.'padding:auto;margin:0px;opacity:0.9;" width="22px" height="22px" src="'.plugin_dir_url(__FILE__).'img/delete_all.png" onclick="return ( confirm(\''.sprintf(__('Administrator function:\nDo you really want to delete all comments for\npoll \`%s\`?\nThis will be irreversible!','foodle-for-democracy-poll'),$poll_title).'\') && confirm(\''.__('Are you really sure?','foodle-for-democracy-poll').'\') )"></form></th>';
       if ( ( $edit_comments ) || ( $delete_comments ) ) {
         $output .= "<th class='foodle-comments-edit-delete' style='text-align:center;'>";
