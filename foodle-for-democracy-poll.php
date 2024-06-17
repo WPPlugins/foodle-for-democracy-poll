@@ -16,15 +16,15 @@
  *
  * Licence: GPLv2 or later
  *
- * Version: 2.5.14.3
- * Date: 28.04.2024
+ * Version: 2.5.15.0
+ * Date: 10.06.2024
 */
 
 
 
 if(!defined('ABSPATH')) die(); // no direct access
 
-const FOODLE_VERSION = '2.5.14.3';
+const FOODLE_VERSION = '2.5.15.0';
 global $foodle_title;                    // just the administrator's choice
 global $foodle_admin_menu_color;         // color value
 global $foodle_help_tooltips;            // boolean

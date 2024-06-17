@@ -3,9 +3,9 @@ Contributors: mitfi
 Donate link: 
 Tags: democracy, poll, interactive, choir, feedback
 Requires at least: 4.3
-Tested up to: 6.5
+Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 2.5.14.3
+Stable tag: 2.5.15.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,6 +154,9 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 14. User profile extract example
 
 == Changelog ==
+
+= 2.5.15.0 =
+* (New) Upon show_just_mine="true" in shortcode [foodle-comments], comments of non-voters will be displayed alongside own and admin comments.
 
 = 2.5.14.3 =
 * (Fix) Small code correction/improvement with comments detection in database.

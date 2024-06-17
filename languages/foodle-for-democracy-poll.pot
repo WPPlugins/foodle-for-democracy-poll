@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Foodle Add-on for Democracy Poll\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-04-27 16:36+0000\n"
+"POT-Creation-Date: 2024-06-10 09:39+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -16,7 +16,7 @@ msgstr ""
 "X-Loco-Version: 2.6.6; wp-6.5-alpha-57529\n"
 "X-Domain: foodle-for-democracy-poll"
 
-#: foodle-for-democracy-poll.php:4312
+#: foodle-for-democracy-poll.php:4314
 #, php-format
 msgid ""
 "\n"
@@ -88,23 +88,23 @@ msgstr ""
 msgid " link"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1179
+#: foodle-for-democracy-poll.php:1181
 msgid " your appreciation..."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4534
+#: foodle-for-democracy-poll.php:4536
 msgid ""
 "\"statistics\": show the poll statistics, \"check\": show the logical "
 "database check results, \"all\": show both."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4499
+#: foodle-for-democracy-poll.php:4501
 msgid ""
 "\"true\": No link dispay if the shortcode is on the main poll page, "
 "\"false\": Display the link in any case - default = \"true\"."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4500
+#: foodle-for-democracy-poll.php:4502
 msgid ""
 "\"true\": Verbose mode: errors will be displayed, \"false\": Silent mode: "
 "errors will not be displayed - default = \"true\"."
@@ -115,15 +115,15 @@ msgstr ""
 msgid "%s with ID %d: doesn't exist"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3306
+#: foodle-for-democracy-poll.php:3308
 msgid "(Sub-)String List"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2722
+#: foodle-for-democracy-poll.php:2724
 msgid "... and replacement"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3349
+#: foodle-for-democracy-poll.php:3351
 msgid ""
 "<strong><u>Definition of capabilities:</u></strong><br><strong>Mark:</strong>"
 " This role or user and his votes will be marked when found in a poll results "
@@ -138,7 +138,7 @@ msgid ""
 "far in a poll,<br>&nbsp;except those referred to herewith!)"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4799
+#: foodle-for-democracy-poll.php:4801
 msgid ""
 "<strong>ERROR!</strong><br>Foodle cannot work, as Democracy Poll will not "
 "keep voting logs in the database.<br>Please change the related Democracy "
@@ -146,7 +146,7 @@ msgid ""
 "inhibited separately per poll."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4394
+#: foodle-for-democracy-poll.php:4396
 #, php-format
 msgid ""
 "<strong>In addition to that, functionality is added to Democracy Poll:"
@@ -212,19 +212,19 @@ msgid ""
 "      </ul>"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:483
+#: foodle-for-democracy-poll.php:484
 msgid ""
 "<strong>IP storage is off for this poll.</strong><br>Votes from same WLAN<br>"
 "are fine without issues."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:485
+#: foodle-for-democracy-poll.php:486
 msgid ""
 "<strong>IP storage is ON for this poll!</strong><br>Votes from same WLAN<br>"
 "can generate issues!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4345
+#: foodle-for-democracy-poll.php:4347
 msgid ""
 "<strong>Main feature</strong> is the Foodle shortcode, which allows to "
 "display poll results in a configurable table format. Alongside the Democracy "
@@ -235,7 +235,7 @@ msgid ""
 "registered (!) users."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4350
+#: foodle-for-democracy-poll.php:4352
 #, php-format
 msgid ""
 "<strong>The list of Foodle features comprises:</strong>\n"
@@ -318,14 +318,14 @@ msgid ""
 "      </ul>"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:480
+#: foodle-for-democracy-poll.php:481
 msgid ""
 "<strong>This is mandatory for Foodle to work!</strong><br>In order to "
 "overcome the restrictions<br>when voting with the same IP address,<br>you "
 "can prohibit IP address storage<br>for each poll individually."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4346
+#: foodle-for-democracy-poll.php:4348
 msgid ""
 "<strong>Warning! Democracy Poll's logging and IP storing option must be "
 "activated in order for Foodle to work.</strong> By this, all votes are "
@@ -334,7 +334,7 @@ msgid ""
 "the same IP address, e.g. when voting in the same WLAN environment."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:613
+#: foodle-for-democracy-poll.php:614
 msgid ""
 "<strong>Warning:</strong><br>The saved tooltip roles selection does not "
 "match<br>the saved bar graph visibility (check above)!"
@@ -356,17 +356,17 @@ msgstr ""
 msgid "_Votes_Check"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4567
+#: foodle-for-democracy-poll.php:4569
 msgid ""
 "A comma-separated list of Foodle IDs for which the display in the content is "
 "to be inhibited."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4550
+#: foodle-for-democracy-poll.php:4552
 msgid "A comma-separated list of roles for which the content is to be shown."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4700
+#: foodle-for-democracy-poll.php:4702
 msgid ""
 "A good first choice is the 'Customizer' (Additional CSS) typically provided "
 "by your WordPress Theme. A big advantage is the immediate and dynamic "
@@ -377,23 +377,23 @@ msgid ""
 "Foodle."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:639
+#: foodle-for-democracy-poll.php:640
 msgid ""
 "A list of users who did not yet vote<br>will be visualized as a tooltip."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4657
+#: foodle-for-democracy-poll.php:4659
 msgid ""
 "A specific new comment title. X is to be replaced by the related poll id."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4636
+#: foodle-for-democracy-poll.php:4638
 msgid ""
 "A specific outer &lt;p&gt; wrapper around the link to the initial poll page "
 "([foodle-link-democracy-poll]). X is to be replaced by the related poll id."
 msgstr ""
 
-#: foodle-comments-shortcode.php:269
+#: foodle-comments-shortcode.php:273
 msgid "A valid input area for comments entry\\nseems to be missing here!"
 msgstr ""
 
@@ -409,56 +409,56 @@ msgstr ""
 msgid "active"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3869
+#: foodle-for-democracy-poll.php:3871
 msgid "Add a mailto link to the voters' names in the Foodle table"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3351
+#: foodle-for-democracy-poll.php:3353
 msgid "Add a new Foodle capabilities row."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2473
+#: foodle-for-democracy-poll.php:2475
 msgid "Add a new metafield row."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2556
+#: foodle-for-democracy-poll.php:2558
 msgid "Add Input Description"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4272
+#: foodle-for-democracy-poll.php:4274
 msgid "Additions to Democracy Poll"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3702
+#: foodle-for-democracy-poll.php:3704
 msgid "Admin"
 msgstr ""
 
-#: foodle-comments-shortcode.php:211
+#: foodle-comments-shortcode.php:215
 msgid ""
 "Administrator function:<br>Delete all comments for this poll.<br>Warning: "
 "this will be irreversible!"
 msgstr ""
 
-#: foodle-comments-shortcode.php:225
+#: foodle-comments-shortcode.php:229
 #, php-format
 msgid ""
 "Administrator function:\\nDo you really want to delete all comments "
 "for\\npoll \\`%s\\`?\\nThis will be irreversible!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2733
+#: foodle-for-democracy-poll.php:2735
 msgid ""
 "Allow selection in democracy poll edit as Foodle table category per answer "
 "column"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2729
+#: foodle-for-democracy-poll.php:2731
 msgid ""
 "Allow selection in democracy poll edit as Foodle table left hand category "
 "column"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2466
+#: foodle-for-democracy-poll.php:2468
 msgid ""
 "Alternatively, you may choose already existing fields (maybe brought by "
 "another plugin).<br>This plugin tries to avoid unwanted or dangerous "
@@ -471,7 +471,7 @@ msgid ""
 "the same order as the fields are defined in this table!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2318
+#: foodle-for-democracy-poll.php:2320
 msgid "An add-on to display poll responses in various ways and much more..."
 msgstr ""
 
@@ -479,7 +479,7 @@ msgstr ""
 msgid "An error occurred with %d&nbsp;of&nbsp;%d addressees"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:636
+#: foodle-for-democracy-poll.php:637
 msgid "An unexpected voter did vote or the<br>participation rate exceeds 100%."
 msgstr ""
 
@@ -491,7 +491,7 @@ msgstr ""
 msgid "Answer(s)"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4285
+#: foodle-for-democracy-poll.php:4287
 msgid "Appreciation for Foodle"
 msgstr ""
 
@@ -499,11 +499,11 @@ msgstr ""
 msgid "April"
 msgstr ""
 
-#: foodle-comments-shortcode.php:225
+#: foodle-comments-shortcode.php:229
 msgid "Are you really sure?"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3185
+#: foodle-for-democracy-poll.php:3187
 msgid ""
 "Are you sure to delete the orphaned metafield database entries?\\n \\nIf not "
 "sure, you might want to look into the following:\\n&bull; Check the drop-"
@@ -514,67 +514,67 @@ msgid ""
 "names (not case sensitive)\\n \\nSo, do you want to proceed deleting?"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:685
+#: foodle-for-democracy-poll.php:686
 msgid "Are you sure to save the Democracy poll?"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3704
+#: foodle-for-democracy-poll.php:3706
 msgid "Are you sure to save the email content?"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4182
+#: foodle-for-democracy-poll.php:4184
 msgid "Are you sure to save the foodle settings?"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3159
+#: foodle-for-democracy-poll.php:3161
 msgid "Are you sure to save the metafield definition?"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3332
+#: foodle-for-democracy-poll.php:3334
 msgid ""
 "Are you sure to save the Replacements\\nand the Defaults & Sorting data?"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3659
+#: foodle-for-democracy-poll.php:3661
 msgid "Are you sure to save the special rights\\nfor roles and users?"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:644
+#: foodle-for-democracy-poll.php:645
 msgid "Are you sure to submit the category & parameter selection?"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4241
+#: foodle-for-democracy-poll.php:4243
 msgid ""
 "Are you sure to update the shortcode use data?\\n(This will automatically be "
 "accomplished with\\neach page/post and poll save)"
 msgstr ""
 
-#: foodle-comments-shortcode.php:278
+#: foodle-comments-shortcode.php:282
 msgid ""
 "Are you sure you want to delete this comment?\\nThis will be irreversible!"
 msgstr ""
 
-#: foodle-comments-shortcode.php:269
+#: foodle-comments-shortcode.php:273
 msgid "Are you sure you want to edit your comment?"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4201
+#: foodle-for-democracy-poll.php:4203
 msgid ""
 "As an administrator, you can initiate the update manually by this, however,"
 "<br>this will automatically be accomplished upon each page/post save."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:648
+#: foodle-for-democracy-poll.php:649
 msgid ""
 "as first two digits of an answer to identify it as 'radio' selection inside "
 "a 'multiple answers' poll"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2709
+#: foodle-for-democracy-poll.php:2711
 msgid "as there's still data there"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3924
+#: foodle-for-democracy-poll.php:3926
 msgid ""
 "Asigns the capability 'manage_foodle' to the selected roles and tailors "
 "their functional allowances."
@@ -588,19 +588,19 @@ msgstr ""
 msgid "August"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3699
+#: foodle-for-democracy-poll.php:3701
 msgid "Available placeholders"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4043
+#: foodle-for-democracy-poll.php:4045
 msgid "Bar graph"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3859
+#: foodle-for-democracy-poll.php:3861
 msgid "Bar Graph Text"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4438
+#: foodle-for-democracy-poll.php:4440
 msgid ""
 "Blocks (true) or allows (false) to display the button for changing the "
 "initial sorting."
@@ -614,21 +614,21 @@ msgstr ""
 msgid "by"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3952
+#: foodle-for-democracy-poll.php:3954
 msgid "Can be inserted during poll edit by the click of a button."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4032
+#: foodle-for-democracy-poll.php:4034
 msgid ""
 "Can be tailored as per your needs and also in order to avoid any conflict. "
 "Selecting back end or front end includes the respective subsections!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4592 foodle-for-democracy-poll.php:4610
+#: foodle-for-democracy-poll.php:4594 foodle-for-democracy-poll.php:4612
 msgid "Can be used anywhere in the front end and the back end."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3752
+#: foodle-for-democracy-poll.php:3754
 msgid ""
 "Can be used to define a default content, e.g. inserting certain Foodle "
 "shortcodes.<br>The content can be copied into each Democracy poll's textarea "
@@ -636,48 +636,48 @@ msgid ""
 "DarkGoldenrod;'>This settings line will remain an administrator privilege!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3435
+#: foodle-for-democracy-poll.php:3437
 msgid "Capabilities"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:467
+#: foodle-for-democracy-poll.php:468
 msgid "Category & Parameter Selection"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:625
+#: foodle-for-democracy-poll.php:626
 msgid ""
 "Category and parameter selection will be available, once the poll was created"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:513
+#: foodle-for-democracy-poll.php:514
 msgid "Category display<br>per Answer Column"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:499
+#: foodle-for-democracy-poll.php:500
 msgid "Clear the Democracy Poll<br>textarea content."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3907
+#: foodle-for-democracy-poll.php:3909
 msgid "Comma-separated list"
 msgstr ""
 
-#: foodle-comments-shortcode.php:80 foodle-comments-shortcode.php:224
+#: foodle-comments-shortcode.php:80 foodle-comments-shortcode.php:228
 msgid "Comment"
 msgstr ""
 
-#: foodle-foodle-shortcode.php:347 foodle-for-democracy-poll.php:4042
+#: foodle-foodle-shortcode.php:347 foodle-for-democracy-poll.php:4044
 msgid "Comments"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:679 foodle-for-democracy-poll.php:680
+#: foodle-for-democracy-poll.php:680 foodle-for-democracy-poll.php:681
 msgid "Comments status"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4037
+#: foodle-for-democracy-poll.php:4039
 msgid "Complete back end"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4036
+#: foodle-for-democracy-poll.php:4038
 msgid "Complete front end"
 msgstr ""
 
@@ -685,19 +685,19 @@ msgstr ""
 msgid "Count marked voters in the answer column sum"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3223
+#: foodle-for-democracy-poll.php:3225
 msgid "Current Values<br>& Replacements"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2189 foodle-for-democracy-poll.php:2211
+#: foodle-for-democracy-poll.php:2191 foodle-for-democracy-poll.php:2213
 msgid "database"
 msgstr ""
 
-#: foodle-comments-shortcode.php:217 foodle-foodle-shortcode.php:295
+#: foodle-comments-shortcode.php:221 foodle-foodle-shortcode.php:295
 msgid "Date"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3917
+#: foodle-for-democracy-poll.php:3919
 msgid "Date format acc. jQuery datepicker API"
 msgstr ""
 
@@ -719,7 +719,7 @@ msgstr ""
 msgid "December"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:502
+#: foodle-for-democracy-poll.php:503
 msgid ""
 "Decide whether administrators shall really be considered to be part of the "
 "pool of voters (bar graph / voting)<br>when they are selected (left). By "
@@ -728,92 +728,92 @@ msgid ""
 "tab (reminders)</strong>."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:474
+#: foodle-for-democracy-poll.php:475
 msgid ""
 "Decide whether or not to count marked voters<br>in the total sum of an "
 "answer column."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:473
+#: foodle-for-democracy-poll.php:474
 msgid ""
 "Decide whether or not to show the \\\"refresh\\\" button in the results "
 "display<br>after voting and/or before voting. When e.g. in a simultaneous "
 "voting<br>situation, this would refresh the results when pressed."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:506
+#: foodle-for-democracy-poll.php:507
 msgid ""
 "Decide whether the roles selection will influence being able to enter new "
 "comments.<br>Remark: The textarea for new comments must be visible (check "
 "above the general<br>visibility of comments)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:507
+#: foodle-for-democracy-poll.php:508
 msgid ""
 "Decide whether the roles selection will influence the bar graph visibility."
 "<br><strong>Remark: The bar graph will only be visible for logged-in users."
 "</strong>"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:505
+#: foodle-for-democracy-poll.php:506
 msgid ""
 "Decide whether the roles selection will influence the comments visibility."
 "<br><strong>Remark: Comments will only be visible for logged-in users."
 "</strong>"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:503
+#: foodle-for-democracy-poll.php:504
 msgid ""
 "Decide whether the roles selection will influence the Democracy Poll "
 "visibility."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:504
+#: foodle-for-democracy-poll.php:505
 msgid ""
 "Decide whether the roles selection will influence the Foodle visibility.<br>"
 "<strong>Remark: Foodle will only be visible for logged-in users.</strong>"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4585
+#: foodle-for-democracy-poll.php:4587
 msgid ""
 "Decides whether the tooltip will stay visible when touched on touch screens. "
 "Should not be used for buttons."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4437
+#: foodle-for-democracy-poll.php:4439
 msgid ""
 "Decides whether to start the table list with sorting by category (yes) or "
 "the date of vote (false)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3942
+#: foodle-for-democracy-poll.php:3944
 msgid "Defaults & sorting"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2681
+#: foodle-for-democracy-poll.php:2683
 msgid "Define field type"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2388
+#: foodle-for-democracy-poll.php:2390
 msgid "Define Metafield Default Values and their Sorting"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1422
+#: foodle-for-democracy-poll.php:1424
 msgid "Define Metafields"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2678
+#: foodle-for-democracy-poll.php:2680
 msgid "Define own field name"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3751
+#: foodle-for-democracy-poll.php:3753
 msgid ""
 "Define the accessible Foodle functions for such roles carefully.<br><span "
 "style='color:DarkGoldenrod;'>This settings line will remain an administrator "
 "privilege!</span>"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3750
+#: foodle-for-democracy-poll.php:3752
 msgid ""
 "Define the additional roles which will have the capability to manage "
 "Foodle<br>(allowed functions can be tailored).<br><span style='color:"
@@ -822,59 +822,59 @@ msgid ""
 "settings."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:470
+#: foodle-for-democracy-poll.php:471
 msgid ""
 "Define the category (see righthand) to be used as category column.<br>"
 "Whether displayed or not is being defined in the Foodle shortcode."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3749
+#: foodle-for-democracy-poll.php:3751
 msgid ""
 "Define the date format to be used for the metafield input type 'foodle-date'."
 "<br>The jQuery datepicker documentation should be consulted for details."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2381
+#: foodle-for-democracy-poll.php:2383
 msgid "Define the Metafields for the User Profile"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:472
+#: foodle-for-democracy-poll.php:473
 msgid "Define the sortbutton text<br>for the Foodle table."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3743
+#: foodle-for-democracy-poll.php:3745
 msgid ""
 "Define the text to be displayed above the Foodle table.<br>Three dashes ('---"
 "') means: no headline."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3744
+#: foodle-for-democracy-poll.php:3746
 msgid ""
 "Define the text to be displayed inside the bar graph.<br>Three dashes ('---')"
 " means: no text."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:471
+#: foodle-for-democracy-poll.php:472
 msgid ""
 "Define which of the categories to be displayed<br>underneath the answer "
 "columns."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2367
+#: foodle-for-democracy-poll.php:2369
 msgid "Define<br>Metafields"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4501
+#: foodle-for-democracy-poll.php:4503
 msgid "Defines the horizontal button alignment - default = \"left\"."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4502
+#: foodle-for-democracy-poll.php:4504
 msgid ""
 "Defines the user status requirement list for the link button display - "
 "default = \"logged-in, not-logged in\", meaning: display in both cases."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3308
+#: foodle-for-democracy-poll.php:3310
 msgid "Definition per sorted list (empty = not used)"
 msgstr ""
 
@@ -882,66 +882,66 @@ msgstr ""
 msgid "delete"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3183
+#: foodle-for-democracy-poll.php:3185
 msgid "Delete all orphaned metafield entries in the database"
 msgstr ""
 
-#: foodle-comments-shortcode.php:210
+#: foodle-comments-shortcode.php:214
 msgid "Delete this comment.<br>However, a related note will remain visible."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3350
+#: foodle-for-democracy-poll.php:3352
 msgid "Delete this Foodle capabilities row."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2472
+#: foodle-for-democracy-poll.php:2474
 msgid "Delete this metafield row."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3939
+#: foodle-for-democracy-poll.php:3941
 msgid "Delete unused data"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2189 foodle-for-democracy-poll.php:2211
+#: foodle-for-democracy-poll.php:2191 foodle-for-democracy-poll.php:2213
 msgid "deleted for"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4038
+#: foodle-for-democracy-poll.php:4040
 msgid "Democracy"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4039
+#: foodle-for-democracy-poll.php:4041
 msgid "Democracy admin"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3893
+#: foodle-for-democracy-poll.php:3895
 msgid "Democracy Poll & Foodle Admin Menu Colors"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4428
+#: foodle-for-democracy-poll.php:4430
 msgid "Democracy Poll shortcode use example."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4504
+#: foodle-for-democracy-poll.php:4506
 msgid ""
 "Democracy Poll stores the pages/posts where it considers presence of its "
 "shortcode. This plugin will consider the first entry per poll to be the "
 "master (if it exists anyway)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4205
+#: foodle-for-democracy-poll.php:4207
 msgid "Democracy Shortcode Use<br>(Page/Post ID, Status)"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3955
+#: foodle-for-democracy-poll.php:3957
 msgid "Democracy textarea template"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2739
+#: foodle-for-democracy-poll.php:2741
 msgid "Description displayed under the metafield"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2469
+#: foodle-for-democracy-poll.php:2471
 msgid ""
 "Determines, whether the field can be activated as category column in the<br>"
 "democracy poll edit page. If not, the field will be shown but be disabled "
@@ -950,7 +950,7 @@ msgid ""
 "answer columns in the Foodle table is not concerned here."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2470
+#: foodle-for-democracy-poll.php:2472
 msgid ""
 "Determines, whether the field can be activated as category per answer column "
 "in the<br>democracy poll edit page. If not, the field will be shown but be "
@@ -963,7 +963,7 @@ msgstr ""
 msgid "did not vote"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1540
+#: foodle-for-democracy-poll.php:1542
 msgid "Direct&nbsp;Support"
 msgstr ""
 
@@ -971,45 +971,45 @@ msgstr ""
 msgid "Disabled ('Array' found)"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:543
+#: foodle-for-democracy-poll.php:544
 msgid "Disabled selections will not be stored upon saving"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4439
+#: foodle-for-democracy-poll.php:4441
 msgid ""
 "Display everything as selected but without the special viewers areas "
 "(reminders area & hidden date column), without the title line and without "
 "the 'foodle_table_top_spacing' - 'foodle_table_bottom_spacing' stays active."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4434
+#: foodle-for-democracy-poll.php:4436
 msgid "Display selected categories (sorted) underneath the answer columns."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4433
+#: foodle-for-democracy-poll.php:4435
 msgid "Display the column with the selected category."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4432
+#: foodle-for-democracy-poll.php:4434
 msgid ""
 "Display the column with the vote date (will be visible for administrators "
 "and special viewers if so selected in the Foodle settings)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4441
+#: foodle-for-democracy-poll.php:4443
 msgid ""
 "Display the poll related comments (true) or not (false) (default = false)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4011
+#: foodle-for-democracy-poll.php:4013
 msgid "Don't display a safety query before saving"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4001
+#: foodle-for-democracy-poll.php:4003
 msgid "Don't display the warnings any more"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:760
+#: foodle-for-democracy-poll.php:762
 msgid "Down to the Foodle settings"
 msgstr ""
 
@@ -1025,41 +1025,41 @@ msgid ""
 "into Excel anyway!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3307
+#: foodle-for-democracy-poll.php:3309
 msgid "Drop-Down"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1446
+#: foodle-for-democracy-poll.php:1448
 msgid "Edit Email"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2402
+#: foodle-for-democracy-poll.php:2404
 msgid "Edit the Reminder Email for \"Lazybones\""
 msgstr ""
 
-#: foodle-comments-shortcode.php:209
+#: foodle-comments-shortcode.php:213
 msgid ""
 "Edit this comment.<br>The comment background color and<br>date will change "
 "to indicate this."
 msgstr ""
 
-#: foodle-comments-shortcode.php:272
+#: foodle-comments-shortcode.php:276
 msgid "Edit-Mode"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2370
+#: foodle-for-democracy-poll.php:2372
 msgid "Edit<br>Email"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2725
+#: foodle-for-democracy-poll.php:2727
 msgid "eliminate match"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3678
+#: foodle-for-democracy-poll.php:3680
 msgid "eMail Content"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3943
+#: foodle-for-democracy-poll.php:3945
 msgid "Email Definition"
 msgstr ""
 
@@ -1067,7 +1067,7 @@ msgstr ""
 msgid "emails"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2555
+#: foodle-for-democracy-poll.php:2557
 msgid "Enable/Disable Category Selections"
 msgstr ""
 
@@ -1078,13 +1078,13 @@ msgid ""
 "additional functions."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2189 foodle-for-democracy-poll.php:2211
+#: foodle-for-democracy-poll.php:2191 foodle-for-democracy-poll.php:2213
 msgid "entry was"
 msgid_plural "entries were"
 msgstr[0] ""
 msgstr[1] ""
 
-#: foodle-for-democracy-poll.php:4773
+#: foodle-for-democracy-poll.php:4775
 msgid "ERROR"
 msgstr ""
 
@@ -1104,15 +1104,15 @@ msgstr ""
 msgid "Error(s)"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3296
+#: foodle-for-democracy-poll.php:3298
 msgid "Error: don't use (array content found)"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4787
+#: foodle-for-democracy-poll.php:4789
 msgid "ERROR: The action was most probably not properly performed!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3316
+#: foodle-for-democracy-poll.php:3318
 msgid "Error: Use has been disabled"
 msgstr ""
 
@@ -1124,27 +1124,27 @@ msgstr ""
 msgid "Errors occurred"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1095
+#: foodle-for-democracy-poll.php:1097
 msgid "Every second month"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:633
+#: foodle-for-democracy-poll.php:634
 msgid "Everyone voted already."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4012
+#: foodle-for-democracy-poll.php:4014
 msgid "Except for deleting metafield entries."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:545
+#: foodle-for-democracy-poll.php:546
 msgid "existing field"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4261
+#: foodle-for-democracy-poll.php:4263
 msgid "Explanations"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1523
+#: foodle-for-democracy-poll.php:1525
 msgid "FAQs"
 msgstr ""
 
@@ -1152,7 +1152,7 @@ msgstr ""
 msgid "February"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2679
+#: foodle-for-democracy-poll.php:2681
 msgid "Field key and name"
 msgstr ""
 
@@ -1160,53 +1160,53 @@ msgstr ""
 msgid "Fine - and now go back"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4040
+#: foodle-for-democracy-poll.php:4042
 msgid "Foodle"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4565
+#: foodle-for-democracy-poll.php:4567
 msgid ""
 "Foodle 'Archive Do Not Show' shortcode use example: the shortcode requires a "
 "closing tag to contain the content to be controlled."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4479
+#: foodle-for-democracy-poll.php:4481
 msgid ""
 "Foodle 'bar graph' shortcode use example inside Democracy Poll's own text "
 "field."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4478
+#: foodle-for-democracy-poll.php:4480
 msgid "Foodle 'bar graph' shortcode use example."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4455
+#: foodle-for-democracy-poll.php:4457
 msgid ""
 "Foodle 'Comments' shortcode use example inside Democracy Poll's own text "
 "field."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4454
+#: foodle-for-democracy-poll.php:4456
 msgid "Foodle 'Comments' shortcode use example."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4548
+#: foodle-for-democracy-poll.php:4550
 msgid ""
 "Foodle 'Display On For Roles' shortcode use example: the shortcode requires "
 "a closing tag to contain the content to be controlled."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4496
+#: foodle-for-democracy-poll.php:4498
 msgid ""
 "Foodle 'Link Democracy Poll' shortcode use example inside Democracy Poll's "
 "own text field."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4495
+#: foodle-for-democracy-poll.php:4497
 msgid "Foodle 'Link Democracy Poll' shortcode use example."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4518
+#: foodle-for-democracy-poll.php:4520
 msgid ""
 "Foodle 'Show Extra Fields' shortcode use example: the shortcode has no "
 "parameters."
@@ -1216,73 +1216,73 @@ msgstr ""
 msgid "Foodle Add-on for Democracy Poll"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4041
+#: foodle-for-democracy-poll.php:4043
 msgid "Foodle admin"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4025
+#: foodle-for-democracy-poll.php:4027
 msgid "Foodle front end tooltips"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4532
+#: foodle-for-democracy-poll.php:4534
 msgid "Foodle Poll Statistics and Database Check shortcode use example."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1462 foodle-for-democracy-poll.php:3938
+#: foodle-for-democracy-poll.php:1464 foodle-for-democracy-poll.php:3940
 msgid "Foodle Settings"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1511
+#: foodle-for-democracy-poll.php:1513
 msgid "Foodle Shortcode and Email Option"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4429
+#: foodle-for-democracy-poll.php:4431
 msgid "Foodle shortcode use example."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4205
+#: foodle-for-democracy-poll.php:4207
 msgid "Foodle Shortcode Use<br>(Page/Post ID, Status)"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4605
+#: foodle-for-democracy-poll.php:4607
 msgid "Foodle smooth scrolling use example."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3849
+#: foodle-for-democracy-poll.php:3851
 msgid "Foodle Table Headline"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3839
+#: foodle-for-democracy-poll.php:3841
 msgid "Foodle Title"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4631
+#: foodle-for-democracy-poll.php:4633
 msgid "Foodle's horizontal line."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1556
+#: foodle-for-democracy-poll.php:1558
 msgid "Foodle-Settings"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2372
+#: foodle-for-democracy-poll.php:2374
 msgid "Foodle<br>Settings"
 msgstr ""
 
-#: foodle-comments-shortcode.php:207 foodle-comments-shortcode.php:313
+#: foodle-comments-shortcode.php:211 foodle-comments-shortcode.php:317
 msgid "for"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1533
+#: foodle-for-democracy-poll.php:1535
 msgid "For plugin information, please consult the"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4684
+#: foodle-for-democracy-poll.php:4686
 msgid ""
 "For the date column. In original state: Just for font-size, angle not used "
 "(0deg)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1076
+#: foodle-for-democracy-poll.php:1078
 msgid "Found in posts"
 msgstr ""
 
@@ -1302,7 +1302,7 @@ msgstr ""
 msgid "has no ending date. Therefore, reminders are inhibited."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3995
+#: foodle-for-democracy-poll.php:3997
 msgid "Help tooltips"
 msgstr ""
 
@@ -1310,7 +1310,7 @@ msgstr ""
 msgid "hidden"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4440
+#: foodle-for-democracy-poll.php:4442
 msgid ""
 "Highlight in green color the first x voters that voted for column y (if only "
 "one parameter is given, x.1 is assumed, i.e. x at first column, special "
@@ -1319,13 +1319,13 @@ msgid ""
 "come/first-serve basis."
 msgstr ""
 
-#: foodle-comments-shortcode.php:289 foodle-foodle-shortcode.php:734
+#: foodle-comments-shortcode.php:293 foodle-foodle-shortcode.php:734
 msgid ""
 "Hint for small screens: horizontal scrolling may be available through "
 "trackpad use, screen wiping or arrow keys"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4283 foodle-for-democracy-poll.php:4616
+#: foodle-for-democracy-poll.php:4285 foodle-for-democracy-poll.php:4618
 msgid "How to handle your own CSS styles"
 msgstr ""
 
@@ -1333,24 +1333,24 @@ msgstr ""
 msgid "https://de.wordpress.org/plugins/foodle-for-democracy-poll/"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4620
+#: foodle-for-democracy-poll.php:4622
 msgid "IDs / Classes"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3210
+#: foodle-for-democracy-poll.php:3212
 msgid ""
 "If selected:<br>The below list is used for metafield content (sub-categories)"
 " sorting and drop-down entry.<br>Users can only select data found in this "
 "list!<br>A Drop-Down will override Regular Expressions!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3209
+#: foodle-for-democracy-poll.php:3211
 msgid ""
 "If selected:<br>The below list is used for metafield content (sub-categories)"
 " sorting only.<br>In this case, you may as well use substrings for sorting."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2468
+#: foodle-for-democracy-poll.php:2470
 msgid ""
 "If you determine the id or name of a related existing input field in the "
 "user profile,<br>you can herewith link this existing input with your own "
@@ -1359,7 +1359,7 @@ msgid ""
 "name reference, you must use &.<br>(Content is being validated during input)"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1177
+#: foodle-for-democracy-poll.php:1179
 msgid ""
 "If you like this plugin, then <a target=\"_blank\" href=\"https://wordpress."
 "org/support/plugin/foodle-for-democracy-poll/reviews/#new-post\">please "
@@ -1394,11 +1394,11 @@ msgstr ""
 msgid "Impact &rArr; Reminder email recipients"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1536
+#: foodle-for-democracy-poll.php:1538
 msgid "In case of questions or issues, you may use the"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3747
+#: foodle-for-democracy-poll.php:3749
 msgid ""
 "In order to identify this plugin and Democracy Poll easier in the admin "
 "menu<br> and/or admin toolbar, you may chose any convenient highlighting "
@@ -1406,11 +1406,11 @@ msgid ""
 "<br>Default: #8CBD5A."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2474
+#: foodle-for-democracy-poll.php:2476
 msgid "In such case, any RegExp content will be lost in that new first row."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1178
+#: foodle-for-democracy-poll.php:1180
 msgid "In such case, you could as well "
 msgstr ""
 
@@ -1418,29 +1418,29 @@ msgstr ""
 msgid "in_different_posts"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4743
+#: foodle-for-democracy-poll.php:4745
 msgid "INFO"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1490
+#: foodle-for-democracy-poll.php:1492
 msgid "Information"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2738
+#: foodle-for-democracy-poll.php:2740
 msgid "Input description"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:498
+#: foodle-for-democracy-poll.php:499
 msgid ""
 "Insert the template after existing text<br>in the Democracy Poll textarea."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:496
+#: foodle-for-democracy-poll.php:497
 msgid ""
 "Insert the template before existing text<br>in the Democracy Poll textarea."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4436
+#: foodle-for-democracy-poll.php:4438
 msgid ""
 "Instead of displaying the answers as columns with green marks for each vote: "
 "list the answers of each voter as one column - this may be especially "
@@ -1451,15 +1451,15 @@ msgstr ""
 msgid "Interactive"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3165
+#: foodle-for-democracy-poll.php:3167
 msgid "Invalid Regular Expression"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:679 foodle-for-democracy-poll.php:680
+#: foodle-for-democracy-poll.php:680 foodle-for-democracy-poll.php:681
 msgid "IPs storage status"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3750
+#: foodle-for-democracy-poll.php:3752
 msgid "is not included for safety reasons."
 msgstr ""
 
@@ -1475,23 +1475,23 @@ msgstr ""
 msgid "June"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3894
+#: foodle-for-democracy-poll.php:3896
 msgid "Just meant as a smooth highlighting of these two plugin links."
 msgstr ""
 
-#: foodle-comments-shortcode.php:224
-msgid "Just Own & Admin Comments here"
+#: foodle-comments-shortcode.php:228
+msgid "Just Own, Non-Voters & Admin Comments here"
 msgstr ""
 
 #: foodle-comments-shortcode.php:73 foodle-comments-shortcode.php:75
 msgid "Kind regards"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4505
+#: foodle-for-democracy-poll.php:4507
 msgid "Known Limitations"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4269 foodle-for-democracy-poll.php:4290
+#: foodle-for-democracy-poll.php:4271 foodle-for-democracy-poll.php:4292
 msgid "Latest important updates"
 msgstr ""
 
@@ -1499,27 +1499,27 @@ msgstr ""
 msgid "Link"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2717
+#: foodle-for-democracy-poll.php:2719
 msgid "Link existing id/#id/&name"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3873
+#: foodle-for-democracy-poll.php:3875
 msgid "Link visible for admins"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3874
+#: foodle-for-democracy-poll.php:3876
 msgid "Link visible for non-admins"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4266
+#: foodle-for-democracy-poll.php:4268
 msgid "Links to important chapters on this page"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4431
+#: foodle-for-democracy-poll.php:4433
 msgid "Links to the Democracy Poll id."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4031
+#: foodle-for-democracy-poll.php:4033
 msgid "Locations where the Foodle scroll up button shall be active"
 msgstr ""
 
@@ -1527,7 +1527,7 @@ msgstr ""
 msgid "lost password"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3981
+#: foodle-for-democracy-poll.php:3983
 msgid "Make the Foodle metafields acccessible in the user profile"
 msgstr ""
 
@@ -1535,11 +1535,11 @@ msgstr ""
 msgid "March"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3437
+#: foodle-for-democracy-poll.php:3439
 msgid "Mark"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2724
+#: foodle-for-democracy-poll.php:2726
 msgid "Match replacement"
 msgstr ""
 
@@ -1547,23 +1547,23 @@ msgstr ""
 msgid "May"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3904
+#: foodle-for-democracy-poll.php:3906
 msgid "May be necessary to avoid conflicts in certain cases."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1430
+#: foodle-for-democracy-poll.php:1432
 msgid "Metafield Defaults & Sorting"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3936
+#: foodle-for-democracy-poll.php:3938
 msgid "Metafield definiton"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3222
+#: foodle-for-democracy-poll.php:3224
 msgid "Metafield Name"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2368
+#: foodle-for-democracy-poll.php:2370
 msgid "Metafield<br>Defaults & Sorting"
 msgstr ""
 
@@ -1571,15 +1571,15 @@ msgstr ""
 msgid "Michael Finkenberger"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2255
+#: foodle-for-democracy-poll.php:2257
 msgid "Minimum one metafield name found empty. Such rows are ignored"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2063
+#: foodle-for-democracy-poll.php:2065
 msgid "Minimum one role/user name found empty. Such rows are ignored"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3260
+#: foodle-for-democracy-poll.php:3262
 msgid "Modify sub-category"
 msgstr ""
 
@@ -1587,31 +1587,31 @@ msgstr ""
 msgid "Monday"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:680
+#: foodle-for-democracy-poll.php:681
 msgid "Mouse-hover or touch (here and above)"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:679
+#: foodle-for-democracy-poll.php:680
 msgid "Mouse-hover or touch (here and below)"
 msgstr ""
 
-#: foodle-comments-shortcode.php:311 foodle-comments-shortcode.php:313
+#: foodle-comments-shortcode.php:315 foodle-comments-shortcode.php:317
 msgid "New comment"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1763
+#: foodle-for-democracy-poll.php:1765
 msgid "New Poll"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3975
+#: foodle-for-democracy-poll.php:3977
 msgid "Next check"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2730 foodle-for-democracy-poll.php:2734
+#: foodle-for-democracy-poll.php:2732 foodle-for-democracy-poll.php:2736
 msgid "no"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3262
+#: foodle-for-democracy-poll.php:3264
 msgid "No categories to define sorting for, yet"
 msgstr ""
 
@@ -1623,7 +1623,7 @@ msgstr ""
 msgid "No change in the Foodle categories settings for poll id"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2740
+#: foodle-for-democracy-poll.php:2742
 msgid "no description"
 msgstr ""
 
@@ -1631,31 +1631,31 @@ msgstr ""
 msgid "No emails were sent"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:515
+#: foodle-for-democracy-poll.php:516
 msgid "No metafields to select from for this poll, yet!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3183
+#: foodle-for-democracy-poll.php:3185
 msgid "No orphaned metafields to delete in the database"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3446
+#: foodle-for-democracy-poll.php:3448
 msgid "No reminders"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4015
+#: foodle-for-democracy-poll.php:4017
 msgid "No safety query"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3414
+#: foodle-for-democracy-poll.php:3416
 msgid "No selection"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3443
+#: foodle-for-democracy-poll.php:3445
 msgid "No voter"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4005
+#: foodle-for-democracy-poll.php:4007
 msgid "No warnings"
 msgstr ""
 
@@ -1663,29 +1663,29 @@ msgstr ""
 msgid "no_errors"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:637
+#: foodle-for-democracy-poll.php:638
 msgid ""
 "NOT all (maybe the brandnew) Foodle poll parameters have been saved so far, "
 "so they are still in their programmed default state."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:634
+#: foodle-for-democracy-poll.php:635
 msgid "Not everyone voted so far."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3778
+#: foodle-for-democracy-poll.php:3780
 msgid "Not scheduled"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2659
+#: foodle-for-democracy-poll.php:2661
 msgid "not used"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3300
+#: foodle-for-democracy-poll.php:3302
 msgid "Not used, yet"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3413
+#: foodle-for-democracy-poll.php:3415
 msgid "Nothing"
 msgstr ""
 
@@ -1701,7 +1701,7 @@ msgstr ""
 msgid "Number_of_"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4505
+#: foodle-for-democracy-poll.php:4507
 msgid ""
 "Obviously, as tests revealed, Democracy Poll will record the pages/posts "
 "with its shortcode upon page/post display only, hence, shortcode deletions "
@@ -1720,7 +1720,7 @@ msgstr ""
 msgid "October"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4728
+#: foodle-for-democracy-poll.php:4730
 msgid "OK"
 msgstr ""
 
@@ -1728,7 +1728,7 @@ msgstr ""
 msgid "On"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2467
+#: foodle-for-democracy-poll.php:2469
 msgid ""
 "Once a Regular Expression match is found (if defined in the lefthand input),"
 "<br>this is the replacement string. Leave empty to delete the matched string."
@@ -1736,15 +1736,15 @@ msgid ""
 "inputs.<br>(Content is being validated during input)"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3261
+#: foodle-for-democracy-poll.php:3263
 msgid "One line per item (sorted)"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3206
+#: foodle-for-democracy-poll.php:3208
 msgid "One metafield content found (number of occurrences)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4504
+#: foodle-for-democracy-poll.php:4506
 msgid "One word on the link to the (main) poll page/post (see next shortcode)"
 msgstr ""
 
@@ -1752,23 +1752,23 @@ msgstr ""
 msgid "open"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2690
+#: foodle-for-democracy-poll.php:2692
 msgid "Optional RegExp"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1539
+#: foodle-for-democracy-poll.php:1541
 msgid "or contact the plugin author directly under"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2718
+#: foodle-for-democracy-poll.php:2720
 msgid "Original input id or name"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2416
+#: foodle-for-democracy-poll.php:2418
 msgid "Other Settings to Control Foodle"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3903
+#: foodle-for-democracy-poll.php:3905
 msgid "Page and Post IDs with Foodle's interactive AJAX switched off"
 msgstr ""
 
@@ -1784,7 +1784,7 @@ msgstr ""
 msgid "participated"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4206
+#: foodle-for-democracy-poll.php:4208
 msgid "password"
 msgstr ""
 
@@ -1796,7 +1796,7 @@ msgstr ""
 msgid "Permalink could not be retrieved"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2377
+#: foodle-for-democracy-poll.php:2379
 msgid ""
 "Please consult the 'Help' tabs at the top and the Tips tab above for "
 "detailed explanations and/or use cases."
@@ -1807,15 +1807,15 @@ msgstr ""
 msgid "Please use the related '%s' field in the %s area for your input"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1538
+#: foodle-for-democracy-poll.php:1540
 msgid "Plugin&nbsp;Supportpage"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3700
+#: foodle-for-democracy-poll.php:3702
 msgid "Poll"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4205
+#: foodle-for-democracy-poll.php:4207
 msgid "Poll ID"
 msgstr ""
 
@@ -1831,7 +1831,7 @@ msgstr ""
 msgid "Poll id seems incorrect"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4205
+#: foodle-for-democracy-poll.php:4207
 msgid "Poll Name"
 msgstr ""
 
@@ -1839,15 +1839,15 @@ msgstr ""
 msgid "Poll participants who<br>did not vote, yet"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:679 foodle-for-democracy-poll.php:680
+#: foodle-for-democracy-poll.php:680 foodle-for-democracy-poll.php:681
 msgid "Poll participation/warning status"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1180
+#: foodle-for-democracy-poll.php:1182
 msgid "Poll results so far"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3951
+#: foodle-for-democracy-poll.php:3953
 msgid "Pre-defined user template for use in Democracy's textarea of each poll"
 msgstr ""
 
@@ -1859,33 +1859,33 @@ msgstr ""
 msgid "profile fields are not defined (yet)"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1181
+#: foodle-for-democracy-poll.php:1183
 msgid "Rate of participation"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:638
+#: foodle-for-democracy-poll.php:639
 msgid "Received comments will be<br>visualized as a tooltip."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2709
+#: foodle-for-democracy-poll.php:2711
 msgid "RECOVER"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1004
+#: foodle-for-democracy-poll.php:1006
 msgid "Refresh"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2189 foodle-for-democracy-poll.php:2211
+#: foodle-for-democracy-poll.php:2191 foodle-for-democracy-poll.php:2213
 msgid "registered user"
 msgid_plural "registered users"
 msgstr[0] ""
 msgstr[1] ""
 
-#: foodle-for-democracy-poll.php:2546
+#: foodle-for-democracy-poll.php:2548
 msgid "Regular Expression"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3750
+#: foodle-for-democracy-poll.php:3752
 msgid "Remark"
 msgstr ""
 
@@ -1897,11 +1897,11 @@ msgstr ""
 msgid "Reminder for Lazybones &#x1F609;"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3971
+#: foodle-for-democracy-poll.php:3973
 msgid "Remove Democracy Poll votes' expiring regularly"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3207
+#: foodle-for-democracy-poll.php:3209
 msgid ""
 "Replace the existing input found (and all its occurrences) by a new input (= "
 "sub-category for the polls).<br>This may be used to normalize user inputs if "
@@ -1911,21 +1911,21 @@ msgid ""
 "</span>"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:497
+#: foodle-for-democracy-poll.php:498
 msgid "Replace the whole Democracy Poll<br>textarea with the template."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3292
+#: foodle-for-democracy-poll.php:3294
 msgid "Replace this entry by:"
 msgid_plural "Replace all %d entries by:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: foodle-for-democracy-poll.php:2554
+#: foodle-for-democracy-poll.php:2556
 msgid "Replacement String"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2189 foodle-for-democracy-poll.php:2211
+#: foodle-for-democracy-poll.php:2191 foodle-for-democracy-poll.php:2213
 msgid "Result"
 msgstr ""
 
@@ -1937,11 +1937,11 @@ msgstr ""
 msgid "Righthand column sums <u>in</u>clude marked voters"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3411
+#: foodle-for-democracy-poll.php:3413
 msgid "Role / User"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3416
+#: foodle-for-democracy-poll.php:3418
 msgid "Roles"
 msgstr ""
 
@@ -1953,45 +1953,45 @@ msgstr ""
 msgid "Saturday"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3332
+#: foodle-for-democracy-poll.php:3334
 msgid "Save defaults & sorting"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4182
+#: foodle-for-democracy-poll.php:4184
 msgid "Save Foodle settings"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3187
+#: foodle-for-democracy-poll.php:3189
 msgid "Save metafields definition"
 msgstr ""
 
-#: foodle-comments-shortcode.php:316
+#: foodle-comments-shortcode.php:320
 msgid "Save poll comment"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3659
+#: foodle-for-democracy-poll.php:3661
 msgid "Save special users setting"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1670
+#: foodle-for-democracy-poll.php:1672
 msgid "Scroll to top"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2696
+#: foodle-for-democracy-poll.php:2698
 msgid "Select existing field name"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3367
+#: foodle-for-democracy-poll.php:3369
 msgid "Select Roles & Users"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2395
+#: foodle-for-democracy-poll.php:2397
 msgid ""
 "Select Special Roles and / or Users for Poll Marking, Hidden Views and eMail "
 "Non-Reminders"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3760
+#: foodle-for-democracy-poll.php:3762
 msgid ""
 "Select the locations where to display the Foodle scroll up button.<br>You "
 "can thus also avoid conflicts with the theme or other plugins.<br><span "
@@ -2003,7 +2003,7 @@ msgstr ""
 msgid "Select the roles concerned for this Foodle (none selected = all roles)"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:479
+#: foodle-for-democracy-poll.php:480
 msgid ""
 "Select the roles concerned for this Foodle.<br>The selected roles are "
 "typically used for the reminder emails and for statistics.<br>You might want "
@@ -2018,14 +2018,14 @@ msgid ""
 "vote so far (none selected = all roles)"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:478
+#: foodle-for-democracy-poll.php:479
 msgid ""
 "Select the roles to see the bar graph tooltip, which displays users who did "
 "not vote so far.<br>Remark: The bar graph should of course be visible for "
 "the roles selected (check above)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3348
+#: foodle-for-democracy-poll.php:3350
 msgid ""
 "Selection of roles and users.<br> A 'No selection' entry will delete the row "
 "upon saving."
@@ -2041,11 +2041,11 @@ msgstr ""
 msgid "September"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3368
+#: foodle-for-democracy-poll.php:3370
 msgid "Set Foodle Capabilities"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3832
+#: foodle-for-democracy-poll.php:3834
 msgid "Setting"
 msgstr ""
 
@@ -2053,28 +2053,28 @@ msgstr ""
 msgid "Shall those reminders really be submitted?"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4260
+#: foodle-for-democracy-poll.php:4262
 msgid "Shortcode Parameters"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1454 foodle-for-democracy-poll.php:3944
+#: foodle-for-democracy-poll.php:1456 foodle-for-democracy-poll.php:3946
 msgid "Shortcode Use"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2371
+#: foodle-for-democracy-poll.php:2373
 msgid "Shortcode<br>Use"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3880
+#: foodle-for-democracy-poll.php:3882
 msgid ""
 "Show any vote date and vote time to administrators and special viewers anyway"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3985
+#: foodle-for-democracy-poll.php:3987
 msgid "Show Foodle metafields in user profile"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3965
+#: foodle-for-democracy-poll.php:3967
 msgid "Show in admin menu toolbar"
 msgstr ""
 
@@ -2086,23 +2086,23 @@ msgstr ""
 msgid "Show refresh button <u>before</u> voting"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3961
+#: foodle-for-democracy-poll.php:3963
 msgid "Show the Foodle menu in the admin menu toolbar"
 msgstr ""
 
-#: foodle-comments-shortcode.php:206
+#: foodle-comments-shortcode.php:210
 msgid "So far no comments"
 msgstr ""
 
-#: foodle-comments-shortcode.php:206
-msgid "So far no own and/or admin comments"
+#: foodle-comments-shortcode.php:210
+msgid "So far no own, non-voter and/or admin comments"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4270 foodle-for-democracy-poll.php:4333
+#: foodle-for-democracy-poll.php:4272 foodle-for-democracy-poll.php:4335
 msgid "Some general considerations"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1174
+#: foodle-for-democracy-poll.php:1176
 msgid "Sorting"
 msgstr ""
 
@@ -2110,25 +2110,25 @@ msgstr ""
 msgid "Sorting button text"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1438
+#: foodle-for-democracy-poll.php:1440
 msgid "Special Roles & Users"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3937
+#: foodle-for-democracy-poll.php:3939
 msgid "Special roles/users"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3440
+#: foodle-for-democracy-poll.php:3442
 msgid "Special view"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3881
+#: foodle-for-democracy-poll.php:3883
 msgid ""
 "Special viewers can be selected in the tab 'Special Roles & Users'. Time "
 "will only display if the date is being displayed!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2369
+#: foodle-for-democracy-poll.php:2371
 msgid "Special<br>Roles & Users"
 msgstr ""
 
@@ -2136,15 +2136,15 @@ msgstr ""
 msgid "Statistics & Database Check"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3831
+#: foodle-for-democracy-poll.php:3833
 msgid "Subject"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:618
+#: foodle-for-democracy-poll.php:619
 msgid "Submit category & parameter selection"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:475
+#: foodle-for-democracy-poll.php:476
 msgid "Submit your Foodle category & parameter<br>selections with this button."
 msgstr ""
 
@@ -2152,19 +2152,19 @@ msgstr ""
 msgid "Sunday"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1532
+#: foodle-for-democracy-poll.php:1534
 msgid "Support Hints"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4021
+#: foodle-for-democracy-poll.php:4023
 msgid "Switch on Foodle front end tooltips"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3991
+#: foodle-for-democracy-poll.php:3993
 msgid "Switch on help tooltips"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4259
+#: foodle-for-democracy-poll.php:4261
 msgid "Switch On/Off"
 msgstr ""
 
@@ -2172,19 +2172,19 @@ msgstr ""
 msgid "Table"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1176
+#: foodle-for-democracy-poll.php:1178
 msgid "Thanks a lot for using Foodle"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4641
+#: foodle-for-democracy-poll.php:4643
 msgid "The &lt;div&gt; padding box around the bar graph."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4639
+#: foodle-for-democracy-poll.php:4641
 msgid "The &lt;div&gt; title above the bar graph."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3742
+#: foodle-for-democracy-poll.php:3744
 msgid ""
 "The 'Foodle Title' will be used and displayed throughout this plugin<br>in "
 "several places including the user profile area.<br><span style='color:"
@@ -2192,87 +2192,87 @@ msgid ""
 "</span>"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4334
+#: foodle-for-democracy-poll.php:4336
 msgid ""
 "The basic idea for this plugin was developed when the need for polls arrived "
 "for the choir I have the pleasure to be part of: <a target=\"_blank\" "
 "href=\"https://voicesunlimited.de\">Voices Unlimited</a>."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4663
+#: foodle-for-democracy-poll.php:4665
 msgid "The button in the email-reminder area."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4698
+#: foodle-for-democracy-poll.php:4700
 msgid ""
 "The button to delete the foodle-date entry. In original state: adapted to "
 "the back end profile page."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4630
+#: foodle-for-democracy-poll.php:4632
 msgid ""
 "The button to start an AJAX refresh of the Democracy Poll results display."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4699
+#: foodle-for-democracy-poll.php:4701
 msgid "The button to submit the form. In original state: not used."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4665
+#: foodle-for-democracy-poll.php:4667
 msgid ""
 "The button to switch sorting modes in the Foodle table. In original state: "
 "\"white-space:nowrap;\" plus a few others."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4660
+#: foodle-for-democracy-poll.php:4662
 msgid ""
 "The button underneath the 'foodle-comments' shortcode new comment input to "
 "submit a comment."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4685
+#: foodle-for-democracy-poll.php:4687
 msgid ""
 "The button underneath the Foodle table to download the table to Excel format."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4666
+#: foodle-for-democracy-poll.php:4668
 msgid "The button used by shortcode 'foodle-link-democracy-poll'."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4653
+#: foodle-for-democracy-poll.php:4655
 msgid "The comments column of the Foodle comments table."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4652
+#: foodle-for-democracy-poll.php:4654
 msgid "The date column of the Foodle comments table."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3913
+#: foodle-for-democracy-poll.php:3915
 msgid "The datepicker format to be used for input type 'foodle-date'"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4582
+#: foodle-for-democracy-poll.php:4584
 msgid ""
 "The delay to show the tooltip in a ms (default if missing = \"400\" ms)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4588
+#: foodle-for-democracy-poll.php:4590
 msgid "The delay to show the tooltip in x ms (default if missing = \"0\" ms)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4654
+#: foodle-for-democracy-poll.php:4656
 msgid "The delete column of the Foodle comments table."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4263
+#: foodle-for-democracy-poll.php:4265
 msgid "The Democracy Poll edit page enhanced with a few Foodle features"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4284 foodle-for-democracy-poll.php:4706
+#: foodle-for-democracy-poll.php:4286 foodle-for-democracy-poll.php:4708
 msgid "The Democracy Poll Edit Page Updates"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4623
+#: foodle-for-democracy-poll.php:4625
 msgid ""
 "The Democracy Poll front end in general.<br><br>You may want to further "
 "inspect any elements of interest with your browser, searching for classes "
@@ -2282,37 +2282,37 @@ msgid ""
 "Settings')."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4626
+#: foodle-for-democracy-poll.php:4628
 msgid ""
 "The Democracy Poll front end when displaying the voting results. For all "
 "other explanations: see class '.democracy'."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4627
+#: foodle-for-democracy-poll.php:4629
 msgid ""
 "The Democracy Poll front end when the viewing user did already vote for this "
 "poll. For all other explanations: see class '.democracy'."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4628
+#: foodle-for-democracy-poll.php:4630
 msgid ""
 "The Democracy Poll front end when the viewing user did not yet vote for this "
 "poll. For all other explanations: see class '.democracy'."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4625
+#: foodle-for-democracy-poll.php:4627
 msgid ""
 "The Democracy Poll front end when voting. For all other explanations: see "
 "class '.democracy'."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4457 foodle-for-democracy-poll.php:4481
+#: foodle-for-democracy-poll.php:4459 foodle-for-democracy-poll.php:4483
 msgid ""
 "The Democracy Poll id.<br>For use inside Democracy Poll's own text field, "
 "you may provide \"self\" as a valid id value."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4498
+#: foodle-for-democracy-poll.php:4500
 msgid ""
 "The Democracy Poll id.<br>The shortcode will generate an HTML-link to the "
 "first page/post stored in the poll database (if this is the case). For use "
@@ -2320,7 +2320,7 @@ msgid ""
 "id value."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:495
+#: foodle-for-democracy-poll.php:496
 msgid ""
 "The Democracy Poll textarea.<br>The text herein will be displayed under the "
 "poll.<br>Shortcodes are welcome.<br><span style='color:#0047b3'>For "
@@ -2328,49 +2328,49 @@ msgid ""
 "id='self' can be used.</span>"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1876
+#: foodle-for-democracy-poll.php:1878
 msgid "The democracy poll url could not properly be retrieved"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4624
+#: foodle-for-democracy-poll.php:4626
 msgid ""
 "The Democracy Poll's textarea. Listed here, as Democracy Poll sets it to "
 "'opacity:0.8;' - just in case this needs to be changed."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4607
+#: foodle-for-democracy-poll.php:4609
 msgid ""
 "The duration of the scroll event in a ms (default if missing = \"1500\" ms)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4608
+#: foodle-for-democracy-poll.php:4610
 msgid ""
 "The easing effect b of the scroll event (default if missing = \"swing\").<br>"
 "Besides \"linear\" and \"swing\", <a href=\"https://easings.net\">you may "
 "look here for typical easings</a>"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2285
+#: foodle-for-democracy-poll.php:2287
 msgid "The email content didn't change."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3674
+#: foodle-for-democracy-poll.php:3676
 msgid ""
 "The eMail content has not been set, yet. You will not be able to send "
 "reminder emails to late poll users!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3676
+#: foodle-for-democracy-poll.php:3678
 msgid ""
 "The eMail content is ready to use. You may initiate reminder emails to late "
 "poll users!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2291
+#: foodle-for-democracy-poll.php:2293
 msgid "The email content was properly stored."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2295
+#: foodle-for-democracy-poll.php:2297
 msgid ""
 "The email content wasn't stored due to text missing (looking for at least "
 "one word with three letters minimum...)!"
@@ -2380,11 +2380,11 @@ msgstr ""
 msgid "The email text was not stored, yet"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4648
+#: foodle-for-democracy-poll.php:4650
 msgid "The first Foodle comments table headline with the poll name."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1491
+#: foodle-for-democracy-poll.php:1493
 msgid ""
 "The following 'help' tabs may be consulted for detailed explanations and "
 "hints for their related topic's usage.</p>\n"
@@ -2400,51 +2400,51 @@ msgstr ""
 msgid "The following reminders were already submitted:"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4281 foodle-for-democracy-poll.php:4574
+#: foodle-for-democracy-poll.php:4283 foodle-for-democracy-poll.php:4576
 msgid "The Foodle '(Help- and Warning-)Tooltips'"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4280 foodle-for-democracy-poll.php:4558
+#: foodle-for-democracy-poll.php:4282 foodle-for-democracy-poll.php:4560
 msgid "The Foodle 'Archive Do Not Show' Shortcode"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4275 foodle-for-democracy-poll.php:4471
+#: foodle-for-democracy-poll.php:4277 foodle-for-democracy-poll.php:4473
 msgid "The Foodle 'Bar Graph' Shortcode"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4274 foodle-for-democracy-poll.php:4447
+#: foodle-for-democracy-poll.php:4276 foodle-for-democracy-poll.php:4449
 msgid "The Foodle 'Comments' Shortcode"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4279 foodle-for-democracy-poll.php:4541
+#: foodle-for-democracy-poll.php:4281 foodle-for-democracy-poll.php:4543
 msgid "The Foodle 'Display On For Roles' Shortcode"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4276 foodle-for-democracy-poll.php:4488
+#: foodle-for-democracy-poll.php:4278 foodle-for-democracy-poll.php:4490
 msgid "The Foodle 'Link Democracy Poll' Shortcode"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4278 foodle-for-democracy-poll.php:4525
+#: foodle-for-democracy-poll.php:4280 foodle-for-democracy-poll.php:4527
 msgid "The Foodle 'Poll Statistics and Database Check' Shortcode"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4277 foodle-for-democracy-poll.php:4511
+#: foodle-for-democracy-poll.php:4279 foodle-for-democracy-poll.php:4513
 msgid "The Foodle 'Show Extra Fields' Shortcode"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4282 foodle-for-democracy-poll.php:4598
+#: foodle-for-democracy-poll.php:4284 foodle-for-democracy-poll.php:4600
 msgid "The Foodle 'Smooth Scrolling Function'"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2085
+#: foodle-for-democracy-poll.php:2087
 msgid "The Foodle 'Special Roles & Users' definiton did not change"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2083
+#: foodle-for-democracy-poll.php:2085
 msgid "The Foodle 'Special Roles & Users' definiton was properly set"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1879
+#: foodle-for-democracy-poll.php:1881
 msgid ""
 "The Foodle categories could not properly be set during democracy poll edit"
 msgstr ""
@@ -2453,39 +2453,39 @@ msgstr ""
 msgid "The Foodle categories settings were properly stored for poll id"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2095
+#: foodle-for-democracy-poll.php:2097
 msgid "The Foodle Defaults & Sorting definition was properly saved"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2103
+#: foodle-for-democracy-poll.php:2105
 msgid "The Foodle Defaults & Sorting did not change"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2099
+#: foodle-for-democracy-poll.php:2101
 msgid "The Foodle Defaults & Sorting update failed"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2273
+#: foodle-for-democracy-poll.php:2275
 msgid "The Foodle metafields definiton did not change"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2271
+#: foodle-for-democracy-poll.php:2273
 msgid "The Foodle metafields definiton was properly set"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2044
+#: foodle-for-democracy-poll.php:2046
 msgid "The Foodle settings did not change"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2041
+#: foodle-for-democracy-poll.php:2043
 msgid "The Foodle settings were properly stored"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4273 foodle-for-democracy-poll.php:4421
+#: foodle-for-democracy-poll.php:4275 foodle-for-democracy-poll.php:4423
 msgid "The Foodle Shortcode"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1512
+#: foodle-for-democracy-poll.php:1514
 msgid ""
 "The Foodle shortcode is used to display the poll results in various ways. It "
 "can be used on the same page as the democracy poll shortcode and will be "
@@ -2504,34 +2504,34 @@ msgid ""
 "those special viewers having access)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4680
+#: foodle-for-democracy-poll.php:4682
 msgid ""
 "The Foodle table category cell underneath an answer when 'maxcount' is "
 "counted for this answer.<br>Reason: The category sum will only consider the "
 "answers up to the 'maxcount'."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4679
+#: foodle-for-democracy-poll.php:4681
 msgid "The Foodle table category cells underneath the answers."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4682
+#: foodle-for-democracy-poll.php:4684
 msgid ""
 "The Foodle table cells marked as being inside the maximum count given for "
 "'votes' in one of the answers."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4678
+#: foodle-for-democracy-poll.php:4680
 msgid ""
 "The Foodle table cells providing information except the very header row and "
 "except the category cells underneath the answers."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4681
+#: foodle-for-democracy-poll.php:4683
 msgid "The Foodle table cells with marking."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4683
+#: foodle-for-democracy-poll.php:4685
 msgid ""
 "The Foodle table name cells marked when a marked user (see above list of "
 "functional additions to Democracy Poll and <a href=\"/wp-admin/options-"
@@ -2540,75 +2540,75 @@ msgid ""
 "color."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4661
+#: foodle-for-democracy-poll.php:4663
 msgid "The Foodle table."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4677
+#: foodle-for-democracy-poll.php:4679
 msgid "The header of the answers column(s) in the Foodle table."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4676
+#: foodle-for-democracy-poll.php:4678
 msgid "The header of the category column in the Foodle table."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4675
+#: foodle-for-democracy-poll.php:4677
 msgid "The header of the date column in the Foodle table."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4674
+#: foodle-for-democracy-poll.php:4676
 msgid "The header of the voters column in the Foodle table."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4672
+#: foodle-for-democracy-poll.php:4674
 msgid ""
 "The headline above the Foodle table. You might want to change it or switch "
 "it off independently from the shortcode parameter 'solo=\"true\"'."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4686
+#: foodle-for-democracy-poll.php:4688
 msgid ""
 "The hidden content marking if switched on (see 'Foodle Display On For Roles' "
 "shortcode). In original state: a dashed border."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4670
+#: foodle-for-democracy-poll.php:4672
 msgid ""
 "The hidden reminder area content wrapper between the spacing towards "
 "horizontal lines."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4584
+#: foodle-for-democracy-poll.php:4586
 msgid ""
 "The horizontal distance to the mouse-pointer in c px (default if missing = "
 "\"14\" px)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4590
+#: foodle-for-democracy-poll.php:4592
 msgid ""
 "The horizontal distance to the mouse-pointer in z px (default if missing = "
 "\"-20\" px)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4640
+#: foodle-for-democracy-poll.php:4642
 msgid ""
 "The id for a specific &lt;div&gt; title above the bar graph. X is to be "
 "replaced by the related poll id."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4649
+#: foodle-for-democracy-poll.php:4651
 msgid ""
 "The id for a specific first Foodle comments table headline with the poll "
 "name. X is to be replaced by the related poll id."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4647
+#: foodle-for-democracy-poll.php:4649
 msgid ""
 "The id for a specific Foodle comments table. X is to be replaced by the "
 "related poll id."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4638
+#: foodle-for-democracy-poll.php:4640
 msgid ""
 "The id for a specific outer &lt;div&gt; wrapper around the bar graph. X is "
 "to be replaced by the related poll id."
@@ -2618,33 +2618,33 @@ msgstr ""
 msgid "The ID is missing"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4659
+#: foodle-for-democracy-poll.php:4661
 msgid ""
 "The id to address a specific new comment input textarea. X is to be replaced "
 "by the related poll id."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4664
+#: foodle-for-democracy-poll.php:4666
 msgid ""
 "The information above the Foodle Table's sort button, indicating the current "
 "sorting mode. In original state: \"white-space:nowrap;\" plus a few others."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4662
+#: foodle-for-democracy-poll.php:4664
 msgid ""
 "The inner category display underneath each answer column. In original state: "
 "just centered horizontally."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4271
+#: foodle-for-democracy-poll.php:4273
 msgid "The list of Foodle features"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2192
+#: foodle-for-democracy-poll.php:2194
 msgid "The metafield definition was not found: deleting all metadata!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3205
+#: foodle-for-democracy-poll.php:3207
 msgid ""
 "The metafield name.<br><br><strong>Whether own or existing metafield:"
 "</strong><br>The metafield name will be displayed as field title in the user "
@@ -2652,77 +2652,77 @@ msgid ""
 "defined!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4697
+#: foodle-for-democracy-poll.php:4699
 msgid ""
 "The metafields discription under the input field. In original state: not "
 "used."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4695
+#: foodle-for-democracy-poll.php:4697
 msgid "The metafields input cell. In original state: not used."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4696
+#: foodle-for-democracy-poll.php:4698
 msgid "The metafields input field. In original state: max-width:348px."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4694
+#: foodle-for-democracy-poll.php:4696
 msgid "The metafields input label. In original state: not used."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4693
+#: foodle-for-democracy-poll.php:4695
 msgid "The metafields input row. In original state: not used."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4691
+#: foodle-for-democracy-poll.php:4693
 msgid "The metafields input table. In original state: not used."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4692
+#: foodle-for-democracy-poll.php:4694
 msgid "The metafields input tbody. In original state: not used."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4658
+#: foodle-for-democracy-poll.php:4660
 msgid "The new comment input textarea."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4656
+#: foodle-for-democracy-poll.php:4658
 msgid "The new comment title."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4435
+#: foodle-for-democracy-poll.php:4437
 msgid ""
 "The number of rows (default=10) until which only one line containing the "
 "column's sum of votes shall be displayed."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:635
+#: foodle-for-democracy-poll.php:636
 msgid "The number of users to vote is zero."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4637
+#: foodle-for-democracy-poll.php:4639
 msgid "The outer &lt;div&gt; wrapper around the bar graph."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4635
+#: foodle-for-democracy-poll.php:4637
 msgid ""
 "The outer &lt;p&gt; wrapper around the link to the initial poll page "
 "([foodle-link-democracy-poll])."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4655
+#: foodle-for-democracy-poll.php:4657
 msgid "The outer wrapper around the new comment input."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4645
+#: foodle-for-democracy-poll.php:4647
 msgid "The percentage data text."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4586 foodle-for-democracy-poll.php:4591
+#: foodle-for-democracy-poll.php:4588 foodle-for-democracy-poll.php:4593
 msgid "The related CSS id to control its styles."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4688
+#: foodle-for-democracy-poll.php:4690
 msgid ""
 "The related dashboard widget / shortcode table. In original state: not used."
 msgstr ""
@@ -2732,128 +2732,128 @@ msgstr ""
 msgid "The reminder for '%s' was sent to %d&nbsp;of&nbsp;%d addressees"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:501
+#: foodle-for-democracy-poll.php:502
 msgid ""
 "The roles selected will be considered to be part of the pool of voters for a "
 "poll (bar graph / voting).<br><strong>Remark: Additional control for "
 "administrators with the next selection below</strong>."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:500
+#: foodle-for-democracy-poll.php:501
 msgid ""
 "The roles selection will influence the reminder email recipients.<br><strong>"
 "Remark: Additional control through Foodle's 'Special Roles & Users' "
 "tab</strong>."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3923
+#: foodle-for-democracy-poll.php:3925
 msgid ""
 "The roles, besides 'Administrator', which will have access to manage Foodle"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4687
+#: foodle-for-democracy-poll.php:4689
 msgid "The same hidden content not marked. In original state: no CSS defined."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4650
+#: foodle-for-democracy-poll.php:4652
 msgid "The second Foodle comments table headline with the column names."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4262
+#: foodle-for-democracy-poll.php:4264
 msgid "The shortcode slug"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1890
+#: foodle-for-democracy-poll.php:1892
 msgid "The shortcode use update was performed successfully"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4535
+#: foodle-for-democracy-poll.php:4537
 msgid ""
 "The shortcode's complete function set is used as a dashboard widget. However "
 "you may use it elswhere and configured as you like, e.g. for other "
 "registered users."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4667
+#: foodle-for-democracy-poll.php:4669
 msgid "The spacing above the Democracy Poll shortcode."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4671
+#: foodle-for-democracy-poll.php:4673
 msgid "The spacing above the Foodle table. Unused when solo=\"true\"."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4668
+#: foodle-for-democracy-poll.php:4670
 msgid "The spacing above the hidden reminder area."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4673
+#: foodle-for-democracy-poll.php:4675
 msgid ""
 "The spacing below the Foodle table. With the introduction of shortcode "
 "'foodle-comments', its default was reduced to 0px (60px before)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4669
+#: foodle-for-democracy-poll.php:4671
 msgid ""
 "The spacing inside the hidden reminder area towards the horizontal lines."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4646
+#: foodle-for-democracy-poll.php:4648
 msgid "The table generated by the shortcode 'foodle-comments'."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4644
+#: foodle-for-democracy-poll.php:4646
 msgid "The text explaining the bar content."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:657
+#: foodle-for-democracy-poll.php:658
 msgid ""
 "The text herein will be displayed under the poll. Shortcodes are welcome."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4629
+#: foodle-for-democracy-poll.php:4631
 msgid ""
 "The text in the results display that indicates where the viewing user placed "
 "his votes."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4690
+#: foodle-for-democracy-poll.php:4692
 msgid ""
 "The title above the metafields input table. In original state: not used."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:649
+#: foodle-for-democracy-poll.php:650
 msgid ""
 "The use of •• as first two digits of an answer will make a difference if "
 "this option is active!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4651
+#: foodle-for-democracy-poll.php:4653
 msgid "The user column of the Foodle comments table."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4583
+#: foodle-for-democracy-poll.php:4585
 msgid ""
 "The vertical distance to the mouse-pointer in b px (default if missing = "
 "\"14\" px)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4589
+#: foodle-for-democracy-poll.php:4591
 msgid ""
 "The vertical distance to the mouse-pointer in y px (default if missing = \"-"
 "80\" px)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4609
+#: foodle-for-democracy-poll.php:4611
 msgid ""
 "The vertical scroll distance to the target element in c px (default if "
 "missing = \"0\" px)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4642
+#: foodle-for-democracy-poll.php:4644
 msgid "The very bar graph &lt;div&gt;."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4689
+#: foodle-for-democracy-poll.php:4691
 msgid ""
 "The wrapper &lt;div&gt; for the metafields input. In original state: adapted "
 "to the back end profile page.<br>All foodle-extra-... classes can be used on "
@@ -2865,7 +2865,7 @@ msgstr ""
 msgid "There were no reminders so far."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2430
+#: foodle-for-democracy-poll.php:2432
 msgid "There's no Foodle access available!"
 msgstr ""
 
@@ -2875,13 +2875,13 @@ msgid ""
 "participation rate for this poll."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2561
+#: foodle-for-democracy-poll.php:2563
 msgid ""
 "This first row is the basis for any other fields' user-defined content fed "
 "by regular expressions"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2215
+#: foodle-for-democracy-poll.php:2217
 msgid "This function is for Foodle administrators only"
 msgstr ""
 
@@ -2889,7 +2889,7 @@ msgstr ""
 msgid "This information is visible for selected viewers only"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4200
+#: foodle-for-democracy-poll.php:4202
 msgid ""
 "This is an overview about the Democracy shortcode<br>and Foodle shortcode "
 "uses in pages and posts.<br>You may follow the related links for further "
@@ -2897,7 +2897,7 @@ msgid ""
 "each page/post save.<br>&#x2606; marks the initial ('original') use."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3211
+#: foodle-for-democracy-poll.php:3213
 msgid ""
 "This list defines the sorting for the sub-categories (metafield input).<br>"
 "One line per element is required.<br>For Drop-Down, leaving the first line "
@@ -2905,23 +2905,23 @@ msgid ""
 "profile without such content."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3208
+#: foodle-for-democracy-poll.php:3210
 msgid "This metafield is currently not used."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3213
+#: foodle-for-democracy-poll.php:3215
 msgid ""
 "This metafield is obviously not to be used!<br>Array content has been "
 "detected!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3214
+#: foodle-for-democracy-poll.php:3216
 msgid ""
 "This metafield is obviously not to be used!<br>It was disabled in the user "
 "profile!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4336
+#: foodle-for-democracy-poll.php:4338
 msgid ""
 "This plugin can be used by any organization, association, union, society, "
 "club or group of people when polls shall be executed and results be "
@@ -2940,21 +2940,21 @@ msgid ""
 "      </ul>"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:491
+#: foodle-for-democracy-poll.php:492
 msgid "This poll did not yet receive comments."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:492
+#: foodle-for-democracy-poll.php:493
 msgid ""
 "This poll did not yet receive comments.<br>Email comment notifications are "
 "switched on for this poll."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:487
+#: foodle-for-democracy-poll.php:488
 msgid "This poll did receive comments."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:488
+#: foodle-for-democracy-poll.php:489
 msgid ""
 "This poll did receive comments.<br>Email comment notifications are switched "
 "on for his poll."
@@ -2964,30 +2964,30 @@ msgstr ""
 msgid "This reminder area is only visible for selected viewers"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4503
+#: foodle-for-democracy-poll.php:4505
 msgid ""
 "This shortcode can be used anywhere. However, it could make sense near a "
 "remote representation of the poll shortcode (e.g. inside Democracy Poll's "
 "own text field - see above) or the Foodle shortcode."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2458 foodle-for-democracy-poll.php:3200
-#: foodle-for-democracy-poll.php:3344 foodle-for-democracy-poll.php:3669
-#: foodle-for-democracy-poll.php:3738 foodle-for-democracy-poll.php:4195
-#: foodle-for-democracy-poll.php:4255
+#: foodle-for-democracy-poll.php:2460 foodle-for-democracy-poll.php:3202
+#: foodle-for-democracy-poll.php:3346 foodle-for-democracy-poll.php:3671
+#: foodle-for-democracy-poll.php:3740 foodle-for-democracy-poll.php:4197
+#: foodle-for-democracy-poll.php:4257
 msgid "This tab is for Foodle administrators only!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3850
+#: foodle-for-democracy-poll.php:3852
 msgid ""
 "This text will be displayed above the Foodle table, '---' = no headline."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3860
+#: foodle-for-democracy-poll.php:3862
 msgid "This text will be displayed in each bar graph, '---' = no text."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3840
+#: foodle-for-democracy-poll.php:3842
 msgid "This title is used throughout the plugin incl. the profile pages."
 msgstr ""
 
@@ -2995,15 +2995,15 @@ msgstr ""
 msgid "Thursday"
 msgstr ""
 
-#: foodle-comments-shortcode.php:218
+#: foodle-comments-shortcode.php:222
 msgid "Time"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2423
+#: foodle-for-democracy-poll.php:2425
 msgid "Tips for using Foodle"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3914
+#: foodle-for-democracy-poll.php:3916
 msgid ""
 "To make sure that date inputs are formatted - see <a href='https://api."
 "jqueryui.com/datepicker/#utility-formatDate'>jQuery datepicker API</a>."
@@ -3021,11 +3021,11 @@ msgstr ""
 msgid "Tuesday"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3972
+#: foodle-for-democracy-poll.php:3974
 msgid "Typically one year from each individual vote."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1175
+#: foodle-for-democracy-poll.php:1177
 msgid "Undefined error"
 msgstr ""
 
@@ -3037,48 +3037,48 @@ msgstr ""
 msgid "Unexpected poll participants"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1182
+#: foodle-for-democracy-poll.php:1184
 msgid "Unknown User"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3704
+#: foodle-for-democracy-poll.php:3706
 msgid "Update email content..."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1753
+#: foodle-for-democracy-poll.php:1755
 msgid "Update in progress "
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4241
+#: foodle-for-democracy-poll.php:4243
 msgid "Update the shortcode use data"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4578 foodle-for-democracy-poll.php:4602
+#: foodle-for-democracy-poll.php:4580 foodle-for-democracy-poll.php:4604
 msgid "Usage"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4581 foodle-for-democracy-poll.php:4587
+#: foodle-for-democracy-poll.php:4583 foodle-for-democracy-poll.php:4589
 msgid ""
 "Usage inside an HTML-tag as required (... = your text with optional HTML "
 "tags)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:648
+#: foodle-for-democracy-poll.php:649
 msgid "Use"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:513
+#: foodle-for-democracy-poll.php:514
 msgid "Use as<br>Category Column"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4482
+#: foodle-for-democracy-poll.php:4484
 msgid ""
 "Use case: can be used anywhere in the front end, preferably in the vicinity "
 "of the poll and/or the Foodle table. The shortcode will display a bar graph, "
 "representing the participation rate of individual polls."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4465
+#: foodle-for-democracy-poll.php:4467
 msgid ""
 "Use case: can be used anywhere in the front end, preferably in the vicinity "
 "of the poll and/or the Foodle table. Therefore, in order to have more "
@@ -3091,7 +3091,7 @@ msgid ""
 "them, maybe underneath the Democracy Poll window."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4568
+#: foodle-for-democracy-poll.php:4570
 msgid ""
 "Use case: the content needs to be the Democracy Poll archive shortcode, e.g. "
 "[democracy_archives active=\"1\"], for which the display of certain Foodle "
@@ -3100,54 +3100,54 @@ msgid ""
 "There is no other option for this shortcode's content!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4552
+#: foodle-for-democracy-poll.php:4554
 msgid ""
 "Use cases: e.g. the Democracy Poll archive, polls for certain user groups, "
 "or other uses. You can use this shortcode anywhere in your environment, not "
 "just for Foodle."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4519
+#: foodle-for-democracy-poll.php:4521
 msgid ""
 "Use cases: You can use this shortcode anywhere in your front end, not just "
 "for Foodle, to provide a user interface to the extra metafields beyond the "
 "user profile."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2554
+#: foodle-for-democracy-poll.php:2556
 msgid "Use Existing Metafields<br>(filtered)"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2409
+#: foodle-for-democracy-poll.php:2411
 msgid "Use of Democracy and Foodle shortcodes"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2698
+#: foodle-for-democracy-poll.php:2700
 msgid "Use own field name"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2553
+#: foodle-for-democracy-poll.php:2555
 msgid "Use Own Metafields"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4606
+#: foodle-for-democracy-poll.php:4608
 msgid ""
 "Use this class for a smooth scroll link to #an_element named like this on "
 "the same page."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4633 foodle-for-democracy-poll.php:4634
+#: foodle-for-democracy-poll.php:4635 foodle-for-democracy-poll.php:4636
 msgid "Used in the &lt;figure&gt; tag for the Foodle table."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4632
+#: foodle-for-democracy-poll.php:4634
 msgid ""
 "Used in the &lt;figure&gt; tag that encloses the Foodle table. In original "
 "state, it allows the Foodle table to be scrolled horizontally on small "
 "screens."
 msgstr ""
 
-#: foodle-comments-shortcode.php:216 foodle-for-democracy-poll.php:3701
+#: foodle-comments-shortcode.php:220 foodle-for-democracy-poll.php:3703
 msgid "User"
 msgstr ""
 
@@ -3155,23 +3155,23 @@ msgstr ""
 msgid "User Profile"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3421
+#: foodle-for-democracy-poll.php:3423
 msgid "Users"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3884
+#: foodle-for-democracy-poll.php:3886
 msgid "Vote date for administrators"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3886
+#: foodle-for-democracy-poll.php:3888
 msgid "Vote date for special viewers"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3885
+#: foodle-for-democracy-poll.php:3887
 msgid "Vote time for administrators"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3887
+#: foodle-for-democracy-poll.php:3889
 msgid "Vote time for special viewers"
 msgstr ""
 
@@ -3191,33 +3191,33 @@ msgstr ""
 msgid "Waiting for the users that did not yet<br>vote regarding Democracy id "
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4758
+#: foodle-for-democracy-poll.php:4760
 msgid "WARNING"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3307
+#: foodle-for-democracy-poll.php:3309
 msgid "Warning: A Regular Expression is set for this field"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3212
+#: foodle-for-democracy-poll.php:3214
 msgid ""
 "Warning:<br>Be careful when modifying content of unknown existing fields.<br>"
 "This may have unwanted effects and may harm WordPress or other plugins!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2476
+#: foodle-for-democracy-poll.php:2478
 msgid ""
 "Warning:<br>Be careful when working with unknown existing fields.<br>This "
 "may harm WordPress' or other plugins' functionality!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2477
+#: foodle-for-democracy-poll.php:2479
 msgid ""
 "Warning:<br>Changing field types can 'damage' already existing<br>user "
 "profile data upon saving the user profile again."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2475
+#: foodle-for-democracy-poll.php:2477
 msgid ""
 "Warning:<br>This may delete Foodle categories used for previous Foodles, if "
 "any.<br>In this case, the Foodles will most probably no longer display as "
@@ -3232,7 +3232,7 @@ msgstr ""
 msgid "Well"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3754
+#: foodle-for-democracy-poll.php:3756
 msgid ""
 "When checked, a regular task will update the poll logs database to avoid "
 "vote expiry.<br>If not, Democracy Poll will not use any votes older than one "
@@ -3242,11 +3242,11 @@ msgid ""
 "privilege!</span>"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3756
+#: foodle-for-democracy-poll.php:3758
 msgid "When checked, Help-Tooltips (like this one) will be activated."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3746
+#: foodle-for-democracy-poll.php:3748
 msgid ""
 "When checked, the date and time of each vote will be diplayed for admins<br>"
 "and/or special viewers (see tab 'Special Roles & Users'), even when the<br>"
@@ -3254,32 +3254,32 @@ msgid ""
 "This settings line will remain an administrator privilege!</span>"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3753
+#: foodle-for-democracy-poll.php:3755
 msgid "When checked, the Foodle menu will be shown in the admin menu toolbar."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3755
+#: foodle-for-democracy-poll.php:3757
 msgid ""
 "When checked, the Foodle metafields will be accessible in the user profile."
 "<br>If not, the administrator will still see them, marked by a red dashed "
 "border.<br>There's as well a shortcode to access them in the front end."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3758
+#: foodle-for-democracy-poll.php:3760
 msgid ""
 "When checked, the safety query to avoid inadvertent saving will be<br>"
 "disabled in the Foodle admin tabs.<br>This will not affect the button to "
 "delete the orphaned metafield entries."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3759
+#: foodle-for-democracy-poll.php:3761
 msgid ""
 "When checked, Tooltips (like this one) will be activated in the Foodle "
 "frontend.<br>This does not influence the administrator's individual use<br>"
 "of the tooltip function provided by Foodle."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3745
+#: foodle-for-democracy-poll.php:3747
 msgid ""
 "When checked, voters' names will contain a mailto link to their email<br>"
 "address, visible for administrators and/or non-administrators.<br><span "
@@ -3287,73 +3287,73 @@ msgid ""
 "privilege!</span>"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3757
+#: foodle-for-democracy-poll.php:3759
 msgid "When checked, warning tooltips will be disabled."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:477
+#: foodle-for-democracy-poll.php:478
 msgid ""
 "When set, an email notification will be sent to the admin upon<br>each new "
 "comment, comment change or deletion for this poll.<br>This is to be set "
 "individually for each poll."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:476
+#: foodle-for-democracy-poll.php:477
 msgid ""
 "When set, IP addresses will not be stored for this poll, preserving<br>full "
 "functionality even when voters have the same IP address.<br>Logging and IP "
 "storage of Democracy Poll must remain activated!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4700
+#: foodle-for-democracy-poll.php:4702
 msgid "Where to put my CSS"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4458
+#: foodle-for-democracy-poll.php:4460
 msgid "Whether new comments are enabled (default = true)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4462
+#: foodle-for-democracy-poll.php:4464
 msgid ""
 "Whether only the user's own comments will be shown (default = false). This "
 "can be useful, if the other comments are already being displayed elsewhere "
 "on the page, e.g. in the Foodle table."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4460
+#: foodle-for-democracy-poll.php:4462
 msgid "Whether the comment date will be shown (default = false)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4461
+#: foodle-for-democracy-poll.php:4463
 msgid ""
 "Whether the comment time will be shown (relevant only if show_date=\"true\", "
 "default = false)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4459
+#: foodle-for-democracy-poll.php:4461
 msgid "Whether the comments to be displayed (default = true)."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4464
+#: foodle-for-democracy-poll.php:4466
 msgid ""
 "Whether the users can delete all comments of their own (default = false); "
 "will be indicated by"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4463
+#: foodle-for-democracy-poll.php:4465
 msgid ""
 "Whether the users can edit all comments of their own (default = false); will "
 "be indicated by changing background color and date."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4551
+#: foodle-for-democracy-poll.php:4553
 msgid ""
 "Whether to mark the content, indicating that it is hidden for others: in "
 "original-state, a dashed border is shown if 'true' - you can influence the "
 "marking by your own CSS."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:481
+#: foodle-for-democracy-poll.php:482
 msgid ""
 "Whether you select this one here as a general selection,<br>do this "
 "individually in each poll admin page or alternatively<br>only provide Foodle "
@@ -3362,7 +3362,7 @@ msgid ""
 "of course work :).</strong>"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:482
+#: foodle-for-democracy-poll.php:483
 msgid ""
 "Whether you select this one here individually, do this<br>generally in the "
 "democracy settings or alternatively<br>only provide Foodle on pages "
@@ -3371,11 +3371,11 @@ msgid ""
 "work :).</strong>"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1470 foodle-for-democracy-poll.php:3945
+#: foodle-for-democracy-poll.php:1472 foodle-for-democracy-poll.php:3947
 msgid "Widespread Tips"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2373
+#: foodle-for-democracy-poll.php:2375
 msgid "Widespread<br>Tips"
 msgstr ""
 
@@ -3388,7 +3388,7 @@ msgstr ""
 msgid "will end on"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2465
+#: foodle-for-democracy-poll.php:2467
 msgid ""
 "With the help of Regular Expressions, fields can be filled automatically in "
 "the user's profile,<br>based on future entries in the first user metafield "
@@ -3399,7 +3399,7 @@ msgid ""
 "validated partially during input and the RegExp prior submit)"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3748
+#: foodle-for-democracy-poll.php:3750
 msgid ""
 "With this comma-separated list of IDs, you may determine all pages and/or "
 "posts where<br>the Foodle table's interactive AJAX shall be switched off. "
@@ -3417,19 +3417,19 @@ msgstr ""
 msgid "without_post"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1535
+#: foodle-for-democracy-poll.php:1537
 msgid "WordPress&nbsp;Plugin&nbsp;Page"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4643
+#: foodle-for-democracy-poll.php:4645
 msgid "Wrapping all text in the bar graph."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2730 foodle-for-democracy-poll.php:2734
+#: foodle-for-democracy-poll.php:2732 foodle-for-democracy-poll.php:2736
 msgid "yes"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2471
+#: foodle-for-democracy-poll.php:2473
 msgid ""
 "You can define a description to be displayed alongside the input field in "
 "the user profile.<br>This could be used to explain the field use or the "
@@ -3437,7 +3437,7 @@ msgid ""
 "is being validated during input)"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2464
+#: foodle-for-democracy-poll.php:2466
 msgid ""
 "You can select from a few HTML input types for<br>the metafield, be it an "
 "existing or an own field.<br>Type 'foodle-date' will refuse any text input "
@@ -3446,7 +3446,7 @@ msgid ""
 "'range' type will be shown as 'number' type,<br>'foodle-date' as plain text."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2463
+#: foodle-for-democracy-poll.php:2465
 msgid ""
 "You may define your own field names to be filled in the user's profiles.<br>"
 "They can be used to display categorized voter information in polls<br>or "
@@ -3457,25 +3457,25 @@ msgid ""
 "always done in the same order as the fields are defined in this table!"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:3352
+#: foodle-for-democracy-poll.php:3354
 msgid ""
 "You may drag each row to where you want in order to change the row order.<br>"
 "This will become active <strong>upon saving</strong>.<br>However, this is a "
 "rather cosmetic, not a functional option."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:2474
+#: foodle-for-democracy-poll.php:2476
 msgid ""
 "You may drag each row to where you want in order to change the row order.<br>"
 "When moving the first row or when moving another row there,<br>a new row "
 "will take that special place <strong>after saving</strong>."
 msgstr ""
 
-#: foodle-for-democracy-poll.php:1020
+#: foodle-for-democracy-poll.php:1022
 msgid "You voted here"
 msgstr ""
 
-#: foodle-for-democracy-poll.php:4418
+#: foodle-for-democracy-poll.php:4420
 #, php-format
 msgid ""
 "You will probably - at least in the beginning - want to switch-on the 'Help-"
@@ -3491,6 +3491,6 @@ msgstr ""
 msgid "Your %s response is still missing"
 msgstr ""
 
-#: foodle-comments-shortcode.php:314
+#: foodle-comments-shortcode.php:318
 msgid "Your comment goes here..."
 msgstr ""

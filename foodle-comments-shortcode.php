@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V2.3.0.0
- * Last change in plugin version: V2.5.14.3 (Small code correction/improvement with comments detection in database.)
- * Date: 28.04.2024
+ * Last change in plugin version: V2.5.15.0 (Upon show_just_mine="true" in shortcode [foodle-comments], comments of non-voters will be displayed alongside own and admin comments.)
+ * Date: 10.06.2024
  * Tested with the latest plugin version
 */
 
@@ -187,13 +187,17 @@ add_shortcode('foodle-comments',function($attr, $content){
     unset($_POST['foodle_delete_all_comments_'.$poll_id]); // prohibit a second reaction
   }
 
+  /* Generate an array with the IDs of all that voted already */
+  $sql = "SELECT userid FROM $wpdb->democracy_log WHERE qid={$poll_id}";
+  $list_of_user_ids_voted = $wpdb->get_col($sql);
+
   // Reduce the display of comments to own & admin comments if the related parameter is set
   $foodle_poll_comments_own = $foodle_poll_comments;
   if ( $show_just_mine ) {
     $foodle_poll_comments_own = array();
     $current_user_id = get_current_user_id();
     foreach ( $foodle_poll_comments as $foodle_poll_comment ) {
-      if ( ( $foodle_poll_comment[0] == $current_user_id ) || ( user_can($foodle_poll_comment[0],'manage_options') ) ) $foodle_poll_comments_own[] = $foodle_poll_comment[0];
+      if ( ( $foodle_poll_comment[0] == $current_user_id ) || ( user_can($foodle_poll_comment[0],'manage_options') ) || ( ! in_array($foodle_poll_comment[0], $list_of_user_ids_voted) ) ) $foodle_poll_comments_own[] = $foodle_poll_comment[0];
     }
   }
 
@@ -203,7 +207,7 @@ add_shortcode('foodle-comments',function($attr, $content){
 
   if ( $show_comments ) {
     if ( count($foodle_poll_comments_own) == 0 ) {
-      $output .= ( $show_just_mine ) ? __('So far no own and/or admin comments','foodle-for-democracy-poll') : __('So far no comments','foodle-for-democracy-poll');
+      $output .= ( $show_just_mine ) ? __('So far no own, non-voter and/or admin comments','foodle-for-democracy-poll') : __('So far no comments','foodle-for-democracy-poll');
       $output .= '<span class="foodle-no-comments-detailed-message-'.$poll_id.'" id="foodle_no_comments_detailed_message_'.$poll_id.'"> '.__('for','foodle-for-democracy-poll').' \''.$poll_title.'\'</span>!';
     } else {
       $help_edit_comment = ( $foodle_frontend_tooltips ) ? " foodle_tooltip='".__('Edit this comment.<br>The comment background color and<br>date will change to indicate this.','foodle-for-democracy-poll')."'" : "";
@@ -221,7 +225,7 @@ add_shortcode('foodle-comments',function($attr, $content){
       $output .= '<th class="foodle-comments-comment" style="padding:auto;text-align:center;width:66%;">';
       $comment_email_image = ( ( isset($attr["ajax"]) ) && ( $attr["ajax"] == 'true' ) && ( get_option('foodle_dem_categories') ) && ( isset(get_option('foodle_dem_categories')['send_comment_email'][$poll_id]) ) && ( get_option('foodle_dem_categories')['send_comment_email'][$poll_id]) ) ? '<img style=\'width:17px;margin:4px 0px 0px 4px;float:left;\' src=\''.plugin_dir_url(__FILE__).'img/comments__yes_wemail.png\'>' : '' ;
       $output .= $comment_email_image.'';
-      $output .= ( $show_just_mine ) ? __('Just Own & Admin Comments here','foodle-for-democracy-poll') : __('Comment','foodle-for-democracy-poll');
+      $output .= ( $show_just_mine ) ? __('Just Own, Non-Voters & Admin Comments here','foodle-for-democracy-poll') : __('Comment','foodle-for-democracy-poll');
       $output .= '<form style="float:right;padding:auto;margin:0px;" action="" method="post"><input type="hidden" name="foodle_delete_all_comments_'.$poll_id.'" value=""><input '.$help_delete_all_comments.' type="image" style="float:right;'.$delete_all_visible.'padding:auto;margin:0px;opacity:0.9;" width="22px" height="22px" src="'.plugin_dir_url(__FILE__).'img/delete_all.png" onclick="return ( confirm(\''.sprintf(__('Administrator function:\nDo you really want to delete all comments for\npoll \`%s\`?\nThis will be irreversible!','foodle-for-democracy-poll'),$poll_title).'\') && confirm(\''.__('Are you really sure?','foodle-for-democracy-poll').'\') )"></form></th>';
       if ( ( $edit_comments ) || ( $delete_comments ) ) {
         $output .= "<th class='foodle-comments-edit-delete' style='text-align:center;'>";
