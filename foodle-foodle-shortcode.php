@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.0.0.0 (file separation @since V1.5.1.0)
- * Last change in plugin version: V2.5.12.1 (The display of comments can now be controlled with the shortcode. V2.5.12.0: Comments are now part of the Excel download and Foodle table formats were optimized for Excel download)
- * Date: 14.04.2024
+ * Last change in plugin version: V2.5.16.0 (The comments column has now an equal column width and answerlist format has been improved related to comments)
+ * Date: 23.06.2024
  * Tested with the latest plugin version
 */
 
@@ -233,7 +233,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
         if ( ! $poll_closed ) {
           if ( ! $specialview_refresh ) $out1 .= '<div class="mf_foodle_email_response" id="mf_foodle_email_response_'.$dem_id.'"><div class="mf_foodle_email_overlay" id="mf_foodle_email_overlay_'.$dem_id.'"></div><div class="mf_foodle_email_content" id="mf_foodle_email_content_'.$dem_id.'" style="color:#540450;">';  // two opening div
           $out1 .= "<p style='margin-top:0px; margin-bottom:0px; padding:0px;'><div style='font-size:0.84em;'>(".__('This reminder area is only visible for selected viewers','foodle-for-democracy-poll').")</div>";
-          $out1 .= "<div style='margin-top:20px; margin-bottom:0px; padding:0px;'><a class='foodle-button' href='javascript:send_foodle_email(".$dem_id.", \"".$confirm_message."\")'>".__('Reminder for Lazybones &#x1F609;','foodle-for-democracy-poll')."</a></div></p>";
+          $out1 .= "<div style='margin-top:20px; margin-bottom:0px; padding:0px;'><a class='mail-link foodle-button' href='javascript:send_foodle_email(".$dem_id.", \"".$confirm_message."\")'>".__('Reminder for Lazybones &#x1F609;','foodle-for-democracy-poll')."</a></div></p>";
           $out1 .= "<p style='margin-top:20px; margin-bottom:0px; padding:0px;'>".$foodle_title." '".$poll_name."' ".__('will end on','foodle-for-democracy-poll')." ".date_i18n('d. F Y', $poll_ende).".</p>";
         } else {
           $out1 .= "<div style='margin-top:0px; margin-bottom:0px; padding:0px;'><div style='color:#540450;'>"; // two opening div
@@ -287,7 +287,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
       $ajax_call = "javascript:mf_sw_foodle_sort_js(".$foodle_private_token.",".$ajshow_date.",".$ajshow_category.",".$ajdem_categories.",".$maxlines_single_summary.",".$ajanswerlist.",".$ajcategorysortinv.",".$ajblocksort.",".$ajsolo.",".$ajmaxcount.",".$ajcomments.")";
       $buttontext = ($categorysort == "true") ? $foodle_acc_input."&nbsp;>" : $foodle_column_sort_title."&nbsp;>";   // for AJAX call (do it the other way round)
     }
-    $switch_sort = ($blocksort == "true") ? "" : "<span style='display:block;' class='foodle-sort-button-gap'></span><a style='text-decoration:none;' href='".$ajax_call."'><span class='foodle-sort-button'>".$buttontext."</span></a>"; // allow or disallow change of sorting
+    $switch_sort = ($blocksort == "true") ? "" : "<span style='display:block;' class='foodle-sort-button-gap'></span><a class='ajax-link' style='text-decoration:none;' href='".$ajax_call."'><span class='foodle-sort-button'>".$buttontext."</span></a>"; // allow or disallow change of sorting
 
     $show_vote_date = ( ( ( current_user_can('manage_options') ) && ( $foodle_show_vote_date_admins ) ) || ( ( $is_special_view ) && ( $foodle_show_vote_date_specview ) ) );
     $show_vote_time = ( ( ( current_user_can('manage_options') ) && ( $foodle_show_vote_time_admins ) ) || ( ( $is_special_view ) && ( $foodle_show_vote_time_specview ) ) );
@@ -332,7 +332,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
       }
     }
 
-    $display_none_comments = ( $comments ) ?  "" : " style='display:none;'" ;
+    $display_none_comments = ( $comments ) ?  "" : "display:none;" ;
     $display_none_comment = ( $comments ) ?  " style='text-align:left;'" : " style='display:none;'" ;
 
     if ( !$yes_answer_found ) {
@@ -344,9 +344,10 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
           update_user_meta($foodle_user_id, 'foodle_variables', $foodle_variables); // for use in Democracy Poll's vote and result screens
     }
     if ( $answerlist ) $out1 .= "<th class='foodle-answer-header'>".__('Answer(s)','foodle-for-democracy-poll')."</th>";
-    $out1 .= "<th class='foodle-answer-header'".$display_none_comments.">".__('Comments','foodle-for-democracy-poll')."</th></tr>";
+    $out1 .= "<th class='foodle-answer-header' style='".$display_none_comments."'>".__('Comments','foodle-for-democracy-poll')."</th></tr>";
 
-    $column_width = ( ( $answerlist ) || ( $answer_count == 0 ) ) ? 100 : intval(100/$answer_count);
+    $answer_width_count = ( $comments ) ? $answer_count + 1 : $answer_count ;
+    $column_width = ( ( $answerlist ) || ( $answer_count == 0 ) ) ? 100 : intval(100/$answer_width_count);
 
     $foodle_special_functions = array();
     if ( get_option('foodle_special_functions') ) {
@@ -420,7 +421,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
 
       $email = $foodle_user_info->user_email;
       if ( ( strlen($email) > 0 ) && ( ( ( current_user_can('manage_options') ) && ( $foodle_email_link_admins ) ) || ( (! current_user_can('manage_options') ) && ( $foodle_email_link_non_admins ) ) ) )
-        $name = "&nbsp;&nbsp;&nbsp;<a href='mailto:".$email."'>".str_replace ( " " , "&nbsp;" , $foodle_user_info->display_name )."</a>&nbsp;&nbsp;&nbsp;";
+        $name = "&nbsp;&nbsp;&nbsp;<a class='mail-link' href='mailto:".$email."'>".str_replace ( " " , "&nbsp;" , $foodle_user_info->display_name )."</a>&nbsp;&nbsp;&nbsp;";
       else
         $name = "&nbsp;&nbsp;&nbsp;".str_replace ( " " , "&nbsp;" , $foodle_user_info->display_name )."&nbsp;&nbsp;&nbsp;";
       $answer_numbers = explode(",",$participation->aids);
@@ -642,7 +643,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
     }
 
     $outsumo .= "<tr>";
-    $outsumo .= "<td class='foodle-info-rows' colspan=".$col_span."><strong>".$participated.":&nbsp;&nbsp;".$participant_count."</strong>".$count_text."</td>";
+    $outsumo .= "<td class='foodle-info-rows' colspan='".$col_span."'><strong>".$participated.":&nbsp;&nbsp;".$participant_count."</strong>".$count_text."</td>";
     if ( $answerlist ) {
       if ( ( $maxcount != 0 ) && ( 1 == $maxcount_answer ) ) $bg_c = 'foodle-info-rows'; else $bg_c='foodle-info-rows'; // former first: foodle-cell-is-in
       $outsumo .= "<td class='".$bg_c."'>".$max_p."</td>";
@@ -658,10 +659,10 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
         $outsumo .= "<td class='".$bg_c."' style='width:".$column_width."%;'><div style='font-size:1.5em;'><strong>".$answer_participant_count[$i].$max_p."</strong></div></td>";
       }
     }
-    $outsumo .= "<td class='".$bg_c."'".$display_none_comments."></td></tr>";
+    $outsumo .= "<td class='".$bg_c."' style='width:".$column_width."%;".$display_none_comments."'></td></tr>";
 
     $outsumu .= "<tr>";
-    $outsumu .= "<td class='foodle-info-rows' rowspan=2 colspan=".$col_span_u."><strong>".$participated.":&nbsp;&nbsp;".$participant_count."</strong>".$count_text."</td>";
+    $outsumu .= "<td class='foodle-info-rows' rowspan='2' colspan='".$col_span_u."'><strong>".$participated.":&nbsp;&nbsp;".$participant_count."</strong>".$count_text."</td>";
     if ( $answerlist ) {
       if ( $max_p != '' ) $outsumu .= "<td class='foodle-info-rows'>".$max_p."</td>"; // former: foodle-cell-is-in
     } else {
@@ -676,13 +677,13 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
         $outsumu .= "<td class='".$bg_c."'><div style='font-size:1.5em;'><strong>".$answer_participant_count[$i].$max_p."</strong></div></td>";
       }
     }
-    $outsumu .= "<td class='".$bg_c."'".$display_none_comments."></td></tr>";
+    $outsumu .= "<td class='".$bg_c."' style='".$display_none_comments."'></td></tr>";
 
     if ( $dem_categories ) {
       if ( $participant_count > $maxlines_single_summary ) {
         $out3 .= "<tr>";
       } else {
-        $out3 .= "<tr><td class='foodle-info-rows' colspan=".$col_span."></td>";
+        $out3 .= "<tr><td class='foodle-info-rows' colspan='".$col_span."'></td>";
       }
       for ($i = 1; $i <= $answer_count; $i++) {
         if ( ($maxcount != 0 ) && ( $i == $maxcount_answer ) ) $bg_c = "foodle-category-cells"; else $bg_c = "foodle-category-cells"; // former first foodle-category-cell-maxcount-answer
@@ -726,7 +727,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
         $out3 .= '</div>';
         $out3 .= '</td>';
       }
-      $out3 .= "<td class='".$bg_c."'".$display_none_comments."></td></tr>";
+      $out3 .= "<td class='".$bg_c."' style='".$display_none_comments."'></td></tr>";
     }
     $out3 .= '</tbody></table>';
     $foodle_download_help = ( $foodle_frontend_tooltips ) ? ' foodle_tooltip="'.sprintf(__('Download the %s table to Excel format, incl. comments (Beta2).<br>Excel will probably complain for format issues.<br>Just hit &lt; OK &gt; for loading into Excel anyway!','foodle-for-democracy-poll'),$foodle_title).'"' : '';

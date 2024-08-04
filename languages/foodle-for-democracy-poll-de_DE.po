@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Foodle Extension for Democracy Poll\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-03-16 02:15+0000\n"
-"PO-Revision-Date: 2024-06-10 09:47+0000\n"
+"PO-Revision-Date: 2024-07-10 07:15+0000\n"
 "Last-Translator: \n"
 "Language-Team: Deutsch\n"
 "Language: de_DE\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.6.9; wp-6.6-beta1-58373\n"
+"X-Loco-Version: 2.6.10; wp-6.6-RC3-58701\n"
 "X-Domain: foodle-for-democracy-poll"
 
 #: foodle-for-democracy-poll.php:4314
@@ -276,6 +276,19 @@ msgid "... and replacement"
 msgstr "... und Ersatz-String"
 
 #: foodle-for-democracy-poll.php:3351
+#| msgid ""
+#| "<strong><u>Definition of capabilities:</u></strong><br><strong>Mark:"
+#| "</strong> This role or user and his votes will be marked when found in a "
+#| "poll results list. It will,<br>however, not be considered in the category "
+#| "statistics per answer, nor for 'maxcount'.<br><strong>Special view:"
+#| "</strong> This role or user can view (and execute) hidden content (like "
+#| "reminder activity).<br><strong>No voter:</strong> This user will not be "
+#| "considered a voter, regardless his role.<br><strong>No reminders:</strong>"
+#| " This role or user will receive no email reminders for poll votes.<br>"
+#| "(The latter may be typical for the administrator and a few other "
+#| "registered users.<br>&nbsp;Reason: This plugin would remind all "
+#| "registered users that didn't vote so far in a poll,<br>&nbsp;except those "
+#| "referred to herewith!)"
 msgid ""
 "<strong><u>Definition of capabilities:</u></strong><br><strong>Mark:</strong>"
 " This role or user and his votes will be marked when found in a poll results "
@@ -286,24 +299,25 @@ msgid ""
 "regardless his role.<br><strong>No reminders:</strong> This role or user "
 "will receive no email reminders for poll votes.<br>(The latter may be "
 "typical for the administrator and a few other registered users.<br>&nbsp;"
-"Reason: This plugin would remind all registered users that didn't vote so "
-"far in a poll,<br>&nbsp;except those referred to herewith!)"
+"Reason: On command, this plugin would remind all users with a role "
+"determined for a certain poll<br> &nbsp;in case they didn't vote so far for "
+"this poll, except those referred to herein!)"
 msgstr ""
 "<strong><u>Definition der Berechtigungen:</u></strong><br><strong>Markierung:"
-"</strong> Diese Rolle / dieser Benutzer und seine Stimmen werden markiert, "
-"wenn sie/er in der<br>Liste der Umfrageergebnisse gefunden wird. In den "
-"Kategorie-Statistiken und im 'maxcount' wird<br>sie/er jedoch nicht "
-"mitgezählt.<br><strong>Spezialsicht:</strong> Diese Rolle / dieser Benutzer "
-"darf verborgenen Inhalt (z.B. die<br>E-Mail-Erinnerungen) anschauen (und "
+"</strong> Diese Rolle / dieser Benutzer und seine Stimmen werden markiert,"
+"<br>wenn sie/er in der Liste der Umfrageergebnisse gefunden wird.<br>In den "
+"Kategorie-Statistiken und im 'maxcount' wird sie/er jedoch nicht mitgezählt."
+"<br><strong>Spezialsicht:</strong> Diese Rolle / dieser Benutzer darf "
+"verborgenen Inhalt (z.B. die E-Mail-<br>Erinnerungen) anschauen (und "
 "ausführen).<br><strong>Kein Abstimmender:</strong> Dieser Benutzer wird - "
-"unabhängig von seiner Rolle - nicht als Abstimmender betrachtet.<br><strong>"
-"Keine Erinnerungen:</strong> Diese Rolle / dieser Benutzer wird keine E-Mail-"
-"Erinnerungen<br>für Umfragen erhalten.<br>(Letzteres könnte typischerweise "
-"für den Administrator oder einige andere<br>&nbsp;registrierte Benutzer in "
-"Frage kommen.<br>&nbsp;Hintergrund: Dieses Plugin wird auf Kommando alle "
-"registrierten Benutzer an die<br>&nbsp;Stimmabgabe erinnern, die bis dahin "
-"noch nicht abgestimmt haben - mit<br>&nbsp;Ausnahme der betreffenden "
-"Benutzer!)"
+"unabhängig von seiner Rolle - nicht<br>als Abstimmender betrachtet.<br>"
+"<strong>Keine Erinnerungen:</strong> Diese Rolle / dieser Benutzer wird "
+"keine E-Mail-Erinnerungen<br>für Umfragen erhalten.<br>(Letzteres könnte "
+"typischerweise für den Administrator oder einige andere<br> &nbsp;"
+"registrierte Benutzer in Frage kommen.<br>&nbsp;Hintergrund: Dieses Plugin "
+"wird auf Kommando alle Benutzer mit einer Umfrage-<br> &nbsp;spezifischen "
+"Rolle an die Stimmabgabe erinnern, sofern sie bis dahin noch nicht<br> &nbsp;"
+"abgestimmt haben, mit Ausnahme der betreffenden Benutzer!)"
 
 #: foodle-for-democracy-poll.php:4801
 #| msgid ""
@@ -940,7 +954,7 @@ msgstr ""
 msgid "acc. input"
 msgstr "nach Eingang"
 
-#: foodle-foodle-shortcode.php:624
+#: foodle-foodle-shortcode.php:625
 msgid "accepted"
 msgstr "akzeptiert"
 
@@ -1779,11 +1793,11 @@ msgstr "Zeige keine Warnhinweise mehr an"
 msgid "Down to the Foodle settings"
 msgstr "Nach unten zu den Foodle-Einstellungen"
 
-#: foodle-foodle-shortcode.php:733
+#: foodle-foodle-shortcode.php:734
 msgid "Download table to XLS-format"
 msgstr "Download der Tabelle im XLS-Format"
 
-#: foodle-foodle-shortcode.php:732
+#: foodle-foodle-shortcode.php:733
 #, php-format
 #| msgid ""
 #| "Download the %s table to Excel format (Beta).<br>Excel will probably "
@@ -2157,7 +2171,7 @@ msgstr ""
 "z.B. nutzbar, um eine Auswahl nach \"First-Come/First-Serve\" Grundsätzen zu "
 "vergeben."
 
-#: foodle-comments-shortcode.php:293 foodle-foodle-shortcode.php:734
+#: foodle-comments-shortcode.php:293 foodle-foodle-shortcode.php:735
 msgid ""
 "Hint for small screens: horizontal scrolling may be available through "
 "trackpad use, screen wiping or arrow keys"
@@ -2381,8 +2395,9 @@ msgid "Just meant as a smooth highlighting of these two plugin links."
 msgstr "Bloß gedacht als sanftes Hervorheben dieser beiden Plugins."
 
 #: foodle-comments-shortcode.php:228
-msgid "Just Own, Non-Voters & Admin Comments here"
-msgstr "Hier nur eigene, Nicht-Abstimmer- und Admin-Kommentare"
+#| msgid "Just Own, Pending Voters & Admin Comments here"
+msgid "Just Own, Pending Voters' & Admin Comments here"
+msgstr "Hier nur eigene, Ausstehende-Teilnehmer- und Admin-Kommentare"
 
 #: foodle-comments-shortcode.php:73 foodle-comments-shortcode.php:75
 msgid "Kind regards"
@@ -2733,7 +2748,7 @@ msgstr "Teilnehmer"
 msgid "participants"
 msgstr "Teilnehmer"
 
-#: foodle-foodle-shortcode.php:633
+#: foodle-foodle-shortcode.php:634
 msgid "participated"
 msgstr "teilgenommen"
 
@@ -2907,11 +2922,11 @@ msgstr "Ersatz-String"
 msgid "Result"
 msgstr "Ergebnis"
 
-#: foodle-foodle-shortcode.php:639
+#: foodle-foodle-shortcode.php:640
 msgid "Righthand column sums <u>exclude</u> marked voters"
 msgstr "Spaltensummen rechts <u>ohne</u> markierte Abstimmende"
 
-#: foodle-foodle-shortcode.php:639
+#: foodle-foodle-shortcode.php:640
 msgid "Righthand column sums <u>in</u>clude marked voters"
 msgstr "Spaltensummen rechts enthalten markierte Abstimmende"
 
@@ -3105,8 +3120,9 @@ msgid "So far no comments"
 msgstr "Bisher keine Kommentare"
 
 #: foodle-comments-shortcode.php:210
-msgid "So far no own, non-voter and/or admin comments"
-msgstr "Bisher keine eigenen, Nicht-Abstimmer- oder Admin-Kommentare"
+#| msgid "So far no own, pending voter and/or admin comments"
+msgid "So far no own, pending voters' and/or admin comments"
+msgstr "Bisher keine eigenen, Ausstehende-Teilnehmer- oder Admin-Kommentare"
 
 #: foodle-for-democracy-poll.php:4272 foodle-for-democracy-poll.php:4335
 #| msgid "Some General Considerations"
@@ -3190,7 +3206,7 @@ msgstr "Schalte die Hilfe-Tooltips ein"
 msgid "Switch On/Off"
 msgstr "Schalter an/aus"
 
-#: foodle-foodle-shortcode.php:744
+#: foodle-foodle-shortcode.php:745
 msgid "Table"
 msgstr "Tabelle"
 
@@ -4901,18 +4917,16 @@ msgid "Whether new comments are enabled (default = true)."
 msgstr "Bestimmt, ob neue Kommentare erlaubt sind (Default = true)."
 
 #: foodle-for-democracy-poll.php:4464
-#| msgid ""
-#| "Whether only the user's own comments will be shown (default = false). "
-#| "This can be helpful, if the other comments are already being displayed "
-#| "elsewhere on the page, e.g. in the Foodle table."
 msgid ""
-"Whether only the user's own comments will be shown (default = false). This "
-"can be useful, if the other comments are already being displayed elsewhere "
-"on the page, e.g. in the Foodle table."
+"Whether only the user's own comments (as well as admin comments and comments "
+"of users that did not yet vote) will be shown (default = false). This can be "
+"useful, if the other comments are already being displayed elsewhere on the "
+"page, e.g. in the Foodle table."
 msgstr ""
-"Bestimmt, ob nur eigene Kommentare des Benutzers angezeigt werden (Default = "
-"false). Dies kann nützlich sein, wenn die anderen Kommentare bereits "
-"anderswo auf der Seite angezeigt werden, z.B. in der Foodle-Tabelle."
+"Bestimmt, ob nur eigene Kommentare des Benutzers (sowie Admin-Kommentare und "
+"Kommentare von Nutzern, die noch nicht abgestimmt haben) angezeigt werden "
+"(Default = false). Dies kann nützlich sein, wenn die anderen Kommentare "
+"bereits anderswo auf der Seite angezeigt werden, z.B. in der Foodle-Tabelle."
 
 #: foodle-for-democracy-poll.php:4462
 msgid "Whether the comment date will be shown (default = false)."

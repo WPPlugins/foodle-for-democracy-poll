@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Foodle Add-on for Democracy Poll\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-06-10 09:39+0000\n"
+"POT-Creation-Date: 2024-07-10 06:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -134,8 +134,9 @@ msgid ""
 "regardless his role.<br><strong>No reminders:</strong> This role or user "
 "will receive no email reminders for poll votes.<br>(The latter may be "
 "typical for the administrator and a few other registered users.<br>&nbsp;"
-"Reason: This plugin would remind all registered users that didn't vote so "
-"far in a poll,<br>&nbsp;except those referred to herewith!)"
+"Reason: On command, this plugin would remind all users with a role "
+"determined for a certain poll<br> &nbsp;in case they didn't vote so far for "
+"this poll, except those referred to herein!)"
 msgstr ""
 
 #: foodle-for-democracy-poll.php:4801
@@ -401,7 +402,7 @@ msgstr ""
 msgid "acc. input"
 msgstr ""
 
-#: foodle-foodle-shortcode.php:624
+#: foodle-foodle-shortcode.php:625
 msgid "accepted"
 msgstr ""
 
@@ -1013,11 +1014,11 @@ msgstr ""
 msgid "Down to the Foodle settings"
 msgstr ""
 
-#: foodle-foodle-shortcode.php:733
+#: foodle-foodle-shortcode.php:734
 msgid "Download table to XLS-format"
 msgstr ""
 
-#: foodle-foodle-shortcode.php:732
+#: foodle-foodle-shortcode.php:733
 #, php-format
 msgid ""
 "Download the %s table to Excel format, incl. comments (Beta2).<br>Excel will "
@@ -1319,7 +1320,7 @@ msgid ""
 "come/first-serve basis."
 msgstr ""
 
-#: foodle-comments-shortcode.php:293 foodle-foodle-shortcode.php:734
+#: foodle-comments-shortcode.php:293 foodle-foodle-shortcode.php:735
 msgid ""
 "Hint for small screens: horizontal scrolling may be available through "
 "trackpad use, screen wiping or arrow keys"
@@ -1480,7 +1481,7 @@ msgid "Just meant as a smooth highlighting of these two plugin links."
 msgstr ""
 
 #: foodle-comments-shortcode.php:228
-msgid "Just Own, Non-Voters & Admin Comments here"
+msgid "Just Own, Pending Voters' & Admin Comments here"
 msgstr ""
 
 #: foodle-comments-shortcode.php:73 foodle-comments-shortcode.php:75
@@ -1780,7 +1781,7 @@ msgstr ""
 msgid "participants"
 msgstr ""
 
-#: foodle-foodle-shortcode.php:633
+#: foodle-foodle-shortcode.php:634
 msgid "participated"
 msgstr ""
 
@@ -1929,11 +1930,11 @@ msgstr ""
 msgid "Result"
 msgstr ""
 
-#: foodle-foodle-shortcode.php:639
+#: foodle-foodle-shortcode.php:640
 msgid "Righthand column sums <u>exclude</u> marked voters"
 msgstr ""
 
-#: foodle-foodle-shortcode.php:639
+#: foodle-foodle-shortcode.php:640
 msgid "Righthand column sums <u>in</u>clude marked voters"
 msgstr ""
 
@@ -2095,7 +2096,7 @@ msgid "So far no comments"
 msgstr ""
 
 #: foodle-comments-shortcode.php:210
-msgid "So far no own, non-voter and/or admin comments"
+msgid "So far no own, pending voters' and/or admin comments"
 msgstr ""
 
 #: foodle-for-democracy-poll.php:4272 foodle-for-democracy-poll.php:4335
@@ -2168,7 +2169,7 @@ msgstr ""
 msgid "Switch On/Off"
 msgstr ""
 
-#: foodle-foodle-shortcode.php:744
+#: foodle-foodle-shortcode.php:745
 msgid "Table"
 msgstr ""
 
@@ -3315,9 +3316,10 @@ msgstr ""
 
 #: foodle-for-democracy-poll.php:4464
 msgid ""
-"Whether only the user's own comments will be shown (default = false). This "
-"can be useful, if the other comments are already being displayed elsewhere "
-"on the page, e.g. in the Foodle table."
+"Whether only the user's own comments (as well as admin comments and comments "
+"of users that did not yet vote) will be shown (default = false). This can be "
+"useful, if the other comments are already being displayed elsewhere on the "
+"page, e.g. in the Foodle table."
 msgstr ""
 
 #: foodle-for-democracy-poll.php:4462

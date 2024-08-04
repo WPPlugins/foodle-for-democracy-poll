@@ -168,7 +168,7 @@ function foodle_php_send_email() {
   
   $ajax_call = "javascript:mf_sw_foodle_sort_js(".$reminder_id.",false,false,false,123456789,false,false,false,false,0.1)";
 
-  $out .= "<p style='margin-top:15px; margin-bottom:0px; padding:0px;'><a class='foodle-button' href='".$ajax_call."'>".__('Fine - and now go back','foodle-for-democracy-poll')."...</a></p>";
+  $out .= "<p style='margin-top:15px; margin-bottom:0px; padding:0px;'><a class='ajax-link foodle-button' href='".$ajax_call."'>".__('Fine - and now go back','foodle-for-democracy-poll')."...</a></p>";
 
   echo $out;
   die();
