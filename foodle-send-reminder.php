@@ -100,7 +100,7 @@ function foodle_php_send_email() {
             '{firstname-trigger}'     =>  $curr_user_firstname,
             '{lastname-trigger}'      =>  $curr_user_lastname,
             '{password-forgot-url}'   =>  wp_lostpassword_url(),
-            '{password-forgot-link}'  =>  '<a href = "'.wp_lostpassword_url().'">'.__('lost password','foodle-for-democracy-poll').'...</a>'
+            '{password-forgot-link}'  =>  '<a href = "'.wp_lostpassword_url().'">'.__('Lost your password?','foodle-for-democracy-poll').'...</a>'
           );
 
           //eMail-Sendeschleife

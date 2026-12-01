@@ -1,12 +1,11 @@
 /*
  * Author: Michael Finkenberger
  * @since V2.5.5.0
- * Last change in plugin version: V2.5.5.0 (A table with a list of users that did not vote so far for a poll is being displayed interactively as a tooltip when hovering with the mouse over the related bar graph)
- * Date: 23.01.2024
+ * Last change in plugin version: V2.5.23.7 (A table with a list of users that did not vote so far for a poll is being displayed interactively as a tooltip when hovering with the mouse over the related bar graph and in 2.5.23.6/7: re-arrange "var $ = jQuery;")
+ * Date: 05.09.2025
  * Tested with the latest plugin version
 */
 
-var $ = jQuery;
 var foodle_non_voters_timeout;
 
 var foodle_non_voters_delay_default = 0; // the default value
@@ -18,11 +17,12 @@ var foodle_non_voters_d_x = foodle_non_voters_d_x_default; // Horizontal distanc
 
 
 
-$(document).ready(function() {
+jQuery(document).ready(function() {
   foodle_activate_non_voters_tooltips();
 });
 function foodle_activate_non_voters_tooltips() {
   // Tooltips
+  var $ = jQuery;
   var foodle_non_voters_jqueryTooltip = $('<div id="foodle_non_voters_jqueryTooltip"></div>');
   $('body').append(foodle_non_voters_jqueryTooltip);
   $('[foodle_non_voters_tooltip]').hover(function(e) { // Mouse in

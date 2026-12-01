@@ -1,8 +1,10 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.0.0.0
- * Last change in plugin version: V1.2.0.0
- * Date: 28.04.2021
+ * Last change in plugin version: V2.5.23.8
+ * Previous changes recorded: -
+ * - V2.5.23.8: Dircet message alert() changed to console.log()
+ * Date: 17.03.2026
  * Tested with the latest plugin version
 */
 
@@ -39,11 +41,10 @@ function send_foodle_email(v_id, confirm_message) {
         foodle_email_content.style.opacity = "1";
       },
       error: function (XMLHttpRequest, textStatus, errorThrown) {
-        alert('Hmmm...: Fehler (jQuery): ' + XMLHttpRequest + '-' + textStatus + '-' + errorThrown);
+        const e = new Error('Hmmm...: Error (jQuery.ajax): ' + textStatus + ' - ' + errorThrown);
+        console.log(e);
       }
     });
-    
-  }
-  
+  }  
 }
 

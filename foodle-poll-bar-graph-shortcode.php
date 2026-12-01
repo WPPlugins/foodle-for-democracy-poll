@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V2.5.0.0
- * Last change in plugin version: V2.5.11.3 (Users with more than one role are not counted more than once.)
- * Date: 06.03.2024
+ * Last change in plugin version: V2.5.23.7 (Users with more than one role are not counted more than once and in 2.5.23.7: re-arrange "var $ = jQuery".)
+ * Date: 05.09.2025
  * Tested with the latest plugin version
 */
 
@@ -258,8 +258,8 @@ add_shortcode('foodle-poll-bar-graph',function($attr, $content){
       </div>
     </div>
     <script type="text/javascript" id="foodle_bar_graph_animate_and_title_auto_remove">
-      var $ = jQuery;
-      $(document).ready(function() {
+      jQuery(document).ready(function() {
+        var $ = jQuery;
         $(".foodle-graph-wrapper-'.$poll_id.'").parents("div#democracy-'.$poll_id.'").find("#foodle_graph_title_'.$poll_id.'").remove();
         setTimeout(function(){ $(".foodle-fill-'.$poll_id.'").foodle_adjust_bar_graph('.$foodle_participation_rate.',"('.$number_of_users_voted.'/'.$number_of_users_concerned.')",'.$number_of_users_concerned.','.$number_of_unexpected_voters.'); }, 50);
       });

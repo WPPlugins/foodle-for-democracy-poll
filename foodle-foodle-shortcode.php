@@ -2,8 +2,11 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.0.0.0 (file separation @since V1.5.1.0)
- * Last change in plugin version: V2.5.16.0 (The comments column has now an equal column width and answerlist format has been improved related to comments)
- * Date: 23.06.2024
+ * Last change in plugin version: V2.6.1.2
+ * - V2.6.1.1: New XLSX download button with format selection
+ * - V2.6.1.0: New XLSX download buttons with/without cell format
+ * - Previous: The comments column has now an equal column width and answerlist format has been improved related to comments, in 2.5.21.1.: contribution was introduced for the protected spaces in sort lists and in 2.5.23.5: line 110
+ * Date: 01.11.2026
  * Tested with the latest plugin version
 */
 
@@ -106,7 +109,8 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
     $dem_id = $foodle_private_token;
   } else if ( ! $ajax ) {
     $dem_id = $dem_id; // Poll ID submitted through shortcode like id="x" stays what it is, just to be complete for better understanding
-    $foodle_private_token = mt_rand(1000000000, 1999999999).$dem_id; // a new one
+    $foodle_private_token = mt_rand(1000000000, 1999999999). $dem_id; // a new one
+    //$foodle_private_token = substr(preg_replace("/[^0-9]/", "", hash('md5',$dem_id)),0,10). $dem_id; // a new one
   }
   
   // skip everything, if there's not such poll, otherwise, set the main poll parameters
@@ -439,6 +443,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
       $foodle_user_meta = get_user_meta($foodle_user_id);
       $foodle_main_category_meta = foodle_fieldname_to_meta_name($foodle_column_category_name);
       $main_category_content = ( isset($foodle_user_meta[$foodle_main_category_meta][0]) ) ? $foodle_user_meta[$foodle_main_category_meta][0] : '';
+      $main_category_content = ( $main_category_content == '&nbsp;' ) ? '' : $main_category_content; // Necessary due to the sort list change in version 2.5.20.0
 
                     // Sorting! Up to 1000 (000_ - 999_) sorting keys possible!
                     // Fill the sorting field
@@ -460,6 +465,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
 
       $line += 1;
       $foodle_entry = get_user_meta($foodle_user_id, foodle_fieldname_to_meta_name($foodle_column_category_name), true);
+      $foodle_entry = ( $foodle_entry == '&nbsp;' ) ? '' : $foodle_entry; // Not really necessary after the sort list change in version 2.5.20.0 - but implemented for completeness
       $datecolumn = ( ( $show_date ) || ( $show_vote_date ) ) ? "<td><div class='foodle-vertical'>".$dem_vote_date."</div></td>" : "";
       $categorycolumn = ( $show_category ) ? "<td>".str_replace(' ', '&nbsp;', $foodle_entry)."</td>" : "";
       if ( $is_to_be_marked ) {
@@ -488,6 +494,7 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
 
             $foodle_user_meta = get_user_meta($foodle_user_id);
             foreach( $foodle_user_meta as $foodle_meta_key => $foodle_category ) {
+              $foodle_category[0] = ( $foodle_category[0] == '&nbsp;' ) ? '' : $foodle_category[0]; // Necessary due to the sort list change in version 2.5.20.0
               if ( str_replace(' ', '', $foodle_category[0]) != '' ) { // Do not count empty categories, if any
                 if ( in_array($foodle_meta_key, $foodle_meta_array) ) { // check whether the usermeta key is part of the Foodle definition)
                   if ( strpos($foodle_meta_key, 'foodle-') === 0 ) // differentiate between Foodle usermeta files and existing usermeta fields
@@ -730,24 +737,13 @@ function foodle_democracy_poll_list_log( $atts, $out = "" ) {
       $out3 .= "<td class='".$bg_c."' style='".$display_none_comments."'></td></tr>";
     }
     $out3 .= '</tbody></table>';
-    $foodle_download_help = ( $foodle_frontend_tooltips ) ? ' foodle_tooltip="'.sprintf(__('Download the %s table to Excel format, incl. comments (Beta2).<br>Excel will probably complain for format issues.<br>Just hit &lt; OK &gt; for loading into Excel anyway!','foodle-for-democracy-poll'),$foodle_title).'"' : '';
-    $out3 .= '<label '.$foodle_download_help.'><input type="submit" onclick="return foodle_table2excel_'.$foodle_private_token.'();" class="foodle-download-button" value="'.__('Download table to XLS-format','foodle-for-democracy-poll').' (Beta2)"/></label>';
+    $foodle_download_help = ( $foodle_frontend_tooltips ) ? ' foodle_tooltip="'.sprintf(__('Download the %s table to Excel format (.XLSX).','foodle-for-democracy-poll'),$foodle_title).'"' : '';
+    ob_start();
+    mein_plugin_tabellenexport_button('#T'.$foodle_private_token, $poll_name.'.xlsx',false,true);
+    $out3 .= '<label '.$foodle_download_help.'>' . ob_get_clean() . '</label>';
     $out3 .= '<figcaption><div class="foodle-figcaption" style="font-size:9pt; color:#888888; font-weight:normal;">('.__('Hint for small screens: horizontal scrolling may be available through trackpad use, screen wiping or arrow keys','foodle-for-democracy-poll').')</div></figcaption>';
     $out3 .= '</figure>';
     $out3 .= '</div></div>';
-    $out3 .= '
-    <script src="//cdn.rawgit.com/rainabba/jquery-table2excel/1.1.2/dist/jquery.table2excel.min.js"></script>
-      <script id="foodle_table2excel" type="text/javascript">
-        function foodle_table2excel_'.$foodle_private_token.'() {
-          var $ = jQuery;
-          $("#T'.$foodle_private_token.'").table2excel({
-            name: "Poll-Result",
-            filename: "'.$foodle_title.'-'.__('Table','foodle-for-democracy-poll').'.xls",
-            preserveColors: true
-          });
-        }
-      </script>
-    ';
     if ( ! $ajax ) $out3 .= "<p class='foodle-table-bottom-spacing'></p>";
     if ( $participant_count > $maxlines_single_summary ) {
       $out = $out = $out1.$outsumo.$out2.$outsumu.$out3;
@@ -783,6 +779,7 @@ function foodle_initialize_category_count_array() {
     foreach ( $users as $user ) {
       $foodle_user_id = $user->ID;
       $foodle_category = get_user_meta( $foodle_user_id, $foodle_user_meta_key, true);
+      $foodle_category = ( $foodle_category == '&nbsp;' ) ? '' : $foodle_category; // Necessary due to the sort list change in version 2.5.20.0
       if ( str_replace(' ', '', $foodle_category) != '' ) { // Do not count empty categories, if any
         if ( strpos($foodle_user_meta_key, 'foodle-') === 0 ) // differentiate between Foodle usermeta files and existing usermeta fields
           $foodle_fieldslug = substr($foodle_user_meta_key,13);

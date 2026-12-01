@@ -1,21 +1,20 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.1.0.0
- * Last change in plugin version: V1.1.0.0
- * Date: 14.04.2021
+ * Last change in plugin version: V2.5.23.7 (Mixed Polls changes and in 2.5.23.6/7: re-arrange "var $ = jQuery;")
+ * Date: 05.09.2025
  * Tested with the latest plugin version
 */
 
-var $ = jQuery;
 
 
-
-$(document).ready( function() {
+jQuery(document).ready( function() {
   // add radio function to democracy poll
   foodle_radio();
 });
 
 function foodle_radio() { // will as well be called from filters 'dem_vote_screen' (and 'dem_result_screen')
+  var $ = jQuery;
   $.each( $('.dem__checkbox_label'), function( i, foodle_checkbox_label){
     var foodle_this = $(foodle_checkbox_label);
     mf_label_html = foodle_this.html();
@@ -34,29 +33,28 @@ function foodle_radio() { // will as well be called from filters 'dem_vote_scree
 
 
 function foodle_change_demCollectAnsw () {
-  $.fn.demCollectAnsw = function(){
-    var $ = jQuery;
+  jQuery.fn.demCollectAnsw = function(){
     var $form = this.closest( "form" )
     var $answers = $form.find( "[type=checkbox],[type=radio],[type=text]" )
-    var userText = $form.find( "[type=text]" ).val()    // changed from original '$form.find( userAnswer ).val()'
+    var userText = $form.find( "[type=text]" ).val()       // changed from original '$form.find( userAnswer ).val()'
     var answ = []
     var $checkbox = $answers.filter( "[type=checkbox]:checked" )
 
     // multiple
     if( $checkbox.length > 0 ){
       $checkbox.each( function(){
-        answ.push( $( this ).val() )
+        answ.push( jQuery( this ).val() )
       } )
-      // and mixed                                        // added to original for mixed polls
-      var str = $answers.filter( "[type=radio]:checked" ) // added to original for mixed polls
-      if( str.length )                                    // added to original for mixed polls
-        answ.push( str.val() )                            // added to original for mixed polls
+      // and mixed                                         // added to original for mixed polls
+      var $str = $answers.filter( "[type=radio]:checked" ) // added to original for mixed polls
+      if( $str.length )                                    // added to original for mixed polls
+        answ.push( $str.val() )                            // added to original for mixed polls
     }
     // single
     else {
-      var str = $answers.filter( "[type=radio]:checked" )
-      if( str.length )
-        answ.push( str.val() )
+      var $str = $answers.filter( "[type=radio]:checked" ) // added $ to original for mixed polls
+      if( $str.length )                                    // added $ to original for mixed polls
+        answ.push( $str.val() )                            // added $ to original for mixed polls
     }
 
     // user_added

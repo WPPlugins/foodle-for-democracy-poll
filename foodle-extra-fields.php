@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.1.0.0
- * Last change in plugin version: V2.1.5.2 (introducing field types, foodle-date datepicker, foodle-date delete, the extra metafield shortcode (only logged-in users in 2.1.2.0) the CSS class 'foodle-extra-button', the link name reference corrected and then the POST filtering corrected in 2.1.5.2)
- * Date: 19.10.2023
+ * Last change in plugin version: V2.5.20.3 (introducing field types, foodle-date datepicker, foodle-date delete, the extra metafield shortcode [only logged-in users in 2.1.2.0] the CSS class 'foodle-extra-button', the link name reference corrected, the POST filtering corrected [in 2.1.5.2], the role-based meta fields (2.5.20.0) and then to replace a protected space entry into &nbsp; in 2.5.20.3
+ * Date: 22.10.2024
  * Tested with the latest plugin version
 */
 
@@ -38,16 +38,29 @@ function foodle_meta_fields($user,$show=false) {
         $foodle_meta = foodle_fieldname_to_meta_name($foodle_fieldname);
         $foodle_field_type = "text";
         if ( isset($foodle_fielddescription[4]) ) $foodle_field_type = $foodle_fielddescription[4];
+
+        $foodle_roles_for_meta_field = ( isset($foodle_fielddescription[5]) ) ? $foodle_fielddescription[5] : array('all') ;
+        //$foodle_roles_for_meta_field = ( isset($foodle_fielddescription[5]) ) ? array_merge($foodle_fielddescription[5],array('administrator')) : array('all') ; // This could be used for administrators to be always a part of it, however, currently not.
+        $foodle_role_is_related_to_meta_field = ( ( in_array('all',$foodle_roles_for_meta_field) ) || ( count(array_intersect((array)($user->roles),$foodle_roles_for_meta_field)) > 0 ) );
+        $foodle_meta_field_visibility = ( $foodle_role_is_related_to_meta_field ) ? '' : ' style="display:none;" ' ;
+        $foodle_meta_field_ability = ( $foodle_role_is_related_to_meta_field ) ? '' : ' disabled="disabled" ' ;
+        $foodle_meta_field_label_padding = ( $foodle_role_is_related_to_meta_field ) ? '' : ' style="padding-left:8px; ' ;
+        $foodle_meta_field_info = ( $foodle_role_is_related_to_meta_field ) ? '' : ' <span style="color:#ff9999;">('.__('hidden for this user','foodle-for-democracy-poll').')</span>' ;
+        if ( ( current_user_can('manage_options') ) && ( $foodle_meta_field_ability !== '' ) ) {
+          $foodle_meta_field_visibility = 'style="border:1px dashed #ffbbbb; background-color:#fff8f8;background-image: repeating-linear-gradient(135deg, #ffbbbb 0, #ffbbbb 1px, transparent 0, transparent 50%); background-size: 32px 32px;"';
+          //$foodle_meta_field_ability = ''; // This could be used to enable an input for administrators, however, currently not!
+        }
+
         ?>
-        <tr class="foodle-extra-row">
-          <th class="foodle-extra-label"><label for="<?php echo $foodle_fieldname; ?>"><?php echo str_replace('••', '', str_replace(' ', '&nbsp;', $foodle_fieldname));?></th>
+        <tr class="foodle-extra-row" <?php echo $foodle_meta_field_visibility ?>>
+          <th class="foodle-extra-label"><label <?php echo $foodle_meta_field_label_padding; ?> for="<?php echo $foodle_fieldname; ?>"><?php echo str_replace('••', '', str_replace(' ', '&nbsp;', $foodle_fieldname));?></th>
           <td class="foodle-extra-cell">
             <input type="hidden" name="meta_name[]" value="<?php echo $foodle_meta ?>"/>
             <?php $foodle_select = ( ( get_option('foodle_meta_defaults_sorting') ) && ( isset(get_option('foodle_meta_defaults_sorting')[$foodle_fieldname]['sortlist']) ) && ( get_option('foodle_meta_defaults_sorting')[$foodle_fieldname]['sorttype'] == 'drop-down' ) && ( get_option('foodle_meta_defaults_sorting')[$foodle_fieldname]['sortlist'] != '' ) );
                   if ( $foodle_select )
-                    echo '<select';
+                    echo '<select '.$foodle_meta_field_ability.' ';
                   else
-                    echo '<input type="'.$foodle_field_type.'" size="38" class="foodle-extra-input" style="max-width:348px;"';
+                    echo '<input '.$foodle_meta_field_ability.' type="'.$foodle_field_type.'" size="38" class="foodle-extra-input" style="max-width:348px;"';
                   $foodle_disabled = '';
                   $get_user_meta_user_id_foodle_meta_true = ( is_string($user) ) ? '' : get_user_meta($user->ID, $foodle_meta, true);
 
@@ -111,6 +124,7 @@ function foodle_meta_fields($user,$show=false) {
             } ?>
             
             </label>
+            <?php echo $foodle_meta_field_info; ?>
             <?php if ( ( ! $foodle_select ) && ( isset(get_option('foodle_regex_main')[str_replace('••', '', array_keys(get_option('foodle_meta_fields'))[$foodle_fieldindex])]) ) && ( get_option('foodle_regex_main')[str_replace('••', '', array_keys(get_option('foodle_meta_fields'))[$foodle_fieldindex])] != '' ) ): // remove the '••' in case the field shall use an existing reference
               if ( $foodle_fielddescription[0] != '' ) $foodle_fielddescription[0] = '<br>'.$foodle_fielddescription[0]; ?>
               <span class="description foodle-extra-description"><?php echo $foodle_fielddescription[0].'<br>'.sprintf(__('Will be filled automatically based on the field \'%s\'','foodle-for-democracy-poll'), str_replace('••', '', $foodle_main)) ?></span>
@@ -220,8 +234,11 @@ function foodle_meta_fields_save($userId) {
     $post_filtered = filter_input_array( INPUT_POST );
     foreach ( $post_filtered['meta_name'] as $foodle_meta_fieldname) {
       $sanitized_fieldname = str_replace(' ','_',$foodle_meta_fieldname);
-      if ( isset($post_filtered[$sanitized_fieldname]) )
-        update_user_meta($userId, sanitize_text_field($foodle_meta_fieldname), sanitize_text_field($post_filtered[$sanitized_fieldname]));
+      if ( isset($post_filtered[$sanitized_fieldname]) ) {
+        $sanitized_data = sanitize_text_field($post_filtered[$sanitized_fieldname]);
+        $sanitized_data = ( $sanitized_data == ' ' ) ? '&nbsp;' : $sanitized_data;
+        update_user_meta($userId, sanitize_text_field($foodle_meta_fieldname), $sanitized_data);
+      }
     }
   }
 }

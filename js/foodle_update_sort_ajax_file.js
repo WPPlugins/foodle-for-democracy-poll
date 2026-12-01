@@ -1,8 +1,10 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.0.0.0
- * Last change in plugin version: V2.5.12.1 (added parameter 'comments')
- * Date: 14.04.2024
+ * Last change in plugin version: V2.5.23.8
+ * Previous changes recorded: added parameter 'comments'
+ * - V2.5.23.8: Dircet message alert() changed to console.log()
+ * Date: 17.03.2026
  * Tested with the latest plugin version
 */
 
@@ -11,8 +13,6 @@
 function mf_sw_foodle_sort_js(jsid,jsshowdate,jsshowcategory,jscategories,jsmlss,jsanswerlist,jscategorysort,jsblocksort,jssolo,jsmaxcount,jscomments) {
   var $ = jQuery;
 
-  //  if ( confirm("Last Break-Out") ) {
-      
   if ( jsmlss == 123456789 ) { // Just re-do the admin area
     
     var foodle_email_response = document.getElementById('mf_foodle_email_response_' + jsid);
@@ -51,7 +51,8 @@ function mf_sw_foodle_sort_js(jsid,jsshowdate,jsshowcategory,jscategories,jsmlss
         foodle_email_content.style.opacity = "1";
       },
       error: function (XMLHttpRequest, textStatus, errorThrown) {
-        alert('Fehler (jQuery): ' + errorThrown);
+        const e = new Error('Hmmm...: Error (jQuery.ajax): ' + textStatus + ' - ' + errorThrown);
+        console.log(e);
       }
     });
     
@@ -93,13 +94,10 @@ function mf_sw_foodle_sort_js(jsid,jsshowdate,jsshowcategory,jscategories,jsmlss
         sw_foodle_sort_content.style.opacity = "1";
       },
       error: function (XMLHttpRequest, textStatus, errorThrown) {
-        alert('Fehler (jQuery): ' + errorThrown);
+        const e = new Error('Hmmm...: Error (jQuery.ajax): ' + textStatus + ' - ' + errorThrown);
+        console.log(e);
       }
     });
-    
   }
-  
-// }
-
 }
 

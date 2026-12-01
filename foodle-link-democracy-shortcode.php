@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.0.0.0 (file separation @since V1.5.1.0)
- * Last change in plugin version: V2.5.4.1 (Improve robustness: esc_html() for strings entered by users)
- * Date: 22.01.2024
+ * Last change in plugin version: V2.5.23.7 (Improve robustness: esc_html() for strings entered by users and in 2.5.23.7: re-arrange "var $ = jQuery".)
+ * Date: 05.09.2025
  * Tested with the latest plugin version
 */
 
@@ -43,8 +43,8 @@ function foodle_link_democracy_poll( $atts ) {
         // Set the link but then remove it by jQuery, if we are inside a Democracy Poll archive
         return "<p class='foodle-link-shortcode foodle-link-shortcode-".$link_id."' style='text-align:".$horizontal."; margin-top:0px; margin-bottom:0px; padding:0px; white-space:nowrap !important;'><a class='foodle-link-button' poll-id='".$link_id."' href='".$poll_link."'>".$foodle_link_img.$foodle_title." '".$poll_title."'</a></p>
                 <script type='text/javascript'>
-                  var $ = jQuery;
-                  $(document).ready(function() {
+                  jQuery(document).ready(function() {
+                    var $ = jQuery;
                     $('.foodle-link-shortcode-".$link_id."').parents('div.dem-archives').find('.foodle-link-shortcode-".$link_id."').remove();
                   });
                 </script>";

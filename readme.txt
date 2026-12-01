@@ -3,9 +3,9 @@ Contributors: mitfi
 Donate link: 
 Tags: democracy, poll, interactive, choir, feedback
 Requires at least: 4.3
-Tested up to: 6.6
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.5.16.1
+Stable tag: 2.6.1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,11 @@ Inspired by and enhancing: Tkama's Democracy Poll plugin.
 <br>
 <strong>Latest important updates:</strong>
 
+* <strong>New from version 2.6.0.0: Now fully compatible with the latest Democracy Poll code improvements. We recommend using Democracy Poll version 6.5.1 or later.</strong>
+* <strong>New from version 2.5.21.0: In the "Meta Field Defaults & Sorting" tab, sorting lists can be auto-generated for non-drop-down fields, based on the first meta field and the related regular expression, if existing.</strong>
+* <strong>New from version 2.5.20.0: The meta fields can now be related to specific roles. This will influence the visibility of the meta fields in the user profiles. Furthermore, a new meta field clean-up can be performed by administrators in the "Meta Field Defaults & Sorting" tab.</strong>
+* <strong>New from version 2.5.18.0: The ICS data for [foodle-create-ics] can now as well be stored in each poll\'s edit page.</strong>
+* <strong>New from version 2.5.17.0: A new shortcode [foodle-create-ics] can be used to download an ics file and generate a calendar entry for events (e.g. those queried for in a poll and can therefore as well be used in a poll's text field).</strong>
 * <strong>New from version 2.5.13.1: The comments display can now be limited to the user's own & admin comments (show_just_mine="true"). This can be useful in combination with the complete comments display e.g. in the Foodle table. And from version 2.5.14.0, comment email notifications can be set for each poll individually.</strong>
 * <strong>New from version 2.5.12.0: Comments are now part of the Excel download.</strong>
 * <strong>New from version 2.5.10.0: Individuals can be excluded from being considered as voters - regardless their role(s) - by the tab 'Special Roles & Users'. From version 2.5.9.0, the bar graph text can be edited in the Foodle settings.</strong>
@@ -37,7 +42,7 @@ Inspired by and enhancing: Tkama's Democracy Poll plugin.
 * <strong>New from version 2.4.0.0: Visibility Management: In each Democracy Poll edit page, the poll-related visibility of Democracy Poll, Foodle and the poll's comments can be tailored in detail depending on the users' roles.</strong>
 * <strong>New from version 2.3.0.0: A new shortcode was introduced for logged-in users to collect and display user comments related to individual polls. And from version 2.3.7.0 onward, a user template for automated use in the Democracy Poll textarea is available.</strong>
 * <strong>New from version 2.2.0.0: Selection of roles is now possible for polls in order to easier control reminder emails and statistics.</strong>
-* <strong>New from version 2.1.0.0: A new back end tab was introduced to display the usage of the Democracy shortcode and the Foodle main shortcode.</strong>
+* <strong>New from version 2.1.0.0: A new back end tab was introduced to display the use of the Democracy shortcode and the Foodle main shortcode.</strong>
 * <strong>New from version 2.0.0.0: Major release with a number of improvements and enhancements.</strong>
 
 <br>
@@ -68,7 +73,8 @@ Together with the WordPress comments function in pages or posts, this can be con
 * Several Democracy Poll shortcodes on one page/post (like before)
 * Full shortcode flexibility: Several Foodle shortcodes - even for the same Democracy Poll id with differing parameters - on one page/post
 * Email reminders for users who are late to vote
-* An unlimited number of user metafields to be defined and used (in user profile - can be switched off in Foodle settings)
+* An unlimited number of user metafields to be defined and used with relation to user roles (in user profile - can be switched off in Foodle settings)
+* A meta field clean-up can be performed by administrators in the "Meta Field Defaults & Sorting" tab
 * In the user profile, for already existing metafields as well used by Foodle, these can be deactiviated elsewhere in the user profile in order to just be filled in the user profile's Foodle area
 * A shortcode for a front end interface to these extra user metafields
 * Recovery of orphaned metafield field names, which still have data in the database (user meta)
@@ -93,8 +99,9 @@ Together with the WordPress comments function in pages or posts, this can be con
 * A scroll up button with Foodle settings to have control over its visibility throughout front end and back end
 * A number of Foodle CSS classes to have the design control
 * In parallel to the 'administrator' role, managing Foodle can be delegated to other roles and their allowances can be tailored to your needs - some settings, however, will remain an administrator privilege (Foodle title, post exclusion, roles/allowances and vote expiry)
-* Tracking of Foodle shortcode usage in pages/posts
+* Tracking of Foodle shortcode use in pages/posts
 * A user template for automated use in the textarea of Democracy Poll is available
+* A shortcode to create calendar entries with ics files
 * Download of Foodle tables to Excel format (Beta)
 
 <strong>In addition to that, functionality is added to Democracy Poll:</strong>
@@ -112,12 +119,13 @@ Together with the WordPress comments function in pages or posts, this can be con
 * In each poll edit page, you can determine whether the administrator role is allowed to vote anyway, regardless the Foodle visibility settings
 * In each poll edit page and in the poll list, an icon will visualize the following: a) this poll has no comments, yet or b) this poll has received comments (hint: when hovering with the mouse over the related icon or touching it on a touch screen, a tooltip with a comments table preview is being displayed)
 * In each poll edit page and in the poll list, a dynamic icon will visualize the following: a) everyone voted already, b) not everyone voted so far, c) the numer of users to vote is zero, d) an unexpected voter did vote or the participation rate exceeds 100% or e) NOT all (maybe the brandnew) Foodle poll parameters have been saved so far, so they are still in their programmed default state (hint: when hovering with the mouse over the related icon or touching it on a touch screen, a tooltip with a list of users that did not vote yet is being displayed)
+* In each poll edit page, you can store the ICS data for use by shortcode [foodle-create-ics]
 * In the graphical poll results, a text will indicate the voter's choice(s)
 * You can choose to avoid the vote expiry on polls lasting longer than 12 months
 * The use of shortcodes is now possible inside the Democracy Poll's own text field located underneath the very poll
 * A shortcode to disable the display of certain Foodle IDs in an archive listing (i.e. by enclosing the related Democracy Poll archive shortcode)
 * A number of Democracy CSS classes to have the design control
-* Corrected tracking of Democracy shortcode usage in pages/posts
+* Corrected tracking of Democracy shortcode use in pages/posts
 
 You will probably - at least in the beginning - want to switch-on the 'Help-Tooltips' (Foodle Settings) to see explanations for every function throughout the admin page tabs.
 And don't hesitate to <a href="mailto:plugins@finkenberger.net?subject=Foodle%20Feature%20Proposal&">propose additional valuable features</a> you might still be missing - for me to review openly.
@@ -145,7 +153,7 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 5. Admin tab: Normaization and sorting
 6. Admin tab: Roles & User internal capabilities
 7. Admin tab: Edit email
-8. Admin tab: Shortcode usage
+8. Admin tab: Shortcode use
 9. Admin tab: Foodle settings
 10. Admin tab: Tips tab with detailed explanations
 11. Admin tab: Tips tab with detailed explanations #2
@@ -154,6 +162,126 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 14. User profile extract example
 
 == Changelog ==
+
+= 2.6.1.2 =
+* (Fix) The refresh buttons (prior and/or after voting) are displaying correctly again.
+* (Tweak) Foodle table export to Excel XLSX with cell format selection.
+
+= 2.6.1.1 =
+* (Tweak) Foodle table export to Excel XLSX can now be accomplished with or without cell formats.
+
+= 2.6.1.0 =
+* (Tweak) Foodle tables can now be exportet to proper Excel XLSX-format.
+* Thorough test with WordPress 7.2 version.
+
+= 2.6.0.1 =
+* (Fix) Minor fixes.
+
+= 2.6.0.0 =
+* (New) Now fully compatible with the latest Democracy Poll code improvements. We recommend using Democracy Poll version 6.5.1 or later.
+
+= 2.5.24.0 =
+* (New) Placeholders for email text may now be copied by a mouseclick or by &lt;TAB&gt; and &lt;ENTER&gt;.
+* (Tweak) Some improvements for robustness.
+* (Tweak) Optimized size and structural arrangement of plugin files.
+
+= 2.5.23.8 =
+* (Tweak) A few improvements in error logging.
+* Thorough test with WordPress 7.0 version.
+
+= 2.5.23.7 =
+* (Tweak) Adding further stability and code improvements, following the 2.5.23.6 enhancements.
+
+= 2.5.23.6 =
+* (Tweak) Further stability and code improvements.
+
+= 2.5.23.5 =
+* (Tweak) Some stability improvements in order to ensure a sustainable collaboration with the latest version of Democracy Poll.
+
+= 2.5.23.4 =
+* (Tweak) In the Foodle settings, the default content for Democracy Poll's textarea can now contain basic HTML code, limited like in WordPress posts.
+
+= 2.5.23.3 =
+* (New) During the shortcode use checks, all id-dependent shortcodes will be considered, not only those listed in detail in the tab.
+* (Tweak) Added additional shortcode use warnings data.
+* (Fix) Fixed a temporary error that could occur during an automatic plugin update.
+
+= 2.5.23.2 =
+* (New) The shortcode use tab content, error detection and messaging was newly coded and further enhanced.
+* (Tweak) Any link from the shortcode use tab to a poll edit window will now directly focus the poll's textarea.
+
+= 2.5.23.1 =
+* (Tweak) Improved a few more strings.
+
+= 2.5.23.0 =
+* (New) The shortcode use tab will now display direct page/post edit links as well.
+* (Tweak) Changed a few strings.
+
+= 2.5.22.0 =
+* (New) The shortcode use tab will now display the use of [foodle-comments] as well.
+* (New) The shortcode use within the polls' textareas will as well be displayed.
+* (Tweak) The shortcode use error handling has been extended and improved.
+
+= 2.5.21.3 =
+* (New) The shortcode [foodle-create-ics] will now contain the new optional parameter "event_url" for the event's URL. The new parameter will as well be available in each Democracy poll edit page.
+
+= 2.5.21.2 =
+* (Tweak) The ICS calendar download will now carry a proper filename, based on the event description.
+* (Tweak) Introduced some additional string filtering for event parameters.
+
+= 2.5.21.1 =
+* (Fix) The introduction of protected spaces by sort lists and during clean-up of meta fields is now as well considered by the Foodle table algorithm.
+
+= 2.5.21.0 =
+* (New) In the "Meta Field Defaults & Sorting" tab, sorting lists can be auto-generated for non-drop-down fields, based on the first meta field and the related regular expression, if existing.
+* (Fix) Under certain circumstances, in the meta field definition tab, the regexp replacement string was not properly saved.
+* (Tweak) A few minor improvements.
+
+= 2.5.20.3 =
+* (Tweak) A few minor improvements.
+
+= 2.5.20.2 =
+* (New) In the "Meta Field Defaults & Sorting" tab, a list of related users of the sub categories can now be triggered, including links to the individual user profiles for further examination/editing.
+* (Tweak) A few minor improvements.
+
+= 2.5.20.1 =
+* (Tweak) During a meta field clean-up, the related drop down list is being updated as if it was saved with the new 2.5.20.0 algorithm.
+
+= 2.5.20.0 =
+* (New) For each meta field, related roles can be defined (default = all roles for backward compatibility). This will also influence the meta field visibility in the concerned user profiles. For administrators, the meta field visibility will be visualized in each user profile.
+* (New) A new meta field clean-up can be performed in the "Meta Field Defaults & Sorting" tab. This will only be available for non-empty drop down lists.
+* (Tweak) In the 'Metafields Defaults & Sorting' tab, when an empty line is generated in the sorting column (i.e. a line with spaces, protected spaces or just an empty first line, e.g. for drop-down use), Foodle will replace all such lines by a protected space. By this, all users who will save their profile with such a selection will be in the same category and be visible in the tab's middle column 'Current Values & Replacements', which is not the case today.
+
+= 2.5.19.1 =
+* (New) Introduced unique event hash for calendar UID based on event summary and event start date/time to refer to the same calendar entry upon change.
+* (Tweak) Some CSS format improvements.
+
+= 2.5.19.0 =
+* (New) Completely new error handling for the shortcode use update tab.
+
+= 2.5.18.5 =
+* (Tweak) Added a calendar button clipart.
+* (Tweak) A few minor clarifications in texts.
+* Thorough test with WordPress 6.7 version.
+
+= 2.5.18.4 =
+* (Tweak) A few minor improvements in text and images.
+
+= 2.5.18.3 =
+* (Tweak) A few structural improvements and text enhancements.
+
+= 2.5.18.2 =
+* (New) The indiviual ics button text can now as well be defined in each poll edit page.
+* (New) An automatic ics button can be initiated in each poll edit page. It requires proper event data to be provided.
+
+= 2.5.18.1 =
+* (New) A new parameter (ics_button_text) was added to shortcode [foodle-create-ics] in order to be able to define each button text individually.
+
+= 2.5.18.0 =
+* (New) The ICS data for [foodle-create-ics] can now as well be stored in each poll\'s edit page.
+
+= 2.5.17.0 =
+* (New) Introduced a new shortcode [foodle-create-ics] to insert a button for adding events to a calendar (e.g. in the poll's text field - or elsewhere - while polling for this event).
 
 = 2.5.16.1 =
 * (Fix) A back end tooltip explanation was corrected and precised.
@@ -396,12 +524,12 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 * (New) Added a new parameter ('edit_comments') to shortcode 'foodle-comments' to allow or prohibit users to edit their own comments (see the tips tab).
 
 = 2.3.5.0 =
-* (New) In the shortcode usage list, the related page/post status is now indicated as well as whether a page/post is secured by a password.
-* (New) Make sure that the shortcode usage will address all post statuses except 'inherit' (so far only 'publish' and 'private').
-* (New) The search for shortcode usage is now performed as well upon Democracy polls being saved (so far only upon page/post save).
+* (New) In the shortcode use list, the related page/post status is now indicated as well as whether a page/post is secured by a password.
+* (New) Make sure that the shortcode use will address all post statuses except 'inherit' (so far only 'publish' and 'private').
+* (New) The search for shortcode use is now performed as well upon Democracy polls being saved (so far only upon page/post save).
 
 = 2.3.4.3 =
-* (Fix) Make sure that the shortcode usage also addresses private posts (so far only published ones).
+* (Fix) Make sure that the shortcode use also addresses private posts (so far only published ones).
 
 = 2.3.4.2 =
 * (Tweak) A few smaller improvements including the search for shortcode uses, the democary poll edit page and some formats.
@@ -518,12 +646,12 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 * (Tweak) Shortcode [foodle-show-extra-fields] display will be visible for logged-in users only.
 
 = 2.1.1.0 =
-* (New) Added a button to trigger the shortcode usage update manually.
+* (New) Added a button to trigger the shortcode use update manually.
 
 = 2.1.0.0 =
-* (New) Append democracy_q database by column 'in_foodles' to be able to track Foodle shortcode usage.
-* (New) With each page/post save, update democracy_q database with shortcode usage information (correctly now for [democracy] and new for [foodle-for-democracy-poll-list-log]).
-* (New) New tab added to dispay the Democracy shortcode usage and Foodle shortcode usage in pages/posts for each Democracy Poll id.
+* (New) Append democracy_q database by column 'in_foodles' to be able to track Foodle shortcode use.
+* (New) With each page/post save, update democracy_q database with shortcode use information (correctly now for [democracy] and new for [foodle-for-democracy-poll-list-log]).
+* (New) New tab added to dispay the Democracy shortcode use and Foodle shortcode use in pages/posts for each Democracy Poll id.
 * (Tweak) Introduce option 'foodle_version' to better track updates (also through FTP) and necessary adaptations thereupon.
 * (Fix) A few minor optimizations here and there.
 
@@ -551,379 +679,8 @@ That's great to hear! Just <a href="mailto:plugins@finkenberger.net?subject=Got 
 * (Tweak) Upon pressing the 'Delete orphaned metafiled entries' button, a confirm popup will explain how to recover still existing data before to really delete it.
 * (Fix) A few minor code and string improvements plus some fixes for further stability.
 
-= 1.9.1.2 =
-* (Fix) Check and correct for admin capablity 'manage-foodle' as re-activiation of plugins will obviously not run the plugin's own activation function (to deactivate and then activate the plugin again would accomplish the same).
-
-= 1.9.1.1 =
-* (New) Administrator can see the Foodle metafields in the user profiles, even if switched off for the users (then marked for the administrator by a red dashed border).
-* (New) Introduced Foodle menu and submenus in the admin menu toolbar. Can be switched on and off in the Foodle settings.
-* (New) Introduced capability 'manage_foodle' to prepare future functionality.
-* (Tweak) Added a link to the user profile in the extra metafield shortcode.
-* (Tweak) Added CSS classes 'foodle-extra-button' and 'foodle-extra-date-delete' to complete the 'foodle-extra-...' CSS classes.
-* (Fix) One string replaced.
-
-= 1.9.0.0 =
-* (New) Shortcode to access the Foodle metafields anywhere in the front end.
-* (New) Access to the Foodle metafields in the user profile can be switched off in the Foodle settings.
-* (Tweak) Introduced a number of CSS classes to controll the front end appearance of the Foodle metafields.
-* (Fix) A number of small optimizations and text corrections.
-
-= 1.8.8.1 =
-* (Fix) Avoid warnings in non-admin area.
-
-= 1.8.8.0 =
-* (Tweak) For the Foodle admin menu color input: show color preview and limit input to hex characters.
-* (Fix) Allow to delete a 'foodle-date' type input.
-
-= 1.8.7.7 =
-* (Tweak) Safety queries (confirmations) before saving can now be deactivated.
-* (Fix) A few minor corrections and improvements.
-
-= 1.8.7.6 =
-* (Tweak) A few more confirmation queries.
-* (Tweak) A few text corrections.
-
-= 1.8.7.5 =
-* (Tweak) Enhanced the messaging/information system of Foodle.
-* (Tweak) Improved code robustness.
-
-= 1.8.7.4 =
-* (Tweak) Just to avoid misunderstandings: two WARNINGs changed to INFOs, one WARNING changed to ERROR.
-
-= 1.8.7.3 =
-* (New) Added graphical information in each Democracy poll edit page, whether IP storage is switched on or off in each poll.
-* (Tweak) The 'foodle-date' input now prevents ANY key.
-
-= 1.8.7.2 =
-* (Fix) Fixed an HTML id conflict.
-
-= 1.8.7.1 =
-* (Fix) Existing fields were not always deactivated (error introduced by last version) due to a bug.
-
-= 1.8.7.0 =
-* (New) Introduced new input type 'foodle-date' to control date input formats based on the format stored in foodle settings.
-
-= 1.8.6.2 =
-* (Tweak) A few improvements with messages and confirmations.
-
-= 1.8.6.1 =
-* (Tweak) Added tooltip warning for metafield entry deletion in database.
-* (Fix) Slightly changed tooltip warning position to avoid flickering at right borders.
-
-= 1.8.6.0 =
-* (New) Introducing metafield HTML input types to format the input in the user profile.
-* (New) Option to delete orphaned own metafields still stored in the database.
-* (Fix) Improved a number of original strings and their German translations.
-
-= 1.8.5.2 =
-* (Fix) Format of FAQs in help tab corrected.
-
-= 1.8.5.1 =
-* (New) Show FAQs in help tab.
-
-= 1.8.5.0 =
-* (New) Warning in Democracy and Foodle before leaving the page when input fields or seletions were edited without saving (does not work on IOS).
-
-= 1.8.4.0 =
-* (New) Enable/Disable fields for selection as left hand category column in the Foodle table. Therefore, the metafield definition was slightly rearranged.
-* (Tweak) Some texts were improved for more clarity.
-* (Tweak) Democracy and Foodle will be displayed together in the Wordpress settings submenu.
-
-= 1.8.3.0 =
-* (Fix) Tested and updated to work with WordPress 6.2 version.
-
-= 1.8.2.5 =
-* (Fix) Corrected an error introduced with version 1.8.2.4.
-
-= 1.8.2.4 =
-* (New) Added graphical information in the Democracy poll list, whether IP storage is switched on or off in each poll.
-
-= 1.8.2.3 =
-* (Tweak) Added a few tooltips and a bit of formatting.
-
-= 1.8.2.2 =
-* (Fix) Ensure that shortcodes (e.g. [foodle-link-democracy-poll]) are also executed within [democracy_archives].
-* (Tweak) The string "From posts" in the [democracy_archives] shortcode was modified and can now be translated.
-* (Tweak) Some further optimizations in overall formatting and in marking of own votes.
-* (Tweak) Added CSS class 'foodle-reminder-email-area'.
-
-= 1.8.2.1 =
-* (Tweak) A number of formatting improvements.
-
-= 1.8.2.0 =
-* (New) Added notifications when Democracy Poll database logging is switched off and Foodle can therefore not work.
-* (Tweak) Added a button to move to the Foodle settings within a poll admin page.
-
-= 1.8.1.0 =
-* (Tweak) Further optimization of IP delete function per poll.
-
-= 1.8.0.1 =
-* (Fix) A minor language correction.
-
-= 1.8.0.0 =
-* (New) Allow to delete the stored IP adresses of individal polls upon vote. This will preserve the full functionality even when some voters share the same IP address. Foodle still requires the Democracy setting for storing of IP addresses to be selected!
-
-= 1.7.3.2 =
-* A few CSS optimizations for CSS class 'foodle-link-button'.
-
-= 1.7.3.1 =
-* A few CSS optimizations.
-
-= 1.7.3.0 =
-* Code optimization to avoid PHP warnings under certain circumstances.
-* Introduced new CSS class "foodle-sort-is" to accompany existing CSS class "foodle-sort-button" (both initially now on "white-space: nowrap;")
-
-= 1.7.2.1 =
-* Minor typo incl. language file corrections.
-
-= 1.7.2 =
-* Small improvement to front end CSS in order to work with more themes instantly.
-* Added a few CSS classes within the Foodle table for easier access.
-* Thorough test with WordPress 6.1.1 version.
-
-= 1.7.1 =
-* Inserted an explanatory remark in each Democracy Poll edit page for the multiple answers option.
-
-= 1.7.0 =
-* A shortcode was added to inhibit the display of certain Foodle IDs in a Democracy Poll archive shortcode.
-* Thorough test with WordPress 6.0.2 version.
-
-= 1.6.0 =
-* Optimized sorting algorithm for metafields sorting, since correct sorting was prevented under certain conditions.
-* Make sure to have no line starting with spaces!
-* Thorough test with WordPress 6.0.1 version.
-
-= 1.5.6 =
-* Optimized HTML textarea behaviour with line breaks (metafields sorting), occurring under certain conditions.
-* Make sure to have no line starting with spaces!
-* Thorough test with WordPress 5.9.3 version.
-
-= 1.5.5.7 =
-* Corrects an AJAX-error, introduced with version 1.5.5.5, which - in some cases - avoided the output upon an AJAX call.
-
-= 1.5.5.6 =
-* Further SQL optimization.
-
-= 1.5.5.5 =
-* Avoid any output if poll (referred to in the shortcode) does not exist.
-* Some SQL optimizations.
-
-= 1.5.5.4 =
-* Added a hint whether marked voters are counted in the answer column sums or not.
-* Compatibility improvement #9 for PHP 8.0.
-* Some CSS improvements.
-
-= 1.5.5.3 =
-* Improved tick image and size.
-* Improved Foodle table background.
-
-= 1.5.5.2 =
-* Improved category counting behaviour and CSS color scheme in a first-com/first-serve scenario.
-* Compatibility improvement #8 for PHP 8.0.
-
-= 1.5.5.1 =
-* Corrected: Ensure marked users NOT to be counted by default.
-
-= 1.5.5.0 =
-* For each individual poll, it can be decided, whether to count a marked voter both, in the total count per answer column and in a first-come-first-serve answer.
-* Added CSS class 'foodle-cell-is-marked-in' for the cells mith marked user names being counted in the Foodle table.
-
-= 1.5.4.1 =
-* Corrected location of a translation string.
-
-= 1.5.4.0 =
-* Added to display "Unknown User" when voting user is not known in the database.
-* Compatibility improvement #7 for PHP 8.0.
-
-= 1.5.3.0 =
-* Tested ok with WordPress 5.8.
-* Added links in the help-tabs to plugin settings.
-
-= 1.5.2.0 =
-* Foodle table headline text is now part of the Foodle settings.
-* Missing help translation string added and linked to settings.
-
-= 1.5.1.0 =
-* Parameter 'status' added in shortcode 'foodle-link-democracy-poll' to select link button display when 'logged-in' and/or 'not-logged-in' as comma-separated list.
-
-= 1.5.0.0 =
-* Democracy Poll shortcode now allows shortcode usage inside its own text field (underneath the very poll).
-* New parameter 'horizontal' added to shortcode 'foodle-link-democracy-poll' for button alignment (left, center, right).
-* Shortcode 'foodle-link-democracy-poll' now accepts 'self' as id content for usage inside the Democracy Poll's own text field (located underneath the very poll).
-* Added related CSS class 'foodle-link-button' for the button used by shortcode 'foodle-link-democracy-poll'.
-* With the above, a usage like [foodle-link-democracy-poll id="self" not_same="true" verbose="false" horizontal="center"] could be interesting.
-* Some still missing text and messages wrapped by <code><div></div></code>.
-
-= 1.4.9.3 =
-* Avoid to offer any existing user meta with array content for field selection.
-* Added parameter 'verbose' to shortcode [foodle-link-democracy-poll].
-* Some text and messages wrapped by <code><div></div></code>.
-* Updated refresh button design.
-
-= 1.4.9.2 =
-* Compatibility improvement #6 for PHP 8.0.
-
-= 1.4.9.1 =
-* Correction of refresh button placement when multiple result displays are shown on one page/post.
-
-= 1.4.9.0 =
-* Added an optional AJAX refresh button in both, the results display before and after voting. Both options can be selected individually for each poll id in the related Democracy Poll admin page.
-* Added related CSS class 'democracy-refresh-button'. However, the button uses CSS class 'dem-button' as well and therefore follows the Democracy CSS settings - if not otherwise decided.
-* Compatibility improvement #5 for PHP 8.0.
-* Minor code and format improvements.
-
-= 1.4.8.1 =
-* Added CSS classes 'democracy-voted' and 'democracy-not-voted' to the existing 'democracy' CSS class and CSS class 'democracy-your-vote' inside the poll results for the text indicating the users votes - all three to be able to differentiate for CSS use.
-
-= 1.4.8.0 =
-* Added CSS classes 'democracy-voting' and 'democracy-results' to the existing 'democracy' CSS class in order to be able to differentiate for CSS use.
-
-= 1.4.7.0 =
-* As the main shortcode was designed (and only makes sense) for registered users and registered voters only, it will now be disabled for other purposes.
-* All other functions work regardless this necessary restriction.
-
-= 1.4.6.0 =
-* Compatibility improvement #4 for PHP 8.0.
-* Code structure and robustness further improved.
-* CSS class 'foodle-statistics-check-table' added for the related dashboard widget / shortcode.
-
-= 1.4.5.0 =
-* Compatibility improvement #3 for PHP 8.0.
-* Better cross-browser design compatibility (e.g. IE, Safari, Firefox).
-
-= 1.4.4.0 =
-* A few format adaptations and code improvements.
-
-= 1.4.3.1 =
-* Table width behaviour and table column width behaviour - while moving a row - was 'beautified'.
-
-= 1.4.3.0 =
-* Compatibility improvement #2 for PHP 8.0.
-* Corrected behaviour during new user registration.
-* Improved recognition of invalid user metafields in the user profile
-
-= 1.4.2.0 =
-* Improved behaviour in Foodle check (dashboard widget & shortcode) to handle polls without responses so far.
-
-= 1.4.1.0 =
-* Compatibility improvement #1 for PHP 8.0.
-
-= 1.4.0.2 =
-* Ensure that jquery-ui-sortable is active and don't rely that other acctive plugins did this job already.
-
-= 1.4.0.1 =
-* Avoid undefinded message for 'is_plugin_active()' under certain conditions (controlling dependency between Foodle and Democracy Poll).
-
-= 1.4.0.0 =
-* Foodle's back end tooltips (Help & Warning) are now available in the front end (and the back end) for anywhere-use by the administrator.
-* Foodle's individual back end CSS and back end javascript/jQuery are now limited to the Foodle admin pages to avoid unnecessary loading elsewhere.
-* A few format adaptations in the back end.
-
-= 1.3.1.0 =
-* Back end manual row moving (for sorting) now works on touchscreens as well (Touch Punch).
-* Inadvertent scroll-up upon row moving is being prevented - even for newly added (and not yet saved) rows.
-* Row swapping is initiated as soon as the pointer hovers above another row.
-* Minor mouse pointer corections.
-
-= 1.3.0.0 =
-* In the metafield definition table, rows can now be dragged manually to generate a new sorting order.
-* In the same manner, the Foodle user capabilities table can be sorted manually as well.
-* A few jQuery use improvements.
-
-= 1.2.3.0 =
-* Further improved timing of initialization events (user_meta, shortcodes, and so on).
-* Reduced javascript output size by combining some elements.
-* Avoid unnecessary duplication of output.
-
-= 1.2.2.1 =
-* Logic improvements to avoid unnecessary function calls.
-* A few page format enhancements, e.g. with solo="true", 'foodle_table_top_spacing' is no longer used in order to improve administrator layout control.
-
-= 1.2.2.0 =
-* New shortcode to display content depending on roles. Can e.g. be used to display the Democracy Poll archive or certain polls for selected roles only. Can as well be used for anything in your site.
-
-= 1.2.1.0 =
-* AJAX improved to avoid potential conflicts with other plugins.
-
-= 1.2.0.1 =
-* Some explaining strings still needed to be updated following the big move in 1.2.0.0.
-
-= 1.2.0.0 =
-* Full shortcode flexibility added (thus improving vs. 1.1.6.0), including several Foodle shortcodes with individual parameters for one Democracy Poll on the same page/post.
-* Individual Foodle AJAX parameters on the front end are now stored in user-meta in order to avoid any potential conflicting scenarios.
-* Added CSS classes 'foodle_democracy_top_spacing' and 'foodle-table-headline'.
-* Format improvements in the email reminder area and the Foodle table area.
-* The shortcode parameter 'solo="true"' will not only switch off the email reminder area and the headline above the Foodle table but the date column as well, if hidden (this column is hidden and only visible for selected users, when 'show_date="false"').
-* Minor code and stability improvements.
-
-= 1.1.7.0 =
-* Small AJAX bug corrected (introduced with 1.1.6.0).
-
-= 1.1.6.0 =
-* Several Democracy Poll shortcodes and several related Foodle shortcodes on the same page/post are possible now. However, several Foodle shortcodes for the same poll id will further not be allowed for the sake of the dynamic AJAX interaction. But - if really needed - you may choose to switch AJAX off on such pages/posts (see the Foodle Settings).
-* A number of further CSS classes added (see the tips tab) for more administrator design control.
-
-= 1.1.5.0 =
-* Format error in email-reminder-area corrected.
-* Foodle table (column-width) optimized for columns with no responses so far.
-* Potential division-by-zero error removed.
-* Added CSS class 'foodle-button'.
-* Minor improvements.
-
-= 1.1.4.0 =
-* A few visibility improvements.
-
-= 1.1.3.0 =
-* Minor adjustments and stability enhancements.
-
-= 1.1.2.0 =
-* A few strings precised and German translations adapted.
-* Position of donation button moved to help tabs.
-* Foodle admin footer beautified.
-
-= 1.1.1.0 =
-* Enhanced check of regular expressions incl. error display upon form submit.
-* Strings further optimized and German translation completed.
-
-= 1.1.0.9 =
-* Missing translation strings completed.
-
-= 1.1.0.8 =
-* Optimized input validation including Regular Expressions.
-* Optimized a few strings.
-
-= 1.1.0.7 =
-* Page format error corrected. Was introduced with 1.1.0.6 unintentionally.
-
-= 1.1.0.6 =
-* Previous reminders are shown as well for closed polls or polls, where reminders are switched off.
-* Display optimization for answers marked radio ('••') when in radio polls anyway.
-
-= 1.1.0.5 =
-* Bug in statistics for email reminders corrected.
-
-= 1.1.0.4 =
-* Added tips tab content: How to handle own CSS styles for the Democracy Poll and Foodle front end.
-* Email placeholder added: {user-login}.
-
-= 1.1.0.3 =
-* Activation conditions checks upon plugin activation and during operation were optimized.
-* Minor enhancements in the tips tab.
-
-= 1.1.0.2 =
-* Minor tips table and CSS adjustments.
-
-= 1.1.0.1 =
-* Tested ok with WordPress 5.7.1.
-
-= 1.1.0.0 =
-* Added Democracy Poll enhancement to allow mixed polls (checkboxes and radiobuttons in one poll).
-* Added Regular Expressions to control user profile fields.
-* Added full control of categories per poll from within the Democracy Poll edit screen.
-* Added further Foodle parameter settings.
-
-= 1.0.0.0 =
-* First stable version with all initial features.
+= 1.0.0.0 - 1.9.1.2 =
+* Will be available with a link from here soon (separately due to limited lenght allowance at this place in WordPress)
 
 == Upgrade Notice ==
 

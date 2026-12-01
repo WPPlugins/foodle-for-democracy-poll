@@ -1,8 +1,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.4.0.0 (split version)
- * Last change in plugin version: V2.5.11.0 (Introduce styles for unexpected-voters AJAX: A table with a list of unexpected voters. Plus a few optimizations)
- * Date: 13.02.2024
+ * Last change in plugin version: V2.5.23.6 (Introduce styles for unexpected-voters AJAX: A table with a list of unexpected voters. Plus a few optimizations, with 2.5.21.0: foodle-soritng-row, foodle-sorting-row-above and with 2.5.23.6: add nav-tab-tips)
+ * Date: xx.09.2025
  * Tested with the latest plugin version
 */
 
@@ -45,6 +45,25 @@
 }
 
 
+/* The special design for the Foodle Widespread Tips' nav-tab */
+
+.nav-tab-tips {
+  margin-left: 40px;
+  background-color: #d4e0d6;
+  color: darkgreen;
+}
+.nav-tab-tips:hover {
+  margin-left: 40px;
+  background-color: #f3fff3;
+  color: darkgreen;
+}
+.nav-tab-tips-active, .nav-tab-tips-active:hover {
+  margin-left: 40px;
+  background-color: #e8f4e9;
+  color: darkgreen;
+}
+
+
 /* The Foodle Back-End Tables */
 
 .foodle-meta-table, .foodle-sort-table, .foodle-special-roles-table, .foodle-usage-table, .foodle-settings-table, .foodle-tips-table {
@@ -73,6 +92,14 @@ tr.foodle-meta-row {
     border-top: 1px solid #888888 !important;
     background-color:#dddddd !important;
 }
+tr.foodle-sorting-row-above {
+  border-top: 0px solid #888888 !important;
+  background-color:LightBlue !important;
+}
+tr.foodle-sorting-row {
+    border-top: 1px solid #888888 !important;
+    background-color:#dddddd !important;
+}
 tr.foodle-functions-row {
     border-top: 1px solid #888888 !important;
     background-color:#dddddd !important;
@@ -84,11 +111,13 @@ tr.foodle-functions-row {
 /* Back End Foodle AJAX Container */
 
 #mf_foodle_comments_load,
-#mf_foodle_non_voters_load {
+#mf_foodle_non_voters_load,
+#mf_foodle_auto_sortlist_load {
 	position: relative !important;
 }
+#mf_foodle_comments_load .mf_foodle_comments_overlay,
 #mf_foodle_non_voters_load .mf_foodle_non_voters_overlay,
-#mf_foodle_non_voters_load .mf_foodle_non_voters_overlay {
+#mf_foodle_auto_sortlist_load .mf_foodle_auto_sortlist_overlay {
 	position: absolute !important;
 	z-index: 99999999999 !important;
   opacity: 0.6 !important;
@@ -98,7 +127,8 @@ tr.foodle-functions-row {
 	background-size:55px !important;
 }
 .mf_foodle_comments_content,
-.mf_foodle_non_voters_content {
+.mf_foodle_non_voters_content,
+.mf_foodle_auto_sortlist_content {
 	position: relative !important;
 	z-index: 1 !important;
 	-moz-transition: all 0.05s ease-in-out !important;

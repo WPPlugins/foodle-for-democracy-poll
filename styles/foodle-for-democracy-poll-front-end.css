@@ -1,8 +1,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.4.0.0 (split version)
- * Last change in plugin version: V2.5.11.0 (Introduce styles for unexpected-voters AJAX: A table with a list of unexpected voters. Plus a few optimizations)
- * Date: 13.02.2024
+ * Last change in plugin version: V2.5.19.1 (some foodle-button styles)
+ * Date: 04.10.2024
  * Tested with the latest plugin version
 */
 
@@ -169,6 +169,8 @@
   text-align: center;
   background: Steelblue; /* #4682B4 */
   font-size: 11pt;
+  height:29px;
+  line-height:23px;
   color: white;
   text-shadow: 2px 2px 4px #000000;
   box-shadow: 2px 2px 4px #000000;

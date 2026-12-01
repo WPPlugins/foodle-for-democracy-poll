@@ -2,8 +2,8 @@
 /*
  * Author: Michael Finkenberger
  * @since V2.3.0.0
- * Last change in plugin version: V2.5.15.0 (Upon show_just_mine="true" in shortcode [foodle-comments], comments of pending voters will be displayed alongside own and admin comments.)
- * Date: 10.06.2024
+ * Last change in plugin version: V2.5.23.7 (Upon show_just_mine="true" in shortcode [foodle-comments], comments of pending voters will be displayed alongside own and admin comments and in 2.5.23.7: re-arrange "var $ = jQuery".)
+ * Date: 05.09.2025
  * Tested with the latest plugin version
 */
 
@@ -35,7 +35,7 @@ add_action( 'admin_enqueue_scripts', 'foodle_comments_hook_ajax_script' ); // ..
 
 
 // Copy the related comments to the calling tooltip
-function foodle_copy_comments_to_tooltip() {
+function foodle_copy_comments_to_tooltip_php() {
   global $foodle_undefined_error;
 
   $out = $foodle_undefined_error;
@@ -57,8 +57,8 @@ function foodle_copy_comments_to_tooltip() {
   echo $out;
   die();
 }
-add_action( 'wp_ajax_nopriv_foodle_copy_comments_to_tooltip', 'foodle_copy_comments_to_tooltip' );
-add_action( 'wp_ajax_foodle_copy_comments_to_tooltip', 'foodle_copy_comments_to_tooltip' );
+add_action( 'wp_ajax_nopriv_foodle_copy_comments_to_tooltip', 'foodle_copy_comments_to_tooltip_php' );
+add_action( 'wp_ajax_foodle_copy_comments_to_tooltip', 'foodle_copy_comments_to_tooltip_php' );
 
 
 
@@ -296,8 +296,8 @@ add_shortcode('foodle-comments',function($attr, $content){
     // remove headline, when inside the Democracy textarea
     $output .= '
       <script type="text/javascript">
-        var $=jQuery;
         $(document).ready(function() {
+          var $=jQuery;
           $(".foodle-comments-table-'.$poll_id.'").parents("div#democracy-'.$poll_id.'").find("#foodle_comments_table_headline_'.$poll_id.'").remove();
           $(".foodle-no-comments-detailed-message-'.$poll_id.'").parents("div#democracy-'.$poll_id.'").find("#foodle_no_comments_detailed_message_'.$poll_id.'").remove();
           $(".foodle-poll-new-comment-title-'.$poll_id.'").parents("div#democracy-'.$poll_id.'").find("#foodle_poll_new_comment_title_for_part_'.$poll_id.'").remove();

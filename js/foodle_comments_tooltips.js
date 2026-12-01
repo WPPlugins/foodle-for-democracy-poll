@@ -1,12 +1,11 @@
 /*
  * Author: Michael Finkenberger
  * @since V2.5.1.1
- * Last change in plugin version: V2.5.2.0 (Enable touchscreen visibility)
- * Date: 16.01.2024
+ * Last change in plugin version: V2.5.23.7 (Enable touchscreen visibility and in 2.5.23.6/7: re-arrange "var $ = jQuery;")
+ * Date: 05.09.2025
  * Tested with the latest plugin version
 */
 
-var $ = jQuery;
 var foodle_com_timeout;
 
 var foodle_com_delay_default = 0; // the default value
@@ -18,11 +17,12 @@ var foodle_com_d_x = foodle_com_d_x_default; // Horizontal distance between mous
 
 
 
-$(document).ready(function() {
+jQuery(document).ready(function() {
   foodle_activate_comments_tooltips();
 });
 function foodle_activate_comments_tooltips() {
   // Tooltips
+  var $ = jQuery;
   var foodle_com_jqueryTooltip = $('<div id="foodle_com_jqueryTooltip"></div>');
   $('body').append(foodle_com_jqueryTooltip);
   $('[foodle_com_tooltip]').hover(function(e) { // Mouse in

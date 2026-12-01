@@ -1,12 +1,11 @@
 /*
  * Author: Michael Finkenberger
  * @since V1.1.0.0
- * Last change in plugin version: V2.5.8.5 (fixed not working hover mouse out with warning tooltips introduced with 2.5.8.2)
- * Date: 01.02.2024
+ * Last change in plugin version: V2.5.23.7 (fixed not working hover mouse out with warning tooltips introduced with 2.5.8.2 and in 2.5.23.6/7: re-arrange "var $ = jQuery;")
+ * Date: 05.09.2025
  * Tested with the latest plugin version
 */
 
-var $ = jQuery;
 var foodle_timeout;
 
 var foodle_delay_default = 400; // The default value
@@ -27,11 +26,12 @@ var foodle_d_x_w = foodle_d_x_w_default; // Horizontal distance between mousepoi
 
 
 
-$(document).ready(function() {
+jQuery(document).ready(function() {
   foodle_activate_tooltips();
 });
 function foodle_activate_tooltips() {
   // Tooltips
+  var $ = jQuery;
   var foodle_jqueryTooltip = $('<div id="foodle_jqueryTooltip"></div>');
   $('body').append(foodle_jqueryTooltip);
   $('[foodle_tooltip]').hover(function(e) { // Mouse in
